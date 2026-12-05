@@ -21,6 +21,9 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - `lib/sector.jsx`: sector uit ?sector=, een bezoek aan /branche/:slug, of localStorage; anders "alle". De geprerenderde HTML is altijd "alle".
 - De sector bepaalt het label en de H1 in de hero (`HERO.heads` in `content/home.js`, clip via `HERO.clips`), de actieve reel-chip (`REEL_FOR_SECTOR` in `config/reels.js`), de volgorde van de doelen (`ORDER` in `config/goals.js`) en de volgorde van de cases (`bySector` in `data/cases.ts`).
 
+## Cijfers onder de hero
+- `PROOF.facts` in `content/home.js`: waarde, achtervoegsel, label en link naar het bewijs. Ze lopen op (1,8 s, easeOutExpo, 150 ms per kolom) zodra de rij voor 40% in beeld is. De eindwaarde staat altijd in de HTML (visueel verborgen span); alleen een aria-hidden span telt. Een cijfer met [IN TE VULLEN] wordt niet getoond.
+
 ## Databestanden
 - `src/data/cases.ts`: cases met klant, sector, resultaat, aanpak, deliverables, periode, kanalen, media, quote. Kaart en casepagina tonen het resultaat eerst; zonder resultaat de aanpak, zonder beide de regel.
 - `src/data/prospects.ts`: persoonlijke pagina's /voor/:slug (noindex, niet in de sitemap). Het voorbeeld werkt alleen in development.
@@ -69,4 +72,5 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - `node scripts/check-brief.mjs`: verboden onderdelen, rood, hoofdletters, hero-inhoud en -frames, CTA's, `[...]`, lege kaders.
 - `node scripts/check-round.mjs`: verboden woorden, gedachtestreepjes, H1/title/description/canonical per pagina, JSON-LD, links en preview in "Wat we doen", doel-tabs.
 - `node scripts/check-manifest.mjs`: manifest per stelling (screenshots en contrast).
+- `node scripts/check-cijfers.mjs`: cijferrij onder de hero (voor, tijdens, na; vaste breedte; reduced motion).
 - `node scripts/check-groen.mjs`: groen alleen op klikbaar, sectorlogica, showreel (demo), "Ik wil ...", cases, formulier, /voor/, verdwenen zinnen.

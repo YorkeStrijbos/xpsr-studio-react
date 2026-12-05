@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+import { scrollToElement } from '../lib/scroll.js';
 import Head2 from '../components/clean/Head2.jsx';
 import { ABOUT as ABOUT_HOME, PROOF } from '../content/home.js';
 import { ABOUT as ABOUT_PAGE } from '../data/site.js';
@@ -17,6 +19,13 @@ const STEPS = ABOUT_PAGE.find((a) => a.steps)?.steps ?? [];
 export default function About() {
   usePageTitle('Over ons', 'Over XPSR: Yorke en Liam maken het beeld zelf, van strategie tot film. Een content- en marketingbureau uit Harderwijk, voor heel Nederland.');
   const root = useRef(null);
+  // Anker vanuit de cijfers op de homepage (/over-ons#zo-maken-we-het).
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = setTimeout(() => scrollToElement(document.querySelector(hash)), 150);
+    return () => clearTimeout(id);
+  }, [hash]);
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       revealHeads(root.current);
@@ -39,7 +48,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="ch-section on-cream" aria-labelledby="steps-title">
+      <section id="zo-maken-we-het" className="ch-section on-cream" aria-labelledby="steps-title">
         <div className="container">
           <h2 id="steps-title" className="head2">
             <span className="head2__a">Zo maken we het.</span>

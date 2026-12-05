@@ -36,11 +36,16 @@ export const PROOF = {
   label: 'Ze gingen je voor',
   // TODO XPSR: monochrome logo's in public/logos/. Tot die tijd de namen klein en grijs.
   clients: ['REYM', 'WIKO', 'E-tronic', 'HBM Machines', 'Lichtbedrijf', 'Bij RoSa', 'Verlan', 'De Zwarte Boer', 'Buitenplaats Het Loo', 'YOUNG Group'],
+  // Cijfers die oplopen. value: het getal (of [IN TE VULLEN]), decimals: aantal decimalen (nl-NL, komma),
+  // suffix: los van het getal; pop: true laat het achtervoegsel aan het eind in beeld ploppen ("+", "%"),
+  // anders staat het er vanaf het begin (" dagen", " mln"). href: het bewijs.
   facts: [
-    { big: '10+', small: 'merken in ons portfolio' },
-    { big: '6', small: 'branches' },
-    { big: '2 weken', small: 'van opname tot oplevering' },
-    { big: '0', small: 'stockbeelden, alles maken we zelf', from: 100 }, // telt af van 100 naar 0
+    { value: 15, suffix: '+', pop: true, label: 'opdrachten van één klant in één jaar. Ze blijven terugkomen.', href: '/#werk' },
+    { value: 25, suffix: '+', pop: true, label: 'merken in 2026, van bouwplaats tot borrel.', href: '/#werk' },
+    { value: 14, suffix: ' dagen', label: 'van draaidag tot oplevering. Geen maanden wachten.', href: '/over-ons#zo-maken-we-het' },
+    { value: 100, suffix: '%', pop: true, label: 'eigen beeld. Stock komt er bij ons niet in.', href: '/#reel' },
+    // Optioneel vijfde cijfer, alleen als het is ingevuld. TODO XPSR: aantal weergaven in miljoenen (bijv. 2,4).
+    { value: '[IN TE VULLEN]', decimals: 1, suffix: ' mln', label: 'weergaven voor klanten in 2026. Gezien, niet alleen gemaakt.', href: '/#werk' },
   ],
 };
 
