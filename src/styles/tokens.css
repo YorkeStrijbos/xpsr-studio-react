@@ -25,30 +25,33 @@
    * Rood alleen voor REC/live, de primaire CTA, actieve states en hooguit één accentwoord per kop (alleen groot).
    * RGB-triplets voor doorzichtige varianten: rgb(var(--x-rgb) / a).
    */
-  --black-rgb: 10 10 10;
-  --white-rgb: 242 237 228;
-  --ink-rgb: 26 24 22;
-  --red-rgb: 200 38 28;
+  --black-rgb: 11 11 11; /* #0B0B0B */
+  --white-rgb: 237 232 223; /* #EDE8DF */
+  --ink-rgb: 20 20 20; /* #141414 */
+  --red-rgb: 202 43 57; /* #CA2B39 */
 
   --black: rgb(var(--black-rgb)); /* achtergrond donkere secties */
   --surface: #141414; /* kaarten en vlakken op zwart */
   --surface-2: #1E1E1E; /* verhoogd vlak, hover */
   --white: rgb(var(--white-rgb)); /* off-white: tekst op zwart, secundaire knop */
-  --grey: #A39E96; /* secundaire tekst op zwart, 7,4:1 */
-  --grey-2: #C9C4BB; /* tertiaire koppen op zwart */
-  --line: rgb(var(--white-rgb) / 0.14);
+  --grey: #8B857E; /* tweede regels en uitleg op zwart (5,3:1) */
+  --grey-2: #B5AFA7; /* tekst op zwart die iets meer nadruk krijgt */
+  --line: rgb(var(--white-rgb) / 0.1); /* haarlijn 1px op 10% */
   --red: rgb(var(--red-rgb)); /* accent: off-white op rood 4,8:1, rood op zwart 3,5:1 (alleen grote tekst) */
-  --cream: #FFFFFF; /* lichte secties: wit (was crème, 5 december) */
-  --cream-ink: rgb(var(--ink-rgb)); /* tekst op crème */
-  --cream-muted: #5F5A53; /* secundaire tekst op crème, 5,4:1 */
-  --cream-line: rgb(var(--ink-rgb) / 0.14);
+  --cream: #EEE9E1; /* lichte secties */
+  --cream-ink: rgb(var(--ink-rgb)); /* tekst op crème: #141414 */
+  --cream-grey: #8B857E; /* tweede regel van grote koppen op crème (alleen groot: 3:1) */
+  --cream-muted: #645F58; /* kleine grijze tekst op crème, 5,2:1 */
+  --cream-line: rgb(var(--ink-rgb) / 0.1);
 
   /* Lichten aan: rood-zwart vlak, licht van onderen; bij het laatste frame feller en hoger (op verzoek, 5 december). */
   --grad-scene: radial-gradient(ellipse 80% 78% at 50% 100%, #D2402A 0%, #A8241A 26%, #6E170F 52%, #2A0806 78%, rgb(var(--black-rgb)) 100%);
   --grad-scene-lit: radial-gradient(ellipse 95% 95% at 50% 85%, #F26A3E 0%, #DA3A24 30%, #A8241A 58%, #4A0F0A 86%, rgb(var(--black-rgb)) 100%);
 
   /* Typografie */
-  --font-display: 'Anton', 'Anton Fallback', Impact, 'Arial Narrow', sans-serif;
+  /* Eén grotesk voor alles (Geist). Anton alleen voor het XPSR-woordmerk in de footer. */
+  --font-display: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --font-wordmark: 'Anton', 'Anton Fallback', Impact, 'Arial Narrow', sans-serif;
   --font-body: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
@@ -93,7 +96,13 @@
   --nav-h: 76px;
 
   /* Elementen */
-  --radius: clamp(14px, 1.6vw, 24px); /* kaarten en beeld */
+  --radius: 20px; /* kaarten: hero, reel, cases, footerpanelen */
+  --radius-sm: 12px; /* beeld in kolommen */
+  --radius-btn: 10px;
+  --inset: 8px; /* afstand van kaarten tot de schermrand */
+  --fs-head: clamp(2.5rem, 1.6rem + 2.8vw, 4.5rem); /* koppen in twee tinten: 40 tot 72 px */
+  --fs-hero: clamp(3rem, 1.9rem + 3.6vw, 5.5rem); /* hero: 48 tot 88 px */
+  --section: clamp(96px, 11vw, 160px); /* verticale ruimte per sectie */
   --radius-pill: 999px;
   --radius-input: 12px;
   --btn-h: 48px;

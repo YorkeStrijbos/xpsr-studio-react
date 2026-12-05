@@ -222,3 +222,25 @@ Uitgevoerd (5 december):
 - [x] 11 FAQ: zeven vragen, vraag 5 verborgen
 - [x] 12 Eind-CTA en 13 Footer
 - [x] Menu, meta, kopritme, /branche/industrie en /branche/bouw
+
+## Rustig en clean, opbouw naar identia (5 december, branch `clean-identia`)
+Vervangt eerdere briefs. Referentie-screenshots: `screenshots/identia/` (alleen opbouw en ritme).
+
+Designsysteem: zwart #0B0B0B, off-white #EDE8DF, crème #EEE9E1 met #141414, grijs #8B857E, rood #CA2B39 (REC-stip, primaire knop, doorhaling, footergloed). Eén grotesk (Geist) in zinsletters; Anton alleen voor het woordmerk. Koppen in twee tinten. Labels mono met vier zoekerhoekjes. Kaarten 8px van de rand, radius 20px. Haarlijnen 10%. Knoppen 40px, radius 10px. Geen cursor, marquee, HUD, video in letters.
+
+| # | Sectie | Component (`src/components/clean/`) | Achtergrond |
+|---|---|---|---|
+| 1 | Menu + hero | `Nav.jsx`, `Hero.jsx`, montage + labels in `src/config/hero-clips.js` | zwart |
+| 2 | Logo's + cijfers | `Proof.jsx` (namen, geen logo's in `public/logos/`) | zwart |
+| 3 | Statement + reel | `Statement.jsx` | zwart |
+| 4 | Lichten aan | `Lights.jsx` (gepind, eindigt in crème) | zwart → crème |
+| 5 | Wat we doen | `Services.jsx` (lijst met lijniconen) | crème |
+| 6 | Voor wie we werken | `Sectors.jsx` (iconen: stills voor Zorg en Retail ontbreken) | crème |
+| 7 | Cases | `Work.jsx` (2 x 2) | zwart |
+| 8 | Samenwerken + garantie | `Together.jsx` | zwart |
+| 9 | Over XPSR | `AboutXpsr.jsx` | crème |
+| 10 | Klantquotes | `Quotes.jsx` (verborgen tot er echte quotes zijn) | crème |
+| 11 | FAQ | `Faq.jsx` | crème |
+| 12 | Slot-CTA + footer | `Footer.jsx` | zwart met rode gloed |
+
+Overig: geen eigen cursor en geen globale korrel meer (`App.jsx`); Over ons opnieuw opgebouwd in dezelfde stijl met "Zo maken we het."; branchepagina's industrie en bouw houden VCA Vol, C2-drone en "jullie werken gewoon door".

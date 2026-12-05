@@ -1,80 +1,42 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ViewfinderLayer } from '../components/Viewfinder.jsx';
-import { useAperture } from '../components/Aperture.jsx';
-import HeroZoom from '../components/home/HeroZoom.jsx';
-import Pain from '../components/home/Pain.jsx';
-import AboutCream from '../components/home/AboutCream.jsx';
-import ClientTicker from '../components/home/ClientTicker.jsx';
-import WorkGrid from '../components/home/WorkGrid.jsx';
-import Aanpak from '../components/home/Aanpak.jsx';
-import Samenwerken from '../components/home/Samenwerken.jsx';
-import Faq from '../components/home/Faq.jsx';
-import Branches from '../components/home/Branches.jsx';
-import { ScrollTrigger, gsap, prefersReducedMotion } from '../lib/motion.js';
-import { buildStops, placeAt, registerViewfinder, travelTo } from '../motion/viewfinder.js';
-import { homeStops, introStop } from '../motion/stops.js';
+import Hero from '../components/clean/Hero.jsx';
+import Proof from '../components/clean/Proof.jsx';
+import Statement from '../components/clean/Statement.jsx';
+import Lights from '../components/clean/Lights.jsx';
+import Services from '../components/clean/Services.jsx';
+import Sectors from '../components/clean/Sectors.jsx';
+import Work from '../components/clean/Work.jsx';
+import Together from '../components/clean/Together.jsx';
+import AboutXpsr from '../components/clean/AboutXpsr.jsx';
+import Faq from '../components/clean/Faq.jsx';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { scrollToElement } from '../lib/scroll.js';
-import '../styles/home.css';
+import '../styles/clean.css';
 
+/* Homepage, rustig en clean (opbouw naar identia). Volgorde en achtergronden: docs/redesign-plan.md. */
 export default function Home() {
   usePageTitle(null);
-  const { ready } = useAperture();
   const { hash } = useLocation();
 
-  // Ankers uit de nav (/#aanpak): naar de sectie scrollen zodra de pins hun ruimte hebben ingenomen.
+  // Ankers uit het menu (/#aanpak, /#branches): naar de sectie scrollen zodra de pins hun ruimte hebben.
   useEffect(() => {
     if (!hash) return;
     const id = setTimeout(() => scrollToElement(document.querySelector(hash)), 120);
     return () => clearTimeout(id);
   }, [hash]);
-  const stopsRef = useRef(null);
-
-  // Callback-ref: het vizier moet geregistreerd zijn vóór de layout-effecten van de secties draaien.
-  const vfRef = useCallback((node) => {
-    if (node && !prefersReducedMotion()) {
-      registerViewfinder(node);
-      placeAt(introStop());
-    }
-  }, []);
-
-  // Vizier: scrubbed rollen per sectie.
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 0px)', (c) => {
-      const stops = homeStops();
-      stopsRef.current = stops;
-      // Wachten tot alle secties hun pins hebben gezet, dan pas de overgangen bouwen.
-      const id = requestAnimationFrame(() => {
-        c.add(() => buildStops(stops)); // binnen de context, zodat revert ze opruimt
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
-      });
-      return () => cancelAnimationFrame(id);
-    });
-    return () => mm.revert();
-  }, []);
-
-  // Na de preloader reist het vizier van het logo naar zijn plek in de hero.
-  useLayoutEffect(() => {
-    if (!ready || prefersReducedMotion() || window.scrollY > 10) return;
-    const t = setTimeout(() => stopsRef.current && travelTo(stopsRef.current[0], 1.2), 50);
-    return () => clearTimeout(t);
-  }, [ready]);
 
   return (
     <>
-      <ViewfinderLayer ref={vfRef} />
-      <HeroZoom />
-      <Pain />
-      <ClientTicker />
-      <Aanpak />
-      <WorkGrid />
-      <Samenwerken />
-      <Branches />
-      <AboutCream />
+      <Hero />
+      <Proof />
+      <Statement />
+      <Lights />
+      <Services />
+      <Sectors />
+      <Work />
+      <Together />
+      <AboutXpsr />
       <Faq />
     </>
   );

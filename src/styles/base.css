@@ -113,9 +113,8 @@ p {
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: var(--lh-display);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -187,29 +186,25 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1h);
-  min-height: var(--btn-h);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--white);
-  background: transparent;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-btn);
+  border: 0;
+  background: #1E1E1E; /* secundair op zwart */
   color: var(--white);
   font-family: var(--font-body);
-  font-size: var(--fs-small);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--dur-fast) var(--ease-reveal),
-    border-color var(--dur-fast) var(--ease-reveal),
     color var(--dur-fast) var(--ease-reveal);
 }
 
 .btn:hover {
-  background: var(--white);
-  color: var(--black);
+  background: #2A2A2A;
 }
 
 .btn:focus-visible {
@@ -217,17 +212,37 @@ p {
   outline-offset: 3px;
 }
 
+/* Primair: rood met een witte REC-stip voor het label. */
 .btn--primary {
   background: var(--red);
-  border-color: var(--red);
-  color: var(--white);
+  color: #FFFFFF;
 }
 
-/* Hover op primair: off-white rand en vulling, zelfde beweging als secundair. */
+.btn--primary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
 .btn--primary:hover {
-  background: var(--white);
-  border-color: var(--white);
-  color: var(--black);
+  background: #B52331;
+}
+
+/* Secundair op crème: zwart met crème tekst. */
+.on-cream .btn:not(.btn--primary) {
+  background: var(--black);
+  color: var(--cream);
+}
+
+.on-cream .btn:not(.btn--primary):hover {
+  background: #2A2A2A;
+}
+
+.on-cream .btn:focus-visible {
+  outline-color: var(--cream-ink);
 }
 
 .btn__icon {
@@ -400,4 +415,57 @@ p {
 .rw-mask {
   padding-top: 0.18em;
   margin-top: -0.18em;
+}
+
+/* Label: klein, mono, hoofdletters, met vier zoekerhoekjes in plaats van een kader. */
+.lbl {
+  --c: currentColor;
+  display: inline-block;
+  padding: 5px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 6px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px 6px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 6px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px 6px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 6px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 6px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 6px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 6px no-repeat;
+}
+
+/* Kop in twee tinten: eerste zin in de hoofdkleur, tweede grijs. */
+.head2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-head);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.head2__a,
+.head2__b {
+  display: block;
+}
+
+.head2__b {
+  color: var(--grey);
+}
+
+.on-cream .head2__b {
+  color: var(--cream-grey);
+}
+
+/* Crème secties: tekst #141414, haarlijnen donker. */
+.on-cream {
+  --line: var(--cream-line);
+  background: var(--cream);
+  color: var(--cream-ink);
 }

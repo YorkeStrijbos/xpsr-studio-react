@@ -1,77 +1,59 @@
 import { useLocation } from 'react-router-dom';
 import { ApertureLink } from './Aperture.jsx';
 import { CONTACT } from '../data/site.js';
-import { CTA as FINAL, FOOTER } from '../content/home.js';
+import { CLOSING, FOOTER } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { BRANCHES } from '../content/branches.js';
+import { filled } from '../data/cases.js';
 import '../styles/footer.css';
 
+const SOCIAL_ICONS = {
+  Instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
+  LinkedIn: 'M4 9h4v11H4zM6 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 9h3.8v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 3.6 2 3.6 4.6V20h-4v-5.8c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-4z',
+  TikTok: 'M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.3 4.3 5 4.5',
+};
+
 /*
- * Finale: de eind-CTA (kop, primaire knop, microcopy en een bel-regel), de doorlopende band naar het formulier,
- * en de footer met sitemap en de grote woordmerk.
+ * Slot-CTA en footer op zwart dat naar onderen overgaat in een langzaam bewegende rode gloed (#CA2B39 en #5E0B14)
+ * met lichte korrel. Links op zwart het label en de kop, rechts microcopy en knoppen. Daaronder twee afgeronde
+ * crème panelen: links de sitemap, rechts het woordmerk en de juridische regel.
  */
 export default function Footer() {
-  // Op /contact staat het formulier al: daar geen tweede eind-CTA.
+  // Op /contact staat het formulier al: daar geen slot-CTA.
   const { pathname } = useLocation();
-  const showAsk = pathname !== '/contact';
+  const showClosing = pathname !== '/contact';
+  const legal = FOOTER.legal.filter((l) => filled(l.to));
 
   return (
-    <>
-      <footer className="fa">
-        {showAsk && (
-          <div className="fa__stage">
-            <h2 className="display fa__ask">{FINAL.ask}</h2>
-            <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary fa__cta">
-              {CTA_PRIMARY.label}
-            </ApertureLink>
-            <p className="fa__micro">{CTA_PRIMARY.microcopy}</p>
-            <p className="fa__call">
-              {FINAL.call.before}
-              <a href={FINAL.call.href}>{FINAL.call.number}</a>
-            </p>
+    <footer className="ft">
+      <div className="ft__glow" aria-hidden="true" />
+      <div className="ft__grain" aria-hidden="true" />
+
+      {showClosing && (
+        <div className="container ft__closing">
+          <div>
+            <p className="lbl">{CLOSING.label}</p>
+            <h2 className="ft__head">{CLOSING.head}</h2>
           </div>
-        )}
-
-        {/* Doorlopende band naar het formulier. Tweede kopie voor de naadloze lus, niet voorgelezen. */}
-        {showAsk && (
-          <ApertureLink to={CTA_PRIMARY.href} className="fa__marquee" aria-label={CTA_PRIMARY.label}>
-            <span className="fa__marquee-track" aria-hidden="true">
-              {[0, 1].map((n) => (
-                <span key={n} className="fa__marquee-set">
-                  {Array.from({ length: 4 }, (_, i) => (
-                    <span key={i} className="display fa__marquee-item">
-                      {CTA_PRIMARY.label}
-                      <svg viewBox="0 0 12 12">
-                        <path d="M2 10L10 2M4 2h6v6" />
-                      </svg>
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
-          </ApertureLink>
-        )}
-
-        <div className="fa__info">
-          <div className="container fa__grid">
-            <div className="fa__col fa__col--intro">
-              <p className="muted fa__tagline">{FOOTER.tagline}</p>
-              <address>
-                {CONTACT.street}
-                <br />
-                {CONTACT.city}
-              </address>
-              <ul>
-                <li>
-                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-                </li>
-                <li>
-                  <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-                </li>
-              </ul>
+          <div className="ft__ask">
+            <p>{CTA_PRIMARY.microcopy}</p>
+            <div className="ft__buttons">
+              <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
+                {CTA_PRIMARY.label}
+              </ApertureLink>
+              <a href={CLOSING.call.href} className="btn">
+                {CLOSING.call.label}
+              </a>
             </div>
-            <div className="fa__col">
-              <h2 className="mono">Diensten</h2>
+          </div>
+        </div>
+      )}
+
+      <div className="ft__panels">
+        <div className="ft__panel ft__panel--map on-cream">
+          <div className="ft__cols">
+            <div>
+              <p className="lbl">Diensten</p>
               <ul>
                 {FOOTER.services.map((s) => (
                   <li key={s}>
@@ -80,8 +62,8 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-            <div className="fa__col">
-              <h2 className="mono">Branches</h2>
+            <div>
+              <p className="lbl">Branches</p>
               <ul>
                 {BRANCHES.map((b) => (
                   <li key={b.slug}>
@@ -90,47 +72,77 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-            <div className="fa__col">
-              <h2 className="mono">Studio</h2>
+            <div>
+              <p className="lbl">Studio</p>
               <ul>
-                <li>
-                  <ApertureLink to="/cases">Werk</ApertureLink>
-                </li>
-                <li>
-                  <ApertureLink to="/over-ons">Over ons</ApertureLink>
-                </li>
-                <li>
-                  <ApertureLink to="/contact">Contact</ApertureLink>
-                </li>
-              </ul>
-            </div>
-            <div className="fa__col">
-              <h2 className="mono">Volg ons</h2>
-              <ul>
-                {CONTACT.socials.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noreferrer">
-                      {s.label}
-                    </a>
+                {FOOTER.studio.map((l) => (
+                  <li key={l.to}>
+                    <ApertureLink to={l.to}>{l.label}</ApertureLink>
                   </li>
                 ))}
               </ul>
             </div>
+            <div>
+              <p className="lbl">Contact</p>
+              <ul>
+                <li>
+                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                </li>
+                <li>
+                  <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+                </li>
+                <li>
+                  <address>
+                    {CONTACT.street}, {CONTACT.city}
+                  </address>
+                </li>
+              </ul>
+            </div>
           </div>
-          <p className="fa__mark display" aria-hidden="true">
-            XPSR
-          </p>
-          <div className="container fa__base">
-            <span className="mono">{FOOTER.base}</span>
-            <nav aria-label="Footer">
-              <ApertureLink to="/cases" className="mono">Werk</ApertureLink>
-              <ApertureLink to="/over-ons" className="mono">Over ons</ApertureLink>
-              <ApertureLink to="/contact" className="mono">Contact</ApertureLink>
-            </nav>
+          <div className="ft__follow">
+            <p className="lbl">Volg ons</p>
+            <ul>
+              {CONTACT.socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </footer>
 
-    </>
+        <div className="ft__side">
+          <div className="ft__panel ft__panel--mark on-cream">
+            <p className="ft__mark" aria-label="XPSR Studio">
+              XPSR
+            </p>
+          </div>
+          <div className="ft__panel ft__panel--legal on-cream">
+            <p className="ft__legal">
+              {legal.map((l) => (
+                <ApertureLink key={l.label} to={l.to}>
+                  {l.label}
+                </ApertureLink>
+              ))}
+              <span>{FOOTER.kvk}</span>
+            </p>
+            <div className="ft__base">
+              <span>{FOOTER.copyright}</span>
+              <span className="ft__icons">
+                {CONTACT.socials.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="ft__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={SOCIAL_ICONS[s.label] ?? ''} />
+                    </svg>
+                  </a>
+                ))}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }

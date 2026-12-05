@@ -1,32 +1,46 @@
 /*
- * Alle copy van de homepage op één plek. Teksten uit de marketingbureau-brief (5 december), letterlijk overgenomen.
+ * Alle copy van de homepage op één plek, letterlijk uit de brief "rustig en clean" (5 december).
  * XPSR is een content- en marketingbureau voor alle branches: bedenken, maken, verspreiden, meten.
  * Regels: geen em dashes, geen verzonnen claims, cijfers of quotes. Industrie, VCA en drone horen op
- * /branche/industrie en /branche/bouw (src/content/branches.js), niet in de kern van de homepage.
- * Primaire CTA: src/config/cta.js. "[IN TE VULLEN]" wordt nooit getoond (zie filled in data/cases.js).
+ * /branche/industrie en /branche/bouw (src/content/branches.js). Primaire CTA: src/config/cta.js.
+ * "[IN TE VULLEN]" en andere [...]-velden worden nooit getoond (filled() in src/data/cases.js).
+ * Koppen in twee tinten: [hoofdkleur, grijs].
  */
 
 export const META = {
   title: 'XPSR Studio | Content- en marketingbureau uit Harderwijk',
-  description: 'Content- en marketingbureau uit Harderwijk. Strategie, film, foto, social en advertenties: wij bedenken, maken, verspreiden en meten.',
+  description: 'Content- en marketingbureau uit Harderwijk. Strategie, film, foto, social en advertenties: wij bedenken, maken, verspreiden en meten, voor elke branche.',
 };
 
 export const HERO = {
-  eyebrow: 'Content- en marketingbureau · Harderwijk',
-  claim: ['Jullie maken het.', 'Wij laten het zien.'],
+  label: 'Content- en marketingbureau · Harderwijk',
+  head: ['Jullie maken het.', 'Wij laten het zien.'],
   sub: 'Film, foto, social en advertenties voor bedrijven die beter zijn dan hun beeld nu laat zien. Eén team dat het bedenkt, maakt, verspreidt en meet.',
-  fullReel: 'Bekijk de volledige reel',
 };
 
-export const MANIFEST = {
-  // De doorstreping op "bedrijfsfilmpje." blijft.
-  rows: [['Geen', { struck: 'bedrijfsfilmpje.' }], ['Een reden', 'om voor jullie'], ['te kiezen.']],
-  accent: 'Geen stock. Geen toneel. Gewoon echt.',
+export const PROOF = {
+  label: 'Ze gingen je voor',
+  // TODO XPSR: monochrome logo's in public/logos/. Tot die tijd de namen klein en grijs.
+  clients: ['REYM', 'WIKO', 'E-tronic', 'HBM Machines', 'Lichtbedrijf', 'Bij RoSa', 'Verlan', 'De Zwarte Boer', 'Buitenplaats Het Loo', 'YOUNG Group'],
+  facts: [
+    { big: '10+', small: 'merken in ons portfolio' },
+    { big: '6', small: 'branches' },
+    { big: '2 weken', small: 'van opname tot oplevering' },
+    { big: '1 team', small: 'van idee tot rapport' },
+  ],
+};
+
+export const STATEMENT = {
+  label: 'Geen stock · Geen toneel · Gewoon echt',
+  // "bedrijfsfilmpje" krijgt de rode doorhaling.
+  head: { before: 'Geen ', struck: 'bedrijfsfilmpje', after: '.', second: 'Een reden om voor jullie te kiezen.' },
   body: 'De meeste bedrijven doen mooier werk dan hun content laat zien. Wij draaien dat om. We bepalen wat jullie moeten laten zien, maken het, en zorgen dat het de juiste mensen bereikt: kandidaten, klanten en gasten.',
+  fullReel: 'Bekijk de volledige reel',
+  reelPill: 'Bekijk de reel',
 };
 
-// Lichten aan: vier frames, elk in twee regels (het laatste in één).
-export const STATEMENTS = {
+// Lichten aan: drie regels in twee tinten, één tegelijk, dan het slot.
+export const LIGHTS = {
   lines: [
     ['Je zoekt mensen.', 'Zij zoeken een plek die goed voelt.'],
     ['Je post elke week.', 'Alleen ziet niemand het.'],
@@ -35,108 +49,81 @@ export const STATEMENTS = {
   turn: 'Tijd om de lichten aan te zetten.',
 };
 
-export const WORK = {
-  heading: 'Dit lieten we zien.',
-  all: 'Al het werk',
-  featured: 'Uitgelicht',
-  open: 'Bekijk de case',
-};
-
-// Aanpak: vervangt de diensten ("Eén draaidag. Zes opbrengsten.") en de vijf stappen (die staan nu op /over-ons).
-// media: loop of still uit src/assets/media. TODO XPSR: lijstitems linken zodra er dienstpagina's zijn.
-export const AANPAK = {
-  label: 'Onze aanpak',
-  heading: 'Vastleggen. Verspreiden. Vullen.',
-  intro: 'Mooie beelden zijn stap één. Pas als de juiste mensen ze zien, levert het iets op.',
-  columns: [
+// Wat we doen. icon: naam uit components/clean/Icon.jsx. href alleen als er een pagina of anker is.
+// TODO XPSR: dienstpagina's; dan per rij een href.
+export const SERVICES_LIST = {
+  head: ['Wat we doen.', 'Alles om gezien te worden, in één team.'],
+  groups: [
     {
-      no: '01',
-      word: 'Vastleggen',
-      line: 'Wat jullie maken, in beeld dat klopt.',
-      items: ['Bedrijfsfilm', 'Wervingsvideo', 'Explainer en productfilm', 'Eventregistratie', 'Fotografie', 'Drone', 'Social content en reels', 'AI-productbeelden'],
-      note: 'Één draaidag levert een maand aan content op.', // Één: in hoofdletters ÉÉN
-      media: { type: 'motion', name: 'loop-boterlap-tafel', alt: 'Gerechten op tafel bij Boterlap' },
+      label: 'Vastleggen',
+      rows: [
+        { icon: 'video', name: 'Video', line: 'Bedrijfsfilm, wervingsvideo, explainer en aftermovie.' },
+        { icon: 'camera', name: 'Fotografie', line: 'Mensen, producten, locaties en events.' },
+        { icon: 'drone', name: 'Drone', line: 'Het overzicht dat je vanaf de grond niet ziet.' },
+        { icon: 'reel', name: 'Social content', line: 'Reels en shorts. Een maand aan content uit één draaidag.' },
+        { icon: 'spark', name: 'AI-productbeelden', line: 'Productbeelden in elke setting, zonder nieuwe shoot.' },
+      ],
     },
     {
-      no: '02',
-      word: 'Verspreiden',
-      line: 'Op het juiste kanaal, bij de juiste mensen.',
-      items: ['Contentstrategie en planning', 'Social media beheer', 'Advertenties op Meta en LinkedIn', 'Vacaturecampagnes', 'Lanceringscampagnes'],
-      media: { type: 'still', name: 'social-content-behind-the-scenes', alt: 'Achter de schermen bij een social-shoot' },
+      label: 'Verspreiden',
+      rows: [
+        { icon: 'plan', name: 'Strategie en contentplan', line: 'Wat je laat zien, waar en wanneer.' },
+        { icon: 'calendar', name: 'Social media beheer', line: 'Plannen en posten, elke week.' },
+        { icon: 'target', name: 'Advertenties', line: 'Campagnes op Meta en LinkedIn die we testen en bijsturen.' },
+        { icon: 'people', name: 'Vacaturecampagnes', line: 'Video, vacature-ads en een rapport over sollicitaties.' },
+      ],
     },
     {
-      no: '03',
-      word: 'Vullen',
-      line: 'Sollicitaties, aanvragen, reserveringen, tickets. Elke maand zie je wat het oplevert.',
-      items: ['Maandrapport in gewone taal', 'Bijsturen op wat werkt', 'Garantie op bereik voor maandpartners'],
-      media: { type: 'still', name: 'rodeo-film-bandshoot', alt: 'Band in rood licht' },
+      label: 'Vullen',
+      rows: [
+        { icon: 'chart', name: 'Rapportage', line: 'Elke maand in gewone taal: bereik, reacties en aanvragen.' },
+        { icon: 'shield', name: 'Garantie', line: 'Meer weergaven binnen drie maanden, of de volgende maand gratis.', href: '/#garantie' },
+      ],
     },
   ],
 };
 
-// Diensten voor het aanvraagformulier en de branchepagina's (niet meer op de homepage).
-export const SERVICES = [
-  { code: 'A-01', title: 'Bedrijfsfilm', line: 'Wie jullie zijn, in 90 seconden.' },
-  { code: 'A-02', title: 'Recruitmentfilm', line: 'Mensen die solliciteren omdat ze de film zagen.' },
-  { code: 'A-03', title: 'Explainer / productfilm', line: 'Ingewikkeld wordt in één keer duidelijk.' },
-  { code: 'A-04', title: 'Fotografie', line: 'Mensen, producten, locaties.' },
-  { code: 'A-05', title: 'Drone', line: 'Het overzicht dat je vanaf de grond niet ziet.' },
-  { code: 'A-06', title: 'Social content', line: 'Een maand aan content uit één dag.' },
-];
+export const SECTORS = {
+  head: ['Voor wie we werken.', 'Elke sector een eigen verhaal.'],
+  more: 'Bekijk',
+};
 
-export const SAMENWERKEN = {
-  label: 'Samenwerken',
-  heading: 'Begin met één project. Blijf voor het resultaat.',
-  monthly: {
-    title: 'Maandelijks',
-    cards: [
-      { name: 'Werving', line: 'Een vacaturecampagne die blijft lopen. Video, vacature-ads en elke maand een rapport over sollicitaties.', price: '[IN TE VULLEN]' },
-      { name: 'Merk', line: 'Elke maand nieuwe content en een social kanaal dat loopt. Jullie hoeven niet zelf achter de camera of de planning.', price: '[IN TE VULLEN]' },
-      { name: 'Partner', line: 'Strategie, content, social beheer en advertenties in één team. Elke maand bijsturen op wat werkt.', price: '[IN TE VULLEN]' },
-    ],
-  },
-  project: {
-    title: 'Per project',
-    items: ['Bedrijfsvideo', 'Ads Pack', 'Werving Pack', 'Launch Pack', 'Event', 'Fotografie'],
-    line: 'Liever eerst één project? Dat kan ook.',
-  },
+export const WORK = {
+  head: ['Dit lieten we zien.', 'Een greep uit het werk.'],
+  all: 'Al het werk',
+};
+
+export const TOGETHER = {
+  head: ['Begin met één project.', 'Blijf voor het resultaat.'],
+  monthlyLabel: 'Maandelijks',
+  monthly: [
+    { name: 'Werving', line: 'Een vacaturecampagne die blijft lopen. Video, vacature-ads en elke maand een rapport over sollicitaties.', price: '[IN TE VULLEN]' },
+    { name: 'Merk', line: 'Elke maand nieuwe content en een social kanaal dat loopt. Jullie hoeven niet zelf achter de camera of de planning.', price: '[IN TE VULLEN]' },
+    { name: 'Partner', line: 'Strategie, content, social beheer en advertenties in één team. Elke maand bijsturen op wat werkt.', price: '[IN TE VULLEN]' },
+  ],
+  project: 'Liever eerst één project? Bedrijfsvideo · Ads Pack · Werving Pack · Launch Pack · Event · Fotografie',
   guarantee: {
-    heading: 'Vullen. Of gratis.',
+    head: 'Vullen. Of gratis.',
     text: 'Meer weergaven binnen drie maanden, of de volgende maand is gratis. Geldt voor maandpartners. Hoe we meten lees je bij de vragen.',
   },
 };
 
-export const BRANCHES_SECTION = {
-  label: 'Branches',
-  heading: ['Elke sector', 'een eigen verhaal.'],
-};
-
 export const ABOUT = {
-  label: 'Over XPSR',
-  heading: 'Een bureau dat zelf draait.',
-  lead: 'Yorke en Liam. Yorke doet strategie, klantcontact en fotografie, Liam film, productie en techniek. Waar een reclamebureau het beeld inkoopt, maken wij het zelf. Dat scheelt schakels, tijd en geld. Vanuit Harderwijk, door heel Nederland.',
+  head: ['Een bureau dat zelf draait.', 'Vanuit Harderwijk, door heel Nederland.'],
+  body: 'Yorke en Liam. Yorke doet strategie, klantcontact en fotografie, Liam film, productie en techniek. Waar een reclamebureau het beeld inkoopt, maken wij het zelf. Dat scheelt schakels, tijd en geld.',
   link: 'Over ons en hoe we werken',
-  facts: [
-    { big: '10+', small: 'Merken in ons portfolio' },
-    { big: '6', small: 'Branches' },
-    { big: '2 weken', small: 'Van opname tot oplevering' },
-    { big: '1 team', small: 'Van idee tot rapport' },
-  ],
   trust: 'VCA Vol · Drone A1/A2/A3 · Eigen klantportaal voor feedback en oplevering',
 };
 
-// TODO XPSR: toestemming per klant checken; monochrome SVG-logo's aanleveren (fase 5).
-export const CLIENTS = {
-  heading: 'Ze gingen je voor.',
-  names: ['REYM', 'WIKO', 'E-tronic', 'HBM Machines', 'Lichtbedrijf', 'Bij RoSa', 'Verlan', 'De Zwarte Boer', 'Buitenplaats Het Loo', 'YOUNG Group'],
-  // Alleen echte quotes, door XPSR aangeleverd: { text, name, role, company }. Leeg = sectie verborgen.
-  quotes: [],
+// Alleen echte quotes, door XPSR aangeleverd: { text, name, role, company }. Leeg = sectie verborgen.
+export const QUOTES = {
+  head: 'Wat klanten zeggen.',
+  items: [],
 };
 
-// Vragen. Vraag 5 bevat [IN TE VULLEN] en wordt tot die tijd niet getoond.
+// Vraag 5 bevat [IN TE VULLEN] en staat tot die tijd niet live.
 export const FAQ = {
-  label: 'Vragen',
-  heading: 'Vragen over samenwerken.',
+  head: 'Vragen over samenwerken.',
   items: [
     {
       q: 'Maken jullie alleen de content, of doen jullie ook de marketing?',
@@ -163,13 +150,34 @@ export const FAQ = {
   ],
 };
 
-export const CTA = {
-  ask: 'Klaar om gezien te worden?',
-  call: { before: 'Liever bellen? Yorke: ', number: '+31 6 551 880 54', href: 'tel:+31655188054' },
+export const CLOSING = {
+  label: 'Volgende stap',
+  head: 'Klaar om gezien te worden?',
+  call: { label: 'Bel Yorke', href: 'tel:+31655188054' },
 };
 
 export const FOOTER = {
-  tagline: 'Content- en marketingbureau uit Harderwijk. Strategie, film, foto, social en advertenties.',
-  services: ['Strategie', 'Social media beheer', 'Advertenties', 'Werving', 'Bedrijfsfilm', 'Fotografie', 'Drone'],
-  base: '© 2026 XPSR Studio · KVK 99889102',
+  services: ['Strategie', 'Social media beheer', 'Advertenties', 'Vacaturecampagnes', 'Video', 'Fotografie', 'Drone'],
+  studio: [
+    { to: '/cases', label: 'Werk' },
+    { to: '/over-ons', label: 'Over ons' },
+    { to: '/contact', label: 'Contact' },
+  ],
+  // TODO XPSR: Privacy en Algemene voorwaarden bestaan nog niet als pagina; tot dan niet getoond.
+  legal: [
+    { label: 'Privacy', to: '[IN TE VULLEN]' },
+    { label: 'Algemene voorwaarden', to: '[IN TE VULLEN]' },
+  ],
+  kvk: 'KVK 99889102',
+  copyright: '© 2026 XPSR Studio',
 };
+
+// Diensten voor het aanvraagformulier en de branchepagina's (niet op de homepage).
+export const SERVICES = [
+  { code: 'A-01', title: 'Bedrijfsfilm', line: 'Wie jullie zijn, in 90 seconden.' },
+  { code: 'A-02', title: 'Recruitmentfilm', line: 'Mensen die solliciteren omdat ze de film zagen.' },
+  { code: 'A-03', title: 'Explainer / productfilm', line: 'Ingewikkeld wordt in één keer duidelijk.' },
+  { code: 'A-04', title: 'Fotografie', line: 'Mensen, producten, locaties.' },
+  { code: 'A-05', title: 'Drone', line: 'Het overzicht dat je vanaf de grond niet ziet.' },
+  { code: 'A-06', title: 'Social content', line: 'Een maand aan content uit één dag.' },
+];

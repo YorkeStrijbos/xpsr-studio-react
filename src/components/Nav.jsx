@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ApertureLink } from './Aperture.jsx';
 import { useOpenReel } from './Reel.jsx';
-import { MiniViewfinder } from './Viewfinder.jsx';
 import { lockScroll } from '../lib/scroll.js';
 import { DUR, EASE, STAGGER, gsap, prefersReducedMotion } from '../lib/motion.js';
 import { hexClipPath } from '../motion/iris.js';
@@ -11,27 +10,18 @@ import '../styles/nav.css';
 
 // Ankers (#) verwijzen naar secties op de homepage: Diensten is de sectie Aanpak.
 const LINKS = [
-  { to: '/cases', label: 'Werk' },
   { to: '/#aanpak', label: 'Diensten' },
+  { to: '/cases', label: 'Werk' },
   { to: '/#branches', label: 'Branches' },
   { to: '/over-ons', label: 'Over ons' },
   { to: '/contact', label: 'Contact' },
 ];
 const isActive = (to, pathname) => !to.includes('#') && pathname.startsWith(to);
 
-function PlayIcon() {
-  return (
-    <svg className="btn__icon" viewBox="0 0 10 12" aria-hidden="true">
-      <path d="M0 0l10 6-10 6z" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function Wordmark() {
   return (
     <span className="wordmark">
-      <span className="wordmark__main">XPSR</span>
-      <span className="wordmark__sub">Studio</span>
+      XPSR <span className="wordmark__sub">Studio</span>
     </span>
   );
 }
@@ -44,6 +34,7 @@ export default function Nav() {
   const toggleRef = useRef(null);
   const menuRef = useRef(null);
 
+  // Bovenaan staat het menu op de paginagrond; na scrollen wordt het een afgeronde donkere balk.
   // Verbergen bij omlaag scrollen, terug bij omhoog. Lenis scrolt het venster zelf, dus het scroll-event volstaat.
   // Drempel van 6 px tegen trillen; de eerste 120 px blijft hij altijd staan.
   const [hidden, setHidden] = useState(false);
@@ -101,8 +92,6 @@ export default function Nav() {
     >
       <div className="nav__inner container">
         <ApertureLink to="/" className="nav__logo" aria-label="XPSR Studio, naar home">
-          {/* Op home start het grote vizier hier naast het logo; elders staat het mini-vizier. */}
-          {pathname !== '/' && <MiniViewfinder />}
           <Wordmark />
         </ApertureLink>
 
@@ -121,7 +110,7 @@ export default function Nav() {
 
         <div className="nav__actions">
           <button type="button" className="btn nav__reel" onClick={openReel}>
-            <PlayIcon /> Reel
+            Reel
           </button>
           <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary nav__cta">
             {CTA_PRIMARY.labelKort}
@@ -158,7 +147,7 @@ export default function Nav() {
                 openReel();
               }}
             >
-              <PlayIcon /> {CTA_SECONDARY.label}
+              {CTA_SECONDARY.label}
             </button>
             <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
               {CTA_PRIMARY.label}

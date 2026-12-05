@@ -5,6 +5,7 @@
  *
  * Velden per branche:
  *   slug, name      url en naam
+ *   icon            lijnicoon (components/clean/Icon.jsx) voor de homepage zolang niet elke branche een still heeft
  *   card            één zin voor de kaart op de homepage
  *   image           still uit src/assets/media voor kaart en hero (null = kaart verborgen op de homepage)
  *   onSite          alleen industrie en bouw: wat van de homepage hierheen ging (VCA Vol, C2-drone, doorwerken)
@@ -34,6 +35,7 @@ const FAQ_LOCATIE = {
 export const BRANCHES = [
   {
     slug: 'industrie',
+    icon: 'factory',
     name: 'Industrie',
     card: 'Vakmensen vinden en laten zien wat je kunt. VCA Vol, dus ook op locaties waar anderen niet binnenkomen.',
     image: 'reym-locatie',
@@ -47,6 +49,7 @@ export const BRANCHES = [
   },
   {
     slug: 'bouw',
+    icon: 'build',
     name: 'Bouw',
     card: 'Projecten die opdrachtgevers overtuigen en vakmensen aantrekken.',
     // Bestaand beeld uit de repo: steiger met vakman (bestandsnaam one-love-cruise). TODO XPSR: bevestigen.
@@ -61,6 +64,7 @@ export const BRANCHES = [
   },
   {
     slug: 'horeca',
+    icon: 'food',
     name: 'Horeca',
     card: 'Gasten die je vinden, reserveren en terugkomen.',
     image: 'rosel-de-lekkerste-broodjeszaak-van-amsterdam',
@@ -73,6 +77,7 @@ export const BRANCHES = [
   },
   {
     slug: 'events',
+    icon: 'ticket',
     name: 'Events',
     card: 'Kaartverkoop vóór het event, energie lang erna.',
     image: 'bij-rosa',
@@ -85,6 +90,7 @@ export const BRANCHES = [
   },
   {
     slug: 'zorg',
+    icon: 'care',
     name: 'Zorg',
     card: 'Collega’s die bij jullie passen, en families die vertrouwen krijgen.',
     image: null,
@@ -97,6 +103,7 @@ export const BRANCHES = [
   },
   {
     slug: 'retail',
+    icon: 'bag',
     name: 'Retail',
     card: 'Producten die online verkopen, winkels waar mensen naartoe willen.',
     image: null,
