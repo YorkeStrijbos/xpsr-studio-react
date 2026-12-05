@@ -12,7 +12,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Eén bron: `src/config/cta.js` (`CTA_PRIMARY`: label "Plan een gratis contentscan", labelKort "Gratis contentscan", href `/contact?onderwerp=contentscan`, microcopy). Elke primaire knop leest daaruit. "Plan een draaidag" bestaat niet meer als knop of kop.
 
 ## Designsysteem (rustig en clean, opbouw naar identia.com; geen teksten, beelden, kleuren of vormen van identia)
-- **Kleur:** zwart #0B0B0B (basis), off-white #EDE8DF (tekst op zwart), crème #EEE9E1 met #141414 (lichte secties, `.on-cream`), grijs #8B857E (tweede regels; kleine grijze tekst op crème #645F58 voor contrast). Rood #CA2B39 alleen voor de REC-stip, de primaire knoppen, de doorhaling in de statement-kop en de gloed achter de footer.
+- **Kleur:** zwart #0B0B0B (basis), off-white #EDE8DF (tekst op zwart), crème #EEE9E1 met #141414 (lichte secties, `.on-cream`), grijs #8B857E (tweede regels; kleine grijze tekst op crème #645F58 voor contrast). Rood #CA2B39 alleen voor de REC-stip, de primaire knoppen, de doorhaling in de statement-kop en de vloeiende rood-zwarte gloed (`components/FluidGlow.jsx`) achter de slot-CTA/footer en in de garantiekaart.
 - **Letters:** één grotesk (Geist) voor alles, 400 of 500, koppen in zinsletters, nooit hoofdletters. Anton (`--font-wordmark`) alleen voor het XPSR-woordmerk in de footer.
 - **Koppen in twee tinten** (`.head2`, `components/clean/Head2.jsx`): eerste zin hoofdkleur, tweede grijs; clamp 40 tot 72px, regelafstand 1.05, hooguit drie regels.
 - **Labels** (`.lbl`): klein, mono, hoofdletters, 0.08em, met vier zoekerhoekjes in plaats van een kader.
@@ -20,7 +20,8 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - **Scheidingen:** haarlijnen 1px op 10%. Geen boxen of gekleurde vlakken als scheiding.
 - **Knoppen:** 40px hoog, radius 10px. Primair rood met witte REC-stip; secundair op zwart #1E1E1E; op crème zwart met crème tekst.
 - **Beweging:** rustig. Koppen per regel van grijs naar hun kleur (`motion/clean.js`). Geen eigen cursor, geen marquees, geen HUD of camera-overlay, geen video in letters, geen grote REC-knop.
-- Homepage-componenten: `src/components/clean/`, stijlen `src/styles/clean.css`; hero-montage en labels per fragment in `src/config/hero-clips.js`.
+- Homepage-componenten: `src/components/clean/`, stijlen `src/styles/clean.css`.
+- Hero: alleen de video (`public/media/hero-reel.mp4`, uit eigen videoclips), geen labels of eyebrow; grote kop linksonder, direct boven de tekst en de knop.
 
 ## Copy
 - Homepage-copy in `src/content/home.js`, cases in `src/data/cases.js`.

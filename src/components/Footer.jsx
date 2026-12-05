@@ -5,6 +5,7 @@ import { CLOSING, FOOTER } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { BRANCHES } from '../content/branches.js';
 import { filled } from '../data/cases.js';
+import FluidGlow from './FluidGlow.jsx';
 import '../styles/footer.css';
 
 const SOCIAL_ICONS = {
@@ -14,7 +15,7 @@ const SOCIAL_ICONS = {
 };
 
 /*
- * Slot-CTA en footer op zwart dat naar onderen overgaat in een langzaam bewegende rode gloed (#CA2B39 en #5E0B14)
+ * Slot-CTA en footer op zwart dat naar onderen overgaat in een vloeiende, bewegende rood-zwarte gloed (FluidGlow)
  * met lichte korrel. Links op zwart het label en de kop, rechts microcopy en knoppen. Daaronder twee afgeronde
  * crème panelen: links de sitemap, rechts het woordmerk en de juridische regel.
  */
@@ -26,8 +27,7 @@ export default function Footer() {
 
   return (
     <footer className="ft">
-      <div className="ft__glow" aria-hidden="true" />
-      <div className="ft__grain" aria-hidden="true" />
+      <FluidGlow className="ft__glow" />
 
       {showClosing && (
         <div className="container ft__closing">

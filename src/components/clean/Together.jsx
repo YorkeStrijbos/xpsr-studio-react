@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ApertureLink } from '../Aperture.jsx';
 import Head2 from './Head2.jsx';
+import FluidGlow from '../FluidGlow.jsx';
 import { TOGETHER as T } from '../../content/home.js';
 import { CTA_PRIMARY } from '../../config/cta.js';
 import { filled } from '../../data/cases.js';
@@ -44,6 +45,7 @@ export default function Together() {
         <p className="ch-muted ch-project">{T.project}</p>
 
         <div id="garantie" className="ch-guarantee">
+          <FluidGlow className="ch-guarantee__glow" />
           <span className="ch-rec" aria-hidden="true" />
           <h3 className="ch-guarantee__head">{T.guarantee.head}</h3>
           <p className="ch-guarantee__text">{T.guarantee.text}</p>

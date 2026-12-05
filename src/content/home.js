@@ -13,7 +13,6 @@ export const META = {
 };
 
 export const HERO = {
-  label: 'Content- en marketingbureau · Harderwijk',
   head: ['Jullie maken het.', 'Wij laten het zien.'],
   sub: 'Film, foto, social en advertenties voor bedrijven die beter zijn dan hun beeld nu laat zien. Eén team dat het bedenkt, maakt, verspreidt en meet.',
 };

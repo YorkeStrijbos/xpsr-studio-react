@@ -132,62 +132,28 @@
   pointer-events: none;
 }
 
-.ch-hero__tags {
+.ch-hero__text {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.ch-hero__tag {
-  position: absolute;
-  color: var(--white);
-  background-color: rgb(11 11 11 / 0.35);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: ch-tag-in 0.6s var(--ease-reveal) both;
-}
-
-.ch-hero__tag:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-@keyframes ch-tag-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-.ch-hero__top {
-  position: absolute;
-  top: clamp(24px, 4vw, 56px);
   left: clamp(20px, 4vw, 56px);
   right: clamp(20px, 4vw, 56px);
-  display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-}
-
-.ch-hero__head {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-hero);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-}
-
-.ch-hero__head span {
-  display: block;
-}
-
-.ch-hero__bottom {
-  position: absolute;
-  left: clamp(20px, 4vw, 56px);
   bottom: clamp(24px, 4vw, 56px);
   display: grid;
   justify-items: start;
   gap: var(--space-3);
+}
+
+/* Groot, en direct boven de tekst: kop, tekst en knop vormen één blok linksonder. */
+.ch-hero__head {
+  margin: 0 0 calc(-1 * var(--space-1));
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 1.6rem + 6.4vw, 9rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.ch-hero__head span {
+  display: block;
 }
 
 .ch-hero__sub {
@@ -215,12 +181,6 @@
     background:
       linear-gradient(0deg, rgb(11 11 11 / 0.85) 0%, rgb(11 11 11 / 0.2) 60%),
       linear-gradient(180deg, rgb(11 11 11 / 0.7) 0%, rgb(11 11 11 / 0) 45%);
-  }
-  .ch-hero__tags {
-    display: none;
-  }
-  .ch-hero__bottom {
-    right: 20px;
   }
 }
 
@@ -728,6 +688,29 @@
   scroll-margin-top: calc(var(--nav-h) + var(--space-3));
 }
 
+/* De gloed in de garantiekaart: achter de kop links, naar rechts uitlopend in zwart zodat de tekst leesbaar blijft. */
+.ch-guarantee {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ch-guarantee > :not(.glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.ch-guarantee__glow {
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to left, rgb(0 0 0 / 0.15) 25%, #000 75%);
+  mask-image: linear-gradient(to left, rgb(0 0 0 / 0.15) 25%, #000 75%);
+}
+
+.ch-guarantee__glow .glow__field {
+  inset: -120% -10% -40%;
+  filter: blur(40px) saturate(1.2);
+}
+
 .ch-rec {
   width: 12px;
   height: 12px;
@@ -751,7 +734,7 @@
 .ch-guarantee__text {
   max-width: 46ch;
   margin: 0;
-  color: var(--grey-2);
+  color: var(--white);
 }
 
 @media (max-width: 900px) {

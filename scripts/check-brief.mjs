@@ -30,7 +30,7 @@ for (const [name, viewport] of [['1440', { width: 1440, height: 900 }], ['390', 
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
 
   // Hero: elk fragment van de montage één keer.
-  for (let t = 0; t < 11; t += 1.5) {
+  for (let t = 0; t < 11; t += 2) {
     await page.evaluate((tt) => {
       const v = document.querySelector('.ch-hero__video');
       if (v) v.currentTime = tt + 0.7;
