@@ -93,8 +93,8 @@ function Compare({ pair }) {
 }
 
 /*
- * Showreel: kop en tekst, daarna de reelkaart die tijdens het scrollen van de insetkaart naar schermvullend groeit
- * (clip-path, gekoppeld aan de scroll). Daarna verschijnen de chips. Een chip springt naar het hoofdstuk van die
+ * Showreel: kop en tekst, daarna de reelkaart die tijdens het scrollen meegroeit tot zijn volle maat, zonder pin en
+ * met zwarte randen rondom (clip-path, gekoppeld aan de scroll). Daarna verschijnen de chips. Een chip springt naar het hoofdstuk van die
  * sector; Social toont een telefoonframe. Onder de speler "Ruw vs. XPSR". Chips zonder bron of starttijd en
  * blokken zonder data zijn verborgen. De gekozen sector zet de bijpassende chip actief.
  */
@@ -123,18 +123,13 @@ export default function Statement({ chip: forced }) {
       revealHeads(root.current);
       riseIn('.ch-statement__side > *', '.ch-statement__side');
       if (prefersReducedMotion()) return;
-      // Van insetkaart (8px van de rand, radius 20, 16:9) naar schermvullend.
+      // Geen pin en geen snap: de kaart groeit gewoon mee met het scrollen, van klein naar zijn volle maat.
+      // Die volle maat houdt zwarte randen rondom (zie .rl__stage). Daarna verschijnen de chips.
       const stage = root.current.querySelector('.rl__stage');
-      const start = () => {
-        const w = window.innerWidth - 16;
-        const h = Math.min(window.innerHeight, (w * 9) / 16);
-        const y = Math.max(0, (window.innerHeight - h) / 2);
-        return `inset(${y}px 8px ${y}px 8px round 20px)`;
-      };
       gsap
-        .timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: '+=90%', pin: true, scrub: 0.4, invalidateOnRefresh: true } })
-        .fromTo(stage, { clipPath: start }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', ease: 'none', duration: 1 })
-        .fromTo('.rl__chips, .ch-reel__pill', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.8);
+        .timeline({ scrollTrigger: { trigger: stage, start: 'top bottom', end: 'center 55%', scrub: 0.5 } })
+        .fromTo(stage, { clipPath: 'inset(14% 18% 14% 18% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', duration: 1 })
+        .fromTo('.rl__chips, .ch-reel__pill', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.2 }, 0.8);
     }, root);
     return () => ctx.revert();
   }, []);

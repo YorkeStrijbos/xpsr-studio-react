@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { MANIFEST as T } from '../../content/home.js';
 import { MQ, gsap } from '../../lib/motion.js';
-import FluidGlow from '../FluidGlow.jsx';
 
 const INK = '#141414';
 const words = (text) =>
@@ -12,8 +11,9 @@ const words = (text) =>
   ));
 
 /*
- * Manifest: vier stellingen, één tegelijk, dan "Laat er licht zijn." De achtergrond is een constant bewegende
- * rood-zwarte gloed (FluidGlow), los van de scroll; een donker vlak achter de tekst houdt het contrast hoog.
+ * Manifest: vier stellingen, één tegelijk, dan "Laat er licht zijn." De achtergrond is een eigen, constant bewegende
+ * rood-zwarte gloed (vijf zachte vlekken die elk traag hun eigen baan volgen), los van de scroll. Een zacht verloop
+ * van links (waar de tekst staat) houdt het contrast hoog zonder zichtbaar vlak.
  * Alleen het slot hangt aan de scroll: een bloei vanuit het midden naar licht #F6E7D2, de tekst gaat mee naar
  * #141414, zodat de pagina doorloopt in "Wat we doen". Desktop vastgezet; mobiel een plakkende achtergrond.
  */
@@ -65,8 +65,14 @@ export default function Manifest() {
     <section ref={root} id="manifest" className="mf" aria-labelledby="mf-title">
       <div className="mf__pin">
         <div className="mf__bg" aria-hidden="true">
-          <FluidGlow className="mf__glow" />
-          <span className="mf__layer mf__shield" />
+          <span className="mf__field" aria-hidden="true">
+            <span className="mf__blob mf__blob--wine" />
+            <span className="mf__blob mf__blob--crimson" />
+            <span className="mf__blob mf__blob--ember" />
+            <span className="mf__blob mf__blob--night" />
+            <span className="mf__blob mf__blob--amber" />
+          </span>
+          <span className="mf__read" />
           <span className="mf__bloom" />
           <span className="fx-grain" />
         </div>

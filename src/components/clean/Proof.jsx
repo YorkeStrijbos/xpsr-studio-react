@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { PROOF } from '../../content/home.js';
+import FluidGlow from '../FluidGlow.jsx';
 import { gsap, prefersReducedMotion } from '../../lib/motion.js';
 import { riseIn } from '../../motion/clean.js';
 
@@ -32,6 +33,7 @@ export default function Proof() {
 
   return (
     <section ref={root} className="ch-proof" aria-label={PROOF.label}>
+      <FluidGlow className="ch-proof__glow" />
       <div className="container">
         <h2 className="ch-proof__h">
           <span className="lbl">{PROOF.label}</span>

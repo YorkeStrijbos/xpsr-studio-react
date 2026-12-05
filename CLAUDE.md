@@ -24,6 +24,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 ## Databestanden
 - `src/data/cases.ts`: cases met klant, sector, resultaat, aanpak, deliverables, periode, kanalen, media, quote. Kaart en casepagina tonen het resultaat eerst; zonder resultaat de aanpak, zonder beide de regel.
 - `src/data/prospects.ts`: persoonlijke pagina's /voor/:slug (noindex, niet in de sitemap). Het voorbeeld werkt alleen in development.
+- Showreel: geen pin; de kaart groeit mee met de scroll tot zijn volle maat, met zwarte randen rondom.
 - `src/config/reels.js`: chips (starttijden in de hoofdreel), Social-feed en "Ruw vs. XPSR"-paren; zonder data verborgen. Met ?demo=1 in development voorbeelddata.
 - `src/config/goals.js`: de negen doelen en de volgorde per sector.
 
@@ -46,7 +47,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 
 ## Verloop
 - Palet: zwart #0B0B0B · nachtrood #1A0508 · karmijn #5E0B14 · XPSR-rood #CA2B39 · gloed #E4572E · amber #F2A65A · licht #F6E7D2 · crème #EEE9E1.
-- Verloop alleen in: het manifest (`clean/Manifest.jsx`: een constant bewegende rood-zwarte gloed, `FluidGlow`, los van de scroll, met een donker vlak achter de tekst; alleen het slot hangt aan de scroll: een bloei naar #F6E7D2), het begin van "Wat we doen" (#F6E7D2 naar crème binnen 40%), de doel-tabs (eigen verloop per tab, crossfade 600 ms), de garantiekaart en de footer (`FluidGlow`). Hero, logo's, cases en FAQ blijven rustig.
+- Verloop alleen in: het manifest (`clean/Manifest.jsx`: een eigen, constant bewegende rood-zwarte gloed van vijf vlekken, los van de scroll, met een zacht verloop van links voor de leesbaarheid; alleen het slot hangt aan de scroll: een bloei naar #F6E7D2), direct onder de hero (`FluidGlow` in `clean/Proof.jsx`, gedempt, niet over de hero heen), het begin van "Wat we doen" (#F6E7D2 naar crème binnen 40%), de doel-tabs (eigen verloop per tab, crossfade 600 ms), de garantiekaart en de footer (`FluidGlow`). Hero, logo's, cases en FAQ blijven rustig.
 - Over elk verloop korrel (`.fx-grain`, SVG-ruis op 7%, overlay). Alleen opacity en transform animeren, nooit blur. Reduced motion: vaste standen.
 - Tekst op een verloop: contrast minstens 4.5:1 (`node scripts/check-manifest.mjs` meet het tegen de echte pixels).
 
