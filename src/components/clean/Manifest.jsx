@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { MANIFEST as T } from '../../content/home.js';
 import { MQ, gsap } from '../../lib/motion.js';
+import FluidGlow from '../FluidGlow.jsx';
 
 const INK = '#141414';
 const words = (text) =>
@@ -11,12 +12,10 @@ const words = (text) =>
   ));
 
 /*
- * Manifest: vier stellingen, één tegelijk, dan "Laat er licht zijn." Het verloop hoort bij de scrollvoortgang:
- * zwart, een karmijn gloed linksonder, de gloed groeit met rood in de kern en een tweede gloed rechtsboven, gloed en
- * amber vullen de onderste helft, warm en vol (met een donker vlak achter de tekst voor contrast), en bij het slot
- * een bloei vanuit het midden naar licht #F6E7D2. De tekst gaat dan mee naar #141414. Lagen: gestapelde
- * radial-gradients waarvan alleen opacity en transform bewegen (geen blur). Korrel erover tegen banding.
- * Desktop vastgezet; mobiel een plakkende achtergrond onder de tekst; reduced motion per stelling een vaste stand.
+ * Manifest: vier stellingen, één tegelijk, dan "Laat er licht zijn." De achtergrond is een constant bewegende
+ * rood-zwarte gloed (FluidGlow), los van de scroll; een donker vlak achter de tekst houdt het contrast hoog.
+ * Alleen het slot hangt aan de scroll: een bloei vanuit het midden naar licht #F6E7D2, de tekst gaat mee naar
+ * #141414, zodat de pagina doorloopt in "Wat we doen". Desktop vastgezet; mobiel een plakkende achtergrond.
  */
 export default function Manifest() {
   const root = useRef(null);
@@ -25,22 +24,6 @@ export default function Manifest() {
     const el = root.current;
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      // De verloop-tijdlijn: per stelling één eenheid (0 tot 4), slot op 4.
-      const bg = (withTurn = true) => {
-        const tl = gsap
-          .timeline({ defaults: { ease: 'power1.inOut' } })
-          .fromTo('.mf__l1', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6 }, 0)
-          .to('.mf__l1', { scale: 1.4, duration: 0.6 }, 1)
-          .fromTo('.mf__l2', { opacity: 0, scale: 0.7 }, { opacity: 0.9, scale: 1, duration: 0.6 }, 1)
-          .fromTo('.mf__l3', { opacity: 0 }, { opacity: 0.55, duration: 0.6 }, 1)
-          .fromTo('.mf__l4', { opacity: 0, yPercent: 20 }, { opacity: 0.85, yPercent: 0, duration: 0.6 }, 2)
-          .fromTo('.mf__shield', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2)
-          .to('.mf__l4', { opacity: 1, scale: 1.15, duration: 0.6 }, 3)
-          .to('.mf__l2', { scale: 1.35, duration: 0.6 }, 3)
-          .to('.mf__l3', { opacity: 0.85, duration: 0.6 }, 3);
-        if (withTurn) turn(tl, 4.25);
-        return tl;
-      };
       // Slot: bloei naar licht, de tekst gaat mee naar #141414.
       const turn = (tl, at) =>
         tl
@@ -58,17 +41,17 @@ export default function Manifest() {
           tl.to(w, { opacity: 1, duration: 0.5 / w.length, stagger: 0.5 / w.length }, i);
           if (i < items.length - 1) tl.to(item, { autoAlpha: 0, duration: 0.08 }, i + 0.78).to(items[i + 1], { autoAlpha: 1, duration: 0.08 }, i + 0.86);
         });
-        tl.add(bg(), 0).to({}, { duration: 0.2 }, '>');
+        turn(tl, items.length - 1 + 0.25);
+        tl.to({}, { duration: 0.2 }, '>');
         gsap.timeline({ scrollTrigger: { trigger: '.mf__pin', start: 'top top', end: `+=${items.length * 60}%`, pin: true, scrub: 0.4 } }).add(tl);
       });
 
-      // Mobiel: tekst loopt gewoon, de plakkende achtergrond volgt de voortgang van de hele sectie.
+      // Mobiel: tekst loopt gewoon over de plakkende, constant bewegende achtergrond.
       mm.add(MQ.motionMobile, () => {
         gsap.utils.toArray('.mf__item', el).forEach((item) => {
           gsap.fromTo(item.querySelectorAll('.mf__w'), { opacity: 0.12 }, { opacity: 1, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: item, start: 'top 80%', end: 'center 50%', scrub: true } });
         });
-        // Stellingen 1 tot 4 over de lengte van de lijst, het slot apart op het moment dat het in beeld komt.
-        gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', endTrigger: '.mf__item--turn', end: 'top 85%', scrub: 0.4 } }).add(bg(false));
+        // Het slot op het moment dat het in beeld komt.
         turn(gsap.timeline({ scrollTrigger: { trigger: '.mf__item--turn', start: 'top 75%', end: 'center 50%', scrub: 0.4 } }), 0);
       });
     }, el);
@@ -82,10 +65,7 @@ export default function Manifest() {
     <section ref={root} id="manifest" className="mf" aria-labelledby="mf-title">
       <div className="mf__pin">
         <div className="mf__bg" aria-hidden="true">
-          <span className="mf__layer mf__l1" />
-          <span className="mf__layer mf__l2" />
-          <span className="mf__layer mf__l3" />
-          <span className="mf__layer mf__l4" />
+          <FluidGlow className="mf__glow" />
           <span className="mf__layer mf__shield" />
           <span className="mf__bloom" />
           <span className="fx-grain" />
