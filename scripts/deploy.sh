@@ -3,8 +3,9 @@
 # Gebruik: npm run deploy
 set -e
 GITHUB_PAGES=1 npm run build
-# Pages kent geen SPA-routing: 404.html is een kopie van de app, zodat /cases/... direct werkt.
-cp dist/index.html dist/404.html
+# Prerenderen: elke pagina als statische HTML (tekst zichtbaar zonder JavaScript), plus sitemap.xml.
+# Het script bewaart de SPA-shell als 404.html, zodat niet-geprerenderde routes ook werken.
+GITHUB_PAGES=1 node scripts/prerender.mjs
 touch dist/.nojekyll
 cd dist
 git init -q -b gh-pages

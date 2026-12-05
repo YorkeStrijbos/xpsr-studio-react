@@ -49,6 +49,11 @@
   letter-spacing: -0.03em;
 }
 
+.ft__head-b {
+  display: block;
+  color: var(--grey);
+}
+
 .ft__ask {
   display: grid;
   gap: var(--space-3);

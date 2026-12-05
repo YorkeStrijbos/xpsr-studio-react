@@ -33,7 +33,10 @@ export default function Footer() {
         <div className="container ft__closing">
           <div>
             <p className="lbl">{CLOSING.label}</p>
-            <h2 className="ft__head">{CLOSING.head}</h2>
+            <h2 className="ft__head">
+              {CLOSING.head[0]}
+              <span className="ft__head-b">{CLOSING.head[1]}</span>
+            </h2>
           </div>
           <div className="ft__ask">
             <p>{CTA_PRIMARY.microcopy}</p>
@@ -56,8 +59,8 @@ export default function Footer() {
               <p className="lbl">Diensten</p>
               <ul>
                 {FOOTER.services.map((s) => (
-                  <li key={s}>
-                    <ApertureLink to="/#aanpak">{s}</ApertureLink>
+                  <li key={s.label}>
+                    <ApertureLink to={s.to}>{s.label}</ApertureLink>
                   </li>
                 ))}
               </ul>

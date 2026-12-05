@@ -8,9 +8,9 @@ import { hexClipPath } from '../motion/iris.js';
 import { CTA_PRIMARY, CTA_SECONDARY } from '../config/cta.js';
 import '../styles/nav.css';
 
-// Ankers (#) verwijzen naar secties op de homepage: Diensten is de sectie Aanpak.
+// Ankers (#) verwijzen naar secties op de homepage: Diensten is de sectie Wat we doen.
 const LINKS = [
-  { to: '/#aanpak', label: 'Diensten' },
+  { to: '/#wat-we-doen', label: 'Diensten' },
   { to: '/cases', label: 'Werk' },
   { to: '/#branches', label: 'Branches' },
   { to: '/over-ons', label: 'Over ons' },

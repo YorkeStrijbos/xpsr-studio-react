@@ -45,7 +45,7 @@ function PauseIcon() {
  * en heeft altijd een pauzeknop. Bij reduced motion start hij gepauzeerd op de poster.
  */
 export const LoopVideo = forwardRef(function LoopVideo(
-  { name, slot, className, eager = false, active = true, label = 'video' },
+  { name, slot, className, eager = false, active = true, label = 'video', toggle = true },
   forwardedRef,
 ) {
   // slot: een media-slot uit data/media.js. Eerst het aangeleverde bestand, anders de fallback.
@@ -117,7 +117,7 @@ export const LoopVideo = forwardRef(function LoopVideo(
         {near && <source src={m.mp4} type="video/mp4" />}
         {near && m.webm && <source src={m.webm} type="video/webm" />}
       </video>
-      {!reduced && (
+      {!reduced && toggle && (
         <button
           type="button"
           className="media-toggle"

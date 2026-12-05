@@ -2,7 +2,7 @@ import { ApertureLink } from '../components/Aperture.jsx';
 import { usePageTitle } from '../lib/usePageTitle.js';
 
 export default function NotFound() {
-  usePageTitle('Niet gevonden');
+  usePageTitle('Niet gevonden', 'Deze pagina bestaat niet (meer). Ga terug naar de homepage van XPSR.');
   return (
     <header className="page-head page-head--center container">
       <span className="mono label--red">404</span>

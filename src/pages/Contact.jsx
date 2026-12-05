@@ -21,6 +21,8 @@ export default function Contact() {
   const topicParam = params.get('onderwerp');
   const initialTopic = T.form.topics.some((t) => t.value === topicParam) ? topicParam : '';
   const scan = initialTopic === 'contentscan';
+  // ?doel=... uit "Kies je doel" gaat mee in de mail.
+  const goal = params.get('doel');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -29,6 +31,7 @@ export default function Contact() {
     const topic = T.form.topics.find((t) => t.value === f.get('topic'));
     const body = [
       `Onderwerp: ${topic?.label ?? '-'}`,
+      ...(goal ? [`Doel: ${goal}`] : []),
       `Wat: ${what.length ? what.join(', ') : '-'}`,
       `Branche: ${f.get('branche') || '-'}`,
       `Wanneer: ${f.get('when') || '-'}`,

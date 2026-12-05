@@ -36,7 +36,7 @@ function CaseMeta({ c, className = '' }) {
 export default function CaseDetail() {
   const { slug } = useParams();
   const c = getCase(slug);
-  usePageTitle(c && hasMedia(c) ? c.client : 'Niet gevonden');
+  usePageTitle(c && hasMedia(c) ? c.client : 'Niet gevonden', c && filled(c.line) ? `${c.client}: ${c.line} Gemaakt door XPSR.` : undefined);
   if (!c || !hasMedia(c)) return <NotFound />;
 
   const next = nextCase(c.slug);

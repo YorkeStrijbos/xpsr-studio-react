@@ -15,7 +15,7 @@ const STEPS = ABOUT_PAGE.find((a) => a.steps)?.steps ?? [];
  * met de vijf stappen, de trust-regel en de klanten. Portretten volgen zodra er foto's zijn (geen lege kaders).
  */
 export default function About() {
-  usePageTitle('Over ons');
+  usePageTitle('Over ons', 'Over XPSR: Yorke en Liam maken het beeld zelf, van strategie tot film. Een content- en marketingbureau uit Harderwijk, voor heel Nederland.');
   const root = useRef(null);
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {

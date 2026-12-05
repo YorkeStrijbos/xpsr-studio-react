@@ -10,6 +10,7 @@ import CaseDetail from './pages/CaseDetail.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import Branche from './pages/Branche.jsx';
+import Dienst, { Harderwijk } from './pages/Dienst.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { initSmoothScroll } from './lib/scroll.js';
 
@@ -31,6 +32,8 @@ export default function App() {
             <Route path="/over-ons" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/branche/:slug" element={<Branche />} />
+            <Route path="/diensten/:slug" element={<Dienst />} />
+            <Route path="/marketingbureau-harderwijk" element={<Harderwijk />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

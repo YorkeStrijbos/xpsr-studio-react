@@ -1,9 +1,27 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+
+// vite preview: /pad zonder slash serveert dist/pad/index.html (geprerenderd), zoals een statische host dat doet.
+const prerendered = () => ({
+  name: 'prerendered-index',
+  configurePreviewServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const [p, q = ''] = req.url.split('?')
+      const base = server.config.base
+      const rel = p.startsWith(base) ? p.slice(base.length) : p.slice(1)
+      if (rel && !path.extname(rel) && existsSync(path.join('dist', rel, 'index.html'))) {
+        req.url = `${base}${rel.replace(/\/$/, '')}/index.html${q ? `?${q}` : ''}`
+      }
+      next()
+    })
+  },
+})
 
 // https://vite.dev/config/
-// Op GitHub Pages draait de site onder /xpsr-studio-react/ (zie .github/workflows/pages.yml).
+// Op GitHub Pages draait de site onder /xpsr-studio-react/ (zie scripts/deploy.sh).
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/',
-  plugins: [react()],
+  plugins: [react(), prerendered()],
 })

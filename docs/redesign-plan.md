@@ -246,3 +246,25 @@ Designsysteem: zwart #0B0B0B, off-white #EDE8DF, crème #EEE9E1 met #141414, gri
 Overig: geen eigen cursor en geen globale korrel meer (`App.jsx`); Over ons opnieuw opgebouwd in dezelfde stijl met "Zo maken we het."; branchepagina's industrie en bouw houden VCA Vol, C2-drone en "jullie werken gewoon door".
 
 Uitgevoerd (5 december, `clean-identia`): alle twaalf secties, menu, footer, Over ons en de branchepagina's. Oude homepage-onderdelen (HeroZoom, Pain, HUD, cursor, korrel, vizier, marquees, REC-knop) verwijderd. Controle met `scripts/check-brief.mjs` en `scripts/screenshots.mjs`: geen fouten.
+
+## Mening, verloop, Wat we doen en SEO (5 december, branch `mening-verloop-seo`)
+Designsysteem blijft. Vier onderwerpen: teksten met een mening, een verloop dat het lichtverhaal draagt, een levendig "Wat we doen", SEO.
+
+| # | Sectie | Component | Achtergrond |
+|---|---|---|---|
+| 1 | Hero | `clean/Hero.jsx` (label terug, nieuwe H1 en sub) | zwart |
+| 2 | Logo's en cijfers | `clean/Proof.jsx` ("0 stockbeelden" i.p.v. "1 team") | zwart |
+| 3 | Reel | `clean/Statement.jsx` → showreel | zwart |
+| 4 | Manifest | `clean/Lights.jsx` (vier stellingen, verloop op scroll, bloei naar licht) | zwart → licht |
+| 5 | Wat we doen | `clean/Services.jsx` (één grote zin, links, cursor-preview; config `src/config/services.js`) | licht → crème |
+| 6 | Branches | `clean/Sectors.jsx` | crème |
+| 7 | Kies je doel | `clean/Goals.jsx` (tabs, clip + eigen verloop, doel in de link) | zwart |
+| 8 | Cases | `clean/Work.jsx` | zwart |
+| 9 | Samenwerken | `clean/Together.jsx` | zwart |
+| 10 | Over XPSR | `clean/AboutXpsr.jsx` | crème |
+| 11 | FAQ | `clean/Faq.jsx` | crème |
+| 12 | Slot-CTA + footer | `Footer.jsx` | zwart met gloed |
+
+SEO: dienstpagina's via één template (`pages/Dienst.jsx`, content `src/content/diensten.js`), `/marketingbureau-harderwijk`, JSON-LD (ProfessionalService, Service, FAQPage, VideoObject), canonical en Open Graph per pagina, `sitemap.xml`, `robots.txt`, prerendering na de build (`scripts/prerender.mjs`, Playwright, geen nieuwe dependency).
+
+Uitgevoerd (5 december, `mening-verloop-seo`): alle secties, dienstpagina's, /marketingbureau-harderwijk, JSON-LD, canonical en Open Graph, prerendering met sitemap, robots.txt. Controles: `check-round.mjs`, `check-manifest.mjs`, `check-brief.mjs`, curl na build en preview.

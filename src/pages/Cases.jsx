@@ -16,7 +16,7 @@ const VIEWS = [
  * TODO fase 5: lijstweergave met naam, branche, type en jaar en een video-preview die de cursor volgt; Flip bij filteren.
  */
 export default function Cases() {
-  usePageTitle('Werk');
+  usePageTitle('Werk', 'Werk van XPSR: video, foto en social content met echte mensen op echte vloeren. Geen stock.');
   const [view, setView] = useState('wall');
   const list = useRef(null);
 

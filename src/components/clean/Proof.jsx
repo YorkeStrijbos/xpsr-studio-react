@@ -17,9 +17,9 @@ export default function Proof() {
   return (
     <section ref={root} className="ch-proof" aria-label={PROOF.label}>
       <div className="container">
-        <p className="ch-center">
+        <h2 className="ch-center ch-proof__h">
           <span className="lbl">{PROOF.label}</span>
-        </p>
+        </h2>
         <ul className="ch-proof__names">
           {PROOF.clients.map((c) => (
             <li key={c}>{c}</li>

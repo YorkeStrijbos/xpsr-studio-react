@@ -1,12 +1,44 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { META } from '../content/home.js';
+import { OG_IMAGE, SITE_URL } from '../config/site.js';
 
 const BASE = 'XPSR Studio';
 
-/** Titel en meta-description per pagina. Zonder titel: de standaard van de homepage. */
-export function usePageTitle(title, description = META.description) {
+function setMeta(attr, key, value) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', value);
+}
+
+/**
+ * Titel, meta-description, canonical en Open Graph per pagina.
+ * title: korte titel ("Over ons" wordt "Over ons | XPSR Studio"); fullTitle: de titel precies zoals hij moet staan.
+ * Zonder titel: de standaard van de homepage. image: pad onder public/ of een eigen URL.
+ */
+export function usePageTitle(title, description = META.description, { fullTitle, image = OG_IMAGE } = {}) {
+  const { pathname } = useLocation();
   useEffect(() => {
-    document.title = title ? `${title} | ${BASE}` : META.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-  }, [title, description]);
+    const t = fullTitle ?? (title ? `${title} | ${BASE}` : META.title);
+    const url = `${SITE_URL}${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`;
+    const img = image.startsWith('http') ? image : `${SITE_URL}${image}`;
+    document.title = t;
+    setMeta('name', 'description', description);
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = url;
+    setMeta('property', 'og:title', t);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:image', img);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+  }, [title, description, fullTitle, image, pathname]);
 }

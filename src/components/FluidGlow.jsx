@@ -15,7 +15,7 @@ export default function FluidGlow({ className = '' }) {
         <span className="glow__blob glow__blob--4" />
         <span className="glow__blob glow__blob--5" />
       </div>
-      <div className="glow__grain" />
+      <div className="fx-grain" />
     </div>
   );
 }

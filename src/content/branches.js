@@ -45,7 +45,7 @@ export const BRANCHES = [
     cases: (c) => c.industry,
     services: ['A-02', 'A-01', 'A-03', 'A-05'],
     faq: [FAQ_LOCATIE],
-    meta: { title: 'Industrie', description: 'Film, foto en social content voor de industrie. Productiehuis uit Harderwijk.' },
+    meta: { title: 'Industrie', description: 'Film, foto en social content voor de industrie. Content- en marketingbureau uit Harderwijk.' },
   },
   {
     slug: 'bouw',
@@ -60,7 +60,7 @@ export const BRANCHES = [
     cases: (c) => c.branch === 'Bouw',
     services: ['A-05', 'A-01', 'A-04'],
     faq: [FAQ_LOCATIE],
-    meta: { title: 'Bouw', description: 'Film, foto en social content voor de bouw. Productiehuis uit Harderwijk.' },
+    meta: { title: 'Bouw', description: 'Film, foto en social content voor de bouw. Content- en marketingbureau uit Harderwijk.' },
   },
   {
     slug: 'horeca',
@@ -73,7 +73,7 @@ export const BRANCHES = [
     cases: (c) => c.branch === 'Horeca',
     services: ['A-04', 'A-06', 'A-01'],
     faq: [{ q: '[Vraag]', a: '[Antwoord]' }],
-    meta: { title: 'Horeca', description: 'Film, foto en social content voor de horeca. Productiehuis uit Harderwijk.' },
+    meta: { title: 'Horeca', description: 'Film, foto en social content voor de horeca. Content- en marketingbureau uit Harderwijk.' },
   },
   {
     slug: 'events',
@@ -86,7 +86,7 @@ export const BRANCHES = [
     cases: (c) => c.branch === 'Events',
     services: ['A-06', 'A-01', 'A-04'],
     faq: [{ q: '[Vraag]', a: '[Antwoord]' }],
-    meta: { title: 'Events', description: 'Film, foto en social content voor events. Productiehuis uit Harderwijk.' },
+    meta: { title: 'Events', description: 'Film, foto en social content voor events. Content- en marketingbureau uit Harderwijk.' },
   },
   {
     slug: 'zorg',
@@ -99,7 +99,7 @@ export const BRANCHES = [
     cases: (c) => c.branch === 'Zorg',
     services: ['A-02', 'A-01', 'A-04'],
     faq: [{ q: '[Vraag]', a: '[Antwoord]' }],
-    meta: { title: 'Zorg', description: 'Film, foto en social content voor de zorg. Productiehuis uit Harderwijk.' },
+    meta: { title: 'Zorg', description: 'Film, foto en social content voor de zorg. Content- en marketingbureau uit Harderwijk.' },
   },
   {
     slug: 'retail',
@@ -112,7 +112,7 @@ export const BRANCHES = [
     cases: (c) => c.branch === 'Retail',
     services: ['A-04', 'A-06', 'A-03'],
     faq: [{ q: '[Vraag]', a: '[Antwoord]' }],
-    meta: { title: 'Retail', description: 'Film, foto en social content voor retail. Productiehuis uit Harderwijk.' },
+    meta: { title: 'Retail', description: 'Film, foto en social content voor retail. Content- en marketingbureau uit Harderwijk.' },
   },
 ];
 
