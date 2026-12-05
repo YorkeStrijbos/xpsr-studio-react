@@ -59,9 +59,9 @@ export default function About() {
 
       <section className="ch-section ch-proof" aria-label={PROOF.label}>
         <div className="container">
-          <p className="ch-center">
+          <h2 className="ch-proof__h">
             <span className="lbl">{PROOF.label}</span>
-          </p>
+          </h2>
           <ul className="ch-proof__names">
             {PROOF.clients.map((c) => (
               <li key={c}>{c}</li>
