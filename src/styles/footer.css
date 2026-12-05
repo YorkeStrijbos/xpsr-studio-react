@@ -74,9 +74,29 @@
   50% { opacity: 0.25; }
 }
 
-.fa__hint {
+.fa__label {
+  margin: 0;
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  color: var(--white);
+}
+
+.fa__micro {
+  max-width: 46ch;
+  margin: calc(-1 * var(--space-2)) 0 0;
+  padding-inline: var(--gutter);
   color: var(--grey);
-  font-size: var(--fs-label);
+}
+
+.fa__call {
+  margin: 0;
+  color: var(--grey-2);
+}
+
+.fa__call a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* ---------- Band naar het formulier: doorlopende tekst, pauzeert bij hover ---------- */
@@ -115,7 +135,7 @@
 }
 
 .fa__marquee:hover .fa__marquee-item {
-  color: var(--red);
+  color: var(--grey-2);
 }
 
 .fa__marquee-item svg {
@@ -173,7 +193,7 @@
 }
 
 .fa__info a:hover {
-  color: var(--red);
+  color: var(--grey-2);
 }
 
 .fa__mark {

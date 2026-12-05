@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { CONTACT } from '../data/site.js';
 import { CONTACT_PAGE as T } from '../content/contact.js';
 import { SERVICES } from '../content/home.js';
 import { BRANCHES } from '../content/branches.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
+import { CTA_PRIMARY } from '../config/cta.js';
 import '../styles/pages.css';
 
 /*
@@ -12,14 +14,21 @@ import '../styles/pages.css';
  * geen opslag. TODO XPSR: later eventueel een formulierdienst kiezen; dan alleen handleSubmit aanpassen.
  */
 export default function Contact() {
-  usePageTitle('Contact', 'Plan een draaidag met XPSR Studio. Film, foto en social content, productiehuis uit Harderwijk.');
+  usePageTitle('Contact', 'Plan een gratis contentscan met XPSR Studio, content- en marketingbureau uit Harderwijk.');
   const [sent, setSent] = useState(false);
+  // ?onderwerp=contentscan (de primaire CTA) selecteert het onderwerp voor.
+  const [params] = useSearchParams();
+  const topicParam = params.get('onderwerp');
+  const initialTopic = T.form.topics.some((t) => t.value === topicParam) ? topicParam : '';
+  const scan = initialTopic === 'contentscan';
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const what = f.getAll('what');
+    const topic = T.form.topics.find((t) => t.value === f.get('topic'));
     const body = [
+      `Onderwerp: ${topic?.label ?? '-'}`,
       `Wat: ${what.length ? what.join(', ') : '-'}`,
       `Branche: ${f.get('branche') || '-'}`,
       `Wanneer: ${f.get('when') || '-'}`,
@@ -30,7 +39,7 @@ export default function Contact() {
       f.get('email'),
       f.get('phone') || '',
     ].join('\n');
-    const subject = `${T.form.subject}: ${f.get('company') || f.get('name')}`;
+    const subject = `${topic?.label ?? T.form.subject}: ${f.get('company') || f.get('name')}`;
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -39,12 +48,26 @@ export default function Contact() {
     <>
       <header className="page-head container">
         <span className="mono label--red">{T.label}</span>
-        <h1 className="display h1">{T.heading}</h1>
-        <p className="lead">{T.lead}</p>
+        <h1 className="display h1">{scan ? CTA_PRIMARY.label : T.label}</h1>
+        <p className="lead">{scan ? CTA_PRIMARY.microcopy : T.lead}</p>
       </header>
 
       <section className="section container contact" aria-label={T.form.title}>
         <form className="contact__form" onSubmit={handleSubmit}>
+          <label className="contact__field">
+            <span className="label">{T.form.topic}</span>
+            <select key={initialTopic} name="topic" defaultValue={initialTopic}>
+              <option value="" disabled>
+                Kies
+              </option>
+              {T.form.topics.map((t) => (
+                <option key={t.value} value={t.value}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <fieldset className="contact__field">
             <legend className="label">{T.form.what}</legend>
             <div className="contact__chips">

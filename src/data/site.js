@@ -50,7 +50,8 @@ export const ABOUT = [
     kind: 'team',
   },
   {
-    head: 'Werkwijze',
+    // De vijf productiestappen staan hier (van de homepage verhuisd, 5 december).
+    head: 'Zo maken we het',
     body: 'Vijf stappen, één team. Geen tussenpersonen.',
     // TODO XPSR: copy check.
     steps: [
@@ -183,7 +184,7 @@ export const SHOOT_DAY = {
 
 // Wat er op de monitor staat tijdens het draaien.
 export const CAMERA_HUD = {
-  rec: 'REC 00:00:12:18',
+  rec: 'REC', // de timecode loopt (zie CameraHud.jsx), start op 00:00:12:18
   spec: 'ISO 400  ·  f/2.8  ·  1/50',
   zebra: 'Zebra 95%',
   audio: 'Audio −12 dB',

@@ -4,10 +4,18 @@
  */
 export const CONTACT_PAGE = {
   label: 'Contact',
-  heading: 'Plan een draaidag',
-  lead: 'Vertel wat jullie maken en wat het beeld moet doen. Wij denken mee over wat één draaidag kan opleveren.',
+  // Kop en intro volgen de primaire CTA (src/config/cta.js). TODO XPSR: copy check.
+  lead: 'Vertel wat jullie maken en wat jullie willen bereiken. Wij denken mee.',
   form: {
     title: 'Aanvraag',
+    topic: 'Onderwerp',
+    // value "contentscan" wordt voorgeselecteerd via /contact?onderwerp=contentscan. TODO XPSR: copy check.
+    topics: [
+      { value: 'contentscan', label: 'Gratis contentscan' },
+      { value: 'project', label: 'Eén project' },
+      { value: 'maandelijks', label: 'Maandelijks samenwerken' },
+      { value: 'anders', label: 'Iets anders' },
+    ],
     what: 'Wat willen jullie maken?',
     branche: 'Branche',
     when: 'Wanneer?',
@@ -20,7 +28,7 @@ export const CONTACT_PAGE = {
     submit: 'Verstuur aanvraag',
     note: 'Je mailprogramma opent met je aanvraag erin. Niets geopend? Mail ons direct.',
     sent: 'Je aanvraag staat klaar in je mailprogramma. Verstuur hem daar.',
-    subject: 'Aanvraag draaidag',
+    subject: 'Aanvraag',
   },
   steps: {
     title: 'Zo gaat het verder',

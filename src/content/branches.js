@@ -6,7 +6,8 @@
  * Velden per branche:
  *   slug, name      url en naam
  *   card            één zin voor de kaart op de homepage
- *   image           still uit src/assets/media voor kaart en hero (null = typografische kaart, geen placeholderbeeld)
+ *   image           still uit src/assets/media voor kaart en hero (null = kaart verborgen op de homepage)
+ *   onSite          alleen industrie en bouw: wat van de homepage hierheen ging (VCA Vol, C2-drone, doorwerken)
  *   heroSlot        media-slot voor de hero-video van de branchepagina (zie src/data/media.js)
  *   intro           korte intro bovenaan de branchepagina
  *   cases           functie die bepaalt welke cases bij deze branche horen (op data/cases.js)
@@ -16,35 +17,52 @@
  */
 const draft = (name) => `[Intro ${name} volgt]`;
 
+// Van de homepage hierheen verhuisd (5 december): VCA, drone en "jullie werken gewoon door".
+const ON_SITE = {
+  title: 'Op locatie',
+  items: [
+    'VCA Vol-gecertificeerd. Welkom op locaties waar anderen niet binnenkomen.',
+    'Drone met C2-label (A1/A2/A3): het overzicht dat je vanaf de grond niet ziet.',
+    'Eén dag op locatie, jullie werken gewoon door.',
+  ],
+};
+const FAQ_LOCATIE = {
+  q: 'Kunnen jullie filmen op industriële locaties?',
+  a: 'Ja. We zijn VCA Vol-gecertificeerd en vliegen met een drone met C2-label (A1/A2/A3). Jullie werken gewoon door terwijl wij filmen.',
+};
+
 export const BRANCHES = [
   {
     slug: 'industrie',
     name: 'Industrie',
-    card: 'Vakmanschap, machines en processen, helder in beeld.',
+    card: 'Vakmensen vinden en laten zien wat je kunt. VCA Vol, dus ook op locaties waar anderen niet binnenkomen.',
     image: 'reym-locatie',
     heroSlot: 'branche-industrie',
     intro: draft('industrie'),
+    onSite: ON_SITE,
     cases: (c) => c.industry,
     services: ['A-02', 'A-01', 'A-03', 'A-05'],
-    faq: [{ q: '[Vraag]', a: '[Antwoord]' }],
+    faq: [FAQ_LOCATIE],
     meta: { title: 'Industrie', description: 'Film, foto en social content voor de industrie. Productiehuis uit Harderwijk.' },
   },
   {
     slug: 'bouw',
     name: 'Bouw',
-    card: 'Van eerste paal tot oplevering, het hele project in beeld.',
-    image: null,
+    card: 'Projecten die opdrachtgevers overtuigen en vakmensen aantrekken.',
+    // Bestaand beeld uit de repo: steiger met vakman (bestandsnaam one-love-cruise). TODO XPSR: bevestigen.
+    image: 'one-love-cruise',
     heroSlot: 'branche-bouw',
     intro: draft('bouw'),
+    onSite: ON_SITE,
     cases: (c) => c.branch === 'Bouw',
     services: ['A-05', 'A-01', 'A-04'],
-    faq: [{ q: '[Vraag]', a: '[Antwoord]' }],
+    faq: [FAQ_LOCATIE],
     meta: { title: 'Bouw', description: 'Film, foto en social content voor de bouw. Productiehuis uit Harderwijk.' },
   },
   {
     slug: 'horeca',
     name: 'Horeca',
-    card: 'Gerechten, gasten en sfeer die je wilt proeven.',
+    card: 'Gasten die je vinden, reserveren en terugkomen.',
     image: 'rosel-de-lekkerste-broodjeszaak-van-amsterdam',
     heroSlot: 'branche-horeca',
     intro: draft('horeca'),
@@ -56,7 +74,7 @@ export const BRANCHES = [
   {
     slug: 'events',
     name: 'Events',
-    card: 'De energie van de dag, ook lang na afloop.',
+    card: 'Kaartverkoop vóór het event, energie lang erna.',
     image: 'bij-rosa',
     heroSlot: 'branche-events',
     intro: draft('events'),
@@ -68,7 +86,7 @@ export const BRANCHES = [
   {
     slug: 'zorg',
     name: 'Zorg',
-    card: 'Mensen en zorg, eerlijk en met respect in beeld.',
+    card: 'Collega’s die bij jullie passen, en families die vertrouwen krijgen.',
     image: null,
     heroSlot: 'branche-zorg',
     intro: draft('zorg'),
@@ -80,7 +98,7 @@ export const BRANCHES = [
   {
     slug: 'retail',
     name: 'Retail',
-    card: 'Producten en winkels waar je naartoe wilt.',
+    card: 'Producten die online verkopen, winkels waar mensen naartoe willen.',
     image: null,
     heroSlot: 'branche-retail',
     intro: draft('retail'),

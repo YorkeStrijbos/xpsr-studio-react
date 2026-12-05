@@ -48,6 +48,39 @@
   will-change: transform;
 }
 
+/* Lichte basis onder de video in de letters: ook in een donker frame blijven de letters leesbaar. */
+.hz__video {
+  background: #E9E3D8;
+}
+
+.hz__video .hz__vid:not(.hz__land) {
+  opacity: 0.85;
+}
+
+/* Landingsshot: pas zichtbaar tijdens de zoom (zie HeroZoom.jsx). */
+.hz__land {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Eyebrow boven de kop: klein, mono, off-white op 60%. --hz-cap-top komt uit de opmaak van de kop. */
+.hz__eyebrow {
+  position: absolute;
+  top: calc(var(--hz-cap-top, 30vh) - var(--space-3));
+  left: 0;
+  right: 0;
+  z-index: 3;
+  max-width: none;
+  margin: 0;
+  translate: 0 -100%; /* los van transform: GSAP schuift de eyebrow met y */
+  text-align: center;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: rgb(var(--white-rgb) / 0.6);
+  pointer-events: none;
+}
+
 /* Pauzeknop van de loop boven de masklaag, rechtsonder in de zoeker. */
 .hz__video .media-toggle {
   z-index: 4;
@@ -185,18 +218,25 @@
 .hz__punch {
   margin: 0;
   font-size: var(--fs-h4);
-  color: var(--red);
+  color: var(--white);
 }
 
 .hz__body {
-  max-width: 44ch;
+  max-width: 56ch;
   margin: 0;
   color: var(--white);
 }
 
-/* De statement-laag laat klikken door naar de video; deze knop moet zelf wel klikbaar zijn. */
+/* De statement-laag laat klikken door naar de video; deze knop moet zelf wel klikbaar zijn.
+   Boven de tekst geen play-cursor: de tekst vangt de muis zelf, dus daar staat de kleine stip. */
 .hz__full {
   margin-top: var(--space-2);
+  pointer-events: auto;
+}
+
+.hz__rows,
+.hz__punch,
+.hz__body {
   pointer-events: auto;
 }
 
@@ -248,7 +288,7 @@
   }
 }
 
-/* ---------- Statements: één scène op het rood-zwarte vlak ---------- */
+/* ---------- Lichten aan: donker vlak, bij het laatste frame warm wit licht ---------- */
 .pain {
   position: relative;
   background: var(--black);
@@ -267,6 +307,15 @@
   position: absolute;
   inset: 0;
   background: var(--grad-scene);
+}
+
+/* Later: video waarin de lichten aangaan, onder de gloed. */
+.pain__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .pain__lit,
@@ -308,9 +357,13 @@
   list-style: none;
 }
 
+.pain__l {
+  display: block;
+}
+
 .pain__line {
   grid-area: 1 / 1;
-  max-width: 19ch;
+  max-width: 22ch;
   font-size: var(--fs-h2);
   line-height: var(--lh-display);
   text-align: center;
@@ -340,6 +393,10 @@
   /* De zoeker hoort bij één scherm; over een lange, niet-gepinde strook valt hij weg. */
   .pain__hud {
     display: none;
+  }
+  /* Lange strook: het licht gaat alleen aan rond het laatste frame, onderin. */
+  .pain__lit {
+    background: radial-gradient(ellipse 140% 22% at 50% 84%, #F3E6CF 0%, #E2CFAE 40%, rgb(var(--black-rgb) / 0) 100%);
   }
 }
 
@@ -642,7 +699,18 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--white);
+  background: var(--red); /* live-indicator: rood mag */
+  animation: hud-rec 1s steps(1) infinite;
+}
+
+@keyframes hud-rec {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud__rec {
+    animation: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1276,6 +1344,10 @@
   }
   .pain__lit {
     opacity: 1;
+    background: radial-gradient(ellipse 140% 22% at 50% 84%, #F3E6CF 0%, #E2CFAE 40%, rgb(var(--black-rgb) / 0) 100%);
+  }
+  .pain__line--turn {
+    color: #1A1816;
   }
   .pain__lines {
     position: relative;
@@ -2009,7 +2081,7 @@
    V5: onderste helft naar Bitwip. Rustig scrollen, veel lucht, één reveal.
    ========================================================= */
 .accent {
-  color: var(--red);
+  color: inherit;
 }
 
 /* ---------- Over XPSR en klanten: crème paneel ---------- */
@@ -2027,7 +2099,7 @@
 }
 
 .cream .accent {
-  color: var(--red);
+  color: inherit;
 }
 
 .cream__grid {
@@ -2067,7 +2139,7 @@
 .cream__lead {
   margin: 0;
   color: var(--cream-ink);
-  max-width: 36ch;
+  max-width: 46ch;
 }
 
 .cream__text {
@@ -2131,6 +2203,7 @@
 
 .cream__shot {
   position: relative;
+  margin: 0;
   height: clamp(220px, 28vw, 420px);
   overflow: hidden;
   border-radius: var(--radius);
@@ -2153,53 +2226,63 @@
   object-fit: cover;
 }
 
-.cream__clients-wrap {
-  display: grid;
-  gap: var(--space-4);
-}
-
-/* Klantengrid: cellen met lijnen. Industrie donker, de rest gedempt. */
-.cream__clients {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--cream-line);
-  border-left: 1px solid var(--cream-line);
-}
-
-.cream__client {
-  display: grid;
-  place-items: center;
-  min-height: clamp(90px, 9vw, 140px);
-  padding: var(--space-2);
-  border-right: 1px solid var(--cream-line);
-  border-bottom: 1px solid var(--cream-line);
-  /* Alle namen gelijkwaardig: zelfde grootte, gewicht en kleur. Klaar voor monochrome SVG-logo's. */
-  color: var(--cream-ink);
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: var(--fs-lead);
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
-  transition: color var(--dur-base) var(--ease-reveal), background-color var(--dur-base) var(--ease-reveal);
-}
-
-
-.cream__client:hover {
-  background: var(--cream-line);
-  color: var(--cream-ink);
-}
-
 @media (max-width: 767px) {
   .cream__copy,
   .cream__facts {
     grid-column: 1 / -1;
   }
-  .cream__clients {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+}
+
+/* Trust-regel onder de cijfers: klein en mono. */
+.cream__trust {
+  grid-column: 1 / -1;
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--cream-line);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--cream-muted);
+}
+
+/* Label per foto: branche of klant. */
+.cream__tag {
+  position: absolute;
+  left: var(--space-1h);
+  bottom: var(--space-1h);
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-rgb) / 0.78);
+  color: var(--cream);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.cream__quotes-wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cream__quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cream__quote blockquote {
+  margin: 0 0 var(--space-2);
+  color: var(--cream-ink);
+}
+
+.cream__quote p {
+  margin: 0;
+  color: var(--cream-muted);
+  font-size: var(--fs-label);
 }
 
 /* ---------- Branches: beeldkaarten per sector ---------- */
@@ -2220,6 +2303,17 @@
 .ww__h {
   margin: 0 0 var(--space-5);
   font-size: var(--fs-h2);
+}
+
+/* Kopritme: niet elke sectiekop dezelfde vorm. Branches rechts uitgelijnd, iets kleiner. */
+.br__label,
+.br__h {
+  max-width: none;
+  text-align: right;
+}
+
+.br__h {
+  font-size: var(--fs-h3);
 }
 
 .br__grid {
@@ -2512,7 +2606,7 @@
   margin-left: var(--space-4);
   vertical-align: middle;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--grey);
 }
 
 @keyframes tk-run {
@@ -2547,12 +2641,31 @@
 
 .wk__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-5) var(--col-gap);
+}
+
+.wk__item {
+  grid-column: span 2;
 }
 
 .wk__item--lead {
   grid-column: 1 / -1;
+}
+
+/* Resultaatregel: alleen als hij bekend is. */
+.wk__result {
+  margin: 0;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .wk__item {
+    grid-column: span 3;
+  }
 }
 
 .wk__media {
@@ -2620,6 +2733,9 @@
 @media (max-width: 767px) {
   .wk__grid {
     grid-template-columns: 1fr;
+  }
+  .wk__item {
+    grid-column: auto;
   }
   .wk__item--lead .wk__media {
     aspect-ratio: 4 / 3;
@@ -2772,32 +2888,6 @@
   }
 }
 
-/* ---------- Klanten op crème: tegels in plaats van een lijnenraster ---------- */
-.cream__clients {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-1);
-  border: 0;
-}
-
-.cream__client {
-  min-height: clamp(96px, 9vw, 150px);
-  border: 0;
-  border-radius: var(--radius);
-  background: rgb(var(--ink-rgb) / 0.05);
-  color: var(--cream-muted);
-}
-
-.cream__client:hover {
-  background: var(--cream-ink);
-  color: var(--cream);
-}
-
-@media (max-width: 767px) {
-  .cream__clients {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* ---------- Vragen ---------- */
 .faq {
   padding-block: var(--section-m);
@@ -2902,5 +2992,273 @@
 @media (max-width: 900px) {
   .sv__media:has(.sv__format) {
     display: none;
+  }
+}
+
+/* =========================================================
+   Marketingbureau (5 december): aanpak, samenwerken, garantieband.
+   ========================================================= */
+
+/* ---------- Aanpak: vastleggen, verspreiden, vullen ---------- */
+.ap {
+  padding-block: var(--section-m);
+  background: var(--black);
+}
+
+.ap__head {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.ap__label,
+.sw__label,
+.faq__label {
+  margin: 0;
+  color: var(--grey);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* De grootste kop van de pagina, links. */
+.ap__h {
+  margin: 0;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-display);
+}
+
+.ap__intro {
+  max-width: 44ch;
+  margin: var(--space-1) 0 0;
+  color: var(--grey-2);
+}
+
+.ap__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) var(--col-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap__col {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.ap__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.ap__media picture {
+  position: absolute;
+  inset: 0;
+}
+
+.ap__img,
+.ap__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap__no {
+  color: var(--grey);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+}
+
+.ap__word {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-display);
+}
+
+.ap__line {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-tight);
+  color: var(--white);
+}
+
+.ap__items {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--grey-2);
+}
+
+.ap__items li {
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.ap__note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .ap__cols {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+/* ---------- Samenwerken ---------- */
+.sw {
+  padding-top: var(--section-m);
+  background: var(--black);
+}
+
+/* Gecentreerd en compacter dan de andere koppen. */
+.sw__label,
+.sw__h {
+  max-width: none;
+  text-align: center;
+}
+
+.sw__h {
+  max-width: 18ch;
+  margin: var(--space-2) auto var(--space-5);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-display);
+}
+
+.sw__sub {
+  margin: 0 0 var(--space-2);
+  color: var(--grey);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.sw__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--col-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* De hoofdroute: dekkende kaarten met ruimte. */
+.sw__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-height: 260px;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.sw__name {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-display);
+}
+
+.sw__line {
+  margin: 0;
+  color: var(--grey-2);
+}
+
+.sw__price {
+  margin: auto 0 0;
+  font-size: var(--fs-lead);
+  color: var(--white);
+}
+
+.sw__cta {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
+.sw__micro {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--grey);
+}
+
+.sw__project {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.sw__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-lead);
+  color: var(--white);
+}
+
+.sw__row li + li::before {
+  content: '·';
+  margin-right: var(--space-3);
+  color: var(--grey);
+}
+
+.sw__projline {
+  margin: var(--space-2) 0 0;
+  color: var(--grey);
+}
+
+/* Garantieband: de enige rode achtergrond op de pagina. */
+.sw__band {
+  margin-top: var(--section-s);
+  padding-block: var(--space-5);
+  background: var(--red);
+  color: var(--white);
+}
+
+.sw__band-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.sw__band-h {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-display);
+}
+
+.sw__band-t {
+  margin: 0;
+  max-width: 48ch;
+}
+
+@media (max-width: 900px) {
+  .sw__cards,
+  .sw__band-in {
+    grid-template-columns: 1fr;
+  }
+  .sw__card {
+    min-height: 0;
   }
 }

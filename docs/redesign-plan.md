@@ -182,3 +182,43 @@ Volledige bevindingen en screenshots: `screenshots/audit/` (1440 en 390, per sec
 - [x] Vragen (FAQ) uit bestaande copy, TODO XPSR copy check
 - [x] Footer: doorlopende band "Plan een draaidag" en sitemap met diensten en branches
 - Behouden: zoom door de letters, rood statementvlak met zoeker, crème paneel, formaatkaarten, REC-knop
+
+## Marketingbureau (5 december, branch `marketingbureau`)
+XPSR als content- en marketingbureau voor alle branches: bedenken, maken, verspreiden, meten. Industrie en VCA naar /branche/industrie en /branche/bouw.
+
+Sectie → component:
+| # | Sectie | Component | Wat |
+|---|---|---|---|
+| 1 | Hero | `home/HeroZoom.jsx` | eyebrow, nieuwe sub, CTA uit `config/cta.js`, montage `public/media/hero-reel.mp4` (ffmpeg, bestaande clips), lichte basis onder de video, masker faden tijdens de zoom, landen op Boterlap |
+| 2 | Statement | `home/HeroZoom.jsx` (eind van de zoom) | nieuwe subkop en tekst, kleine stip boven tekst |
+| 3 | Lichten aan | `home/Pain.jsx`, `home/CameraHud.jsx` | vier frames in twee regels, gloed naar warm wit #F3E6CF, tekst wordt donker, lopende timecode, laag `.pain__media` klaar voor video |
+| 4 | Klanten | `home/ClientTicker.jsx` | tekstversie (geen logo's in `public/logos/`) |
+| 5 | Aanpak | `home/Aanpak.jsx` (nieuw) | vervangt `ServicesRows` en `Werkwijze` |
+| 6 | Cases | `home/WorkGrid.jsx`, `data/cases.js` | nieuwe regels, resultaatregel, Bij RoSa als maandklant, REYM-poster |
+| 7 | Samenwerken | `home/Samenwerken.jsx` (nieuw) | drie maandkaarten, projectrij, garantieband |
+| 8 | Branches | `home/Branches.jsx`, `content/branches.js` | nieuwe kaartzinnen, kaarten zonder beeld verborgen |
+| 9 | Over XPSR | `home/AboutCream.jsx` | nieuwe copy, cijfers, trust-regel, labels op de fotostrip |
+| 10 | Klantquotes | `home/AboutCream.jsx` | verborgen tot er echte quotes zijn; geen logo's, dus de marquee (4) blijft de enige klantenlijst |
+| 11 | FAQ | `home/Faq.jsx` | zeven vragen, vraag 5 verborgen ([IN TE VULLEN]) |
+| 12 | Eind-CTA | `Footer.jsx` | nieuwe kop, REC met labelKort en microcopy, bel-regel, marquee off-white |
+| 13 | Footer | `Footer.jsx` | tagline, dienstenkolom, KVK |
+| | Menu | `Nav.jsx` | Diensten naar #aanpak, Reel + labelKort |
+| | Over ons | `pages/About.jsx` | vijf stappen onder "Zo maken we het" |
+| | Branche | `pages/Branche.jsx`, `content/branches.js` | VCA Vol, C2-drone en "jullie werken gewoon door" op industrie en bouw |
+
+Overig: koppen zonder rood accent (Accent wordt neutraal), variatie in schaal en uitlijning, meta title en description, rood alleen voor REC/live, primaire CTA, doorhaling en garantieband.
+
+Uitgevoerd (5 december):
+- [x] 1 Hero: eyebrow, nieuwe sub, CTA's uit `config/cta.js`, montage `public/media/hero-reel.mp4` (Boterlap, Bij RoSa, REYM, Stëlz, De Zwarte Boer, Rosèl, Boterlap; schaduwen opgelicht), lichte basis #E9E3D8, masker fadet tijdens de zoom, landing op Boterlap
+- [x] 2 Statement: nieuwe subkop en tekst, off-white; stip in plaats van play-cursor boven tekst
+- [x] 3 Lichten aan: vier frames, warm wit licht, donkere tekst, lopende timecode, `MEDIA`-slot in Pain.jsx
+- [x] 4 Klanten: tekstband (geen logo's in `public/logos/`)
+- [x] 5 Aanpak; vijf stappen op /over-ons onder "Zo maken we het"
+- [x] 6 Cases: nieuwe regels, resultaatregel (verborgen tot ingevuld), Bij RoSa als maandklant, REYM-poster uit een goed belicht frame
+- [x] 7 Samenwerken + garantieband (prijzen verborgen)
+- [x] 8 Branches: nieuwe zinnen; Bouw met bestaand beeld; Zorg en Retail verborgen (geen beeld)
+- [x] 9 Over XPSR: copy, cijfers, trust-regel, labels op de fotostrip
+- [x] 10 Klantquotes: verborgen (geen quotes, geen logo's)
+- [x] 11 FAQ: zeven vragen, vraag 5 verborgen
+- [x] 12 Eind-CTA en 13 Footer
+- [x] Menu, meta, kopritme, /branche/industrie en /branche/bouw

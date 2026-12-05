@@ -6,12 +6,13 @@ import { MiniViewfinder } from './Viewfinder.jsx';
 import { lockScroll } from '../lib/scroll.js';
 import { DUR, EASE, STAGGER, gsap, prefersReducedMotion } from '../lib/motion.js';
 import { hexClipPath } from '../motion/iris.js';
+import { CTA_PRIMARY, CTA_SECONDARY } from '../config/cta.js';
 import '../styles/nav.css';
 
-// Ankers (#) verwijzen naar secties op de homepage. TODO: Branches krijgt in fase 2 zijn sectie (#branches).
+// Ankers (#) verwijzen naar secties op de homepage: Diensten is de sectie Aanpak.
 const LINKS = [
   { to: '/cases', label: 'Werk' },
-  { to: '/#diensten', label: 'Diensten' },
+  { to: '/#aanpak', label: 'Diensten' },
   { to: '/#branches', label: 'Branches' },
   { to: '/over-ons', label: 'Over ons' },
   { to: '/contact', label: 'Contact' },
@@ -122,8 +123,8 @@ export default function Nav() {
           <button type="button" className="btn nav__reel" onClick={openReel}>
             <PlayIcon /> Reel
           </button>
-          <ApertureLink to="/contact" className="btn btn--primary nav__cta">
-            Plan een draaidag
+          <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary nav__cta">
+            {CTA_PRIMARY.labelKort}
           </ApertureLink>
           <button
             ref={toggleRef}
@@ -157,10 +158,10 @@ export default function Nav() {
                 openReel();
               }}
             >
-              <PlayIcon /> Reel
+              <PlayIcon /> {CTA_SECONDARY.label}
             </button>
-            <ApertureLink to="/contact" className="btn btn--primary">
-              Plan een draaidag
+            <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
+              {CTA_PRIMARY.label}
             </ApertureLink>
           </div>
         </nav>

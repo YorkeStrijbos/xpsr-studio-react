@@ -78,6 +78,8 @@ export default function Cursor() {
 
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
+    // De hero-zoom speelt op tijd terwijl er niet gescrold wordt: ook dan opnieuw kijken (play boven video, stip boven tekst).
+    window.addEventListener('hero-scene', onScroll);
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('pointerup', onUp, { passive: true });
     document.addEventListener('pointerleave', onLeave);
@@ -86,6 +88,7 @@ export default function Cursor() {
       root.classList.remove('has-cursor');
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hero-scene', onScroll);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);
       document.removeEventListener('pointerleave', onLeave);

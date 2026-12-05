@@ -7,10 +7,10 @@ import Pain from '../components/home/Pain.jsx';
 import AboutCream from '../components/home/AboutCream.jsx';
 import ClientTicker from '../components/home/ClientTicker.jsx';
 import WorkGrid from '../components/home/WorkGrid.jsx';
-import ServicesRows from '../components/home/ServicesRows.jsx';
+import Aanpak from '../components/home/Aanpak.jsx';
+import Samenwerken from '../components/home/Samenwerken.jsx';
 import Faq from '../components/home/Faq.jsx';
 import Branches from '../components/home/Branches.jsx';
-import Werkwijze from '../components/home/Werkwijze.jsx';
 import { ScrollTrigger, gsap, prefersReducedMotion } from '../lib/motion.js';
 import { buildStops, placeAt, registerViewfinder, travelTo } from '../motion/viewfinder.js';
 import { homeStops, introStop } from '../motion/stops.js';
@@ -23,7 +23,7 @@ export default function Home() {
   const { ready } = useAperture();
   const { hash } = useLocation();
 
-  // Ankers uit de nav (/#diensten): naar de sectie scrollen zodra de pins hun ruimte hebben ingenomen.
+  // Ankers uit de nav (/#aanpak): naar de sectie scrollen zodra de pins hun ruimte hebben ingenomen.
   useEffect(() => {
     if (!hash) return;
     const id = setTimeout(() => scrollToElement(document.querySelector(hash)), 120);
@@ -70,10 +70,10 @@ export default function Home() {
       <HeroZoom />
       <Pain />
       <ClientTicker />
+      <Aanpak />
       <WorkGrid />
-      <ServicesRows />
+      <Samenwerken />
       <Branches />
-      <Werkwijze />
       <AboutCream />
       <Faq />
     </>

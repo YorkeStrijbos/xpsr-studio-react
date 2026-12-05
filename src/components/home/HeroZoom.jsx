@@ -4,14 +4,15 @@ import { LoopVideo, Picture } from '../Media.jsx';
 import { useOpenReel } from '../Reel.jsx';
 import { HERO, MANIFEST, WORK } from '../../content/home.js';
 import { PUBLISHED } from '../../data/cases.js';
+import { CTA_PRIMARY, CTA_SECONDARY } from '../../config/cta.js';
 import { DUR, EASE, MQ, STAGGER, ScrollTrigger, gsap, useMediaQuery } from '../../lib/motion.js';
 import { playOnScroll } from '../../lib/scroll.js';
 
 const ZOOM = 70; // eindschaal van de kop: ruim genoeg om met één letterstreep het hele scherm te vullen
 const CAP = 0.735; // hoofdletterhoogte van Anton, als deel van de korps
 const LEADING = 0.86;
-// Uitgelichte case rechtsonder in de hero: de laatste gepubliceerde case met een still.
-const FEATURED = [...PUBLISHED].reverse().find((c) => c.cover);
+// Uitgelichte case rechtsonder in de hero (horeca, niet industrie).
+const FEATURED = PUBLISHED.find((c) => c.slug === 'boterlap' && c.cover);
 
 /*
  * Zoompunt: het gevulde letterpunt dat het dichtst bij het schermmidden ligt. Wie puur rond dat punt schaalt,
@@ -96,6 +97,8 @@ export default function HeroZoom() {
         t.setAttribute('y', (b1 + i * LEADING * fs).toFixed(1));
       });
       zoomAt.current = findZoomPoint(texts, fs, W, H);
+      // Eyebrow vlak boven de bovenkant van de eerste regel.
+      root.current.style.setProperty('--hz-cap-top', `${(b1 - CAP * fs).toFixed(1)}px`);
     };
     layout();
     // Na het laden van Anton opnieuw opmaken en de scroll-tijdlijn het nieuwe zoompunt laten inlezen.
@@ -138,9 +141,12 @@ export default function HeroZoom() {
         const setScale = () => gsap.set(zoomG, { scale: ZOOM ** fly.p, svgOrigin: `${zoomAt.current.x} ${zoomAt.current.y}` });
         tl.fromTo(fly, { p: 0 }, { p: 1, duration: 1.3, ease: 'power2.inOut', onUpdate: setScale }, 0)
           .fromTo('.hz__vid', { scale: 1.12 }, { scale: 1, duration: 1.4, ease: EASE.reveal }, 0)
-          .to('.hz__meta', { autoAlpha: 0, y: -16, duration: 0.3 }, 0)
+          .to(['.hz__meta', '.hz__eyebrow'], { autoAlpha: 0, y: -16, duration: 0.3 }, 0)
+          // Letters groter dan het scherm: het zwarte vlak (de binnenkant van de letters) fadet weg, zodat dat
+          // tussenbeeld nooit blijft staan. Tegelijk komt het landingsshot (horeca) erin.
+          .to(cut, { autoAlpha: 0, duration: 0.35, ease: EASE.linear }, 0.6)
+          .fromTo('.hz__land', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: EASE.linear }, 0.6)
           // Door de letter heen: het zwarte vlak valt weg, de video is schermvullend.
-          .set(cut, { autoAlpha: 0 }, 1.3)
           .to('.hz__shade', { opacity: 1, duration: 0.4 }, 1.3)
           .set('.hz__statement', { autoAlpha: 1 }, 1.35)
           .to(sWords, { opacity: 1, duration: 0.25, stagger: 0.07 }, 1.4);
@@ -219,7 +225,10 @@ export default function HeroZoom() {
           {/* De video opent de reel (cursor "play"); de knop onderin doet hetzelfde voor toetsenbord en touch. */}
           <div className="hz__video" data-cursor="play" onClick={openReel}>
             <LoopVideo slot="heroReel" className="hz__vid" eager label="hero-reel" />
+            {/* Landingsshot van de zoom: horeca, geen industrie. Ook de achtergrond van het statement. */}
+            <LoopVideo name="reel-boterlap-tafel" className="hz__vid hz__land" label="Gerechten op tafel bij Boterlap" />
           </div>
+          <p className="mono hz__eyebrow">{HERO.eyebrow}</p>
           <h1 id="hero-title" className="sr-only">
             {HERO.claim.join(' ')}
           </h1>
@@ -244,15 +253,15 @@ export default function HeroZoom() {
         <div className="hz__meta container">
           <p className="lead hz__sub hz__fade">{HERO.sub}</p>
           <div className="hz__ctas hz__fade">
-            <button type="button" className="btn btn--primary" onClick={openReel}>
+            <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
+              {CTA_PRIMARY.label}
+            </ApertureLink>
+            <button type="button" className="btn" onClick={openReel}>
               <svg className="btn__icon" viewBox="0 0 10 12" aria-hidden="true">
                 <path d="M0 0l10 6-10 6z" fill="currentColor" />
               </svg>
-              {HERO.primary}
+              {CTA_SECONDARY.label}
             </button>
-            <ApertureLink to="/contact" className="btn">
-              {HERO.secondary}
-            </ApertureLink>
           </div>
           {FEATURED && (
             <ApertureLink to={`/cases/${FEATURED.slug}`} className="hz__feat hz__fade" data-cursor="bekijk">

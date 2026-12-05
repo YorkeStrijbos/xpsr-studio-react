@@ -1,6 +1,6 @@
 /**
- * Kop met precies één accentwoord: het laatste woord wordt rood (design system: hooguit één accentwoord per kop,
- * alleen op grote tekst). Geef `className` mee om de wrapper bijvoorbeeld als vaste regel te tonen.
+ * Kop met het laatste woord apart opgemaakt. Sinds 5 december is dat woord niet meer rood: rood is alleen voor
+ * REC/live, de primaire CTA, de doorhaling en de garantieband. Het component blijft voor de structuur.
  */
 export default function Accent({ text, className }) {
   const words = text.split(' ');

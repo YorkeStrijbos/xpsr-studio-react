@@ -8,7 +8,8 @@ import { DUR, EASE, STAGGER, SplitText, gsap, prefersReducedMotion } from '../li
 export function revealIn(scope) {
   if (prefersReducedMotion()) return () => {};
   const splits = gsap.utils.toArray('[data-reveal]', scope).map((el) => {
-    const split = new SplitText(el, { type: 'words', mask: 'words' });
+    // wordsClass: het masker krijgt dan .rw-mask, met ruimte voor accenten (ÉÉN) boven de kapitaalhoogte.
+    const split = new SplitText(el, { type: 'words', mask: 'words', wordsClass: 'rw' });
     gsap.from(split.words, {
       yPercent: 110,
       duration: DUR.slow,

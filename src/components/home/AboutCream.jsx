@@ -1,25 +1,27 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ApertureLink } from '../Aperture.jsx';
 import { Picture } from '../Media.jsx';
-import Accent from '../Accent.jsx';
 import { ABOUT, CLIENTS } from '../../content/home.js';
-import { EASE, STAGGER, gsap, prefersReducedMotion } from '../../lib/motion.js';
+import { filled } from '../../data/cases.js';
+import { EASE, gsap, prefersReducedMotion } from '../../lib/motion.js';
 import { revealIn, riseIn } from '../../motion/reveal.js';
 import { lightSurface } from '../../motion/surface.js';
 
-// Elk beeld één keer per pagina: deze stills staan nergens anders op de homepage.
+// Elk beeld één keer per pagina: deze stills staan nergens anders op de homepage. Label: branche of klant.
 const STRIP = [
-  { name: 'studio-portret', alt: 'Portret in de studio', w: 'wide' },
-  { name: 'rosel-bts', alt: 'Achter de schermen bij Rosèl', w: 'narrow' },
-  { name: 'stelz-hard-drinks-launch', alt: 'Lancering van Stëlz Hard Drinks', w: 'wide' },
-  { name: 'showreel-2026', alt: 'Still uit de showreel 2026', w: 'mid' },
-  { name: 'one-love-cruise', alt: 'Publiek op de One Love Cruise', w: 'mid' },
+  { name: 'studio-portret', alt: 'Fles wijn tegen een bakstenen muur', label: 'Product', w: 'wide' },
+  { name: 'rosel-bts', alt: 'Achter de schermen bij Rosèl', label: 'Rosèl', w: 'narrow' },
+  { name: 'stelz-hard-drinks-launch', alt: 'Lancering van Stëlz Hard Drinks', label: 'Stëlz', w: 'wide' },
+  { name: 'showreel-2026', alt: 'Still uit de showreel 2026', label: 'Muziek', w: 'mid' },
+  { name: 'block-corporate', alt: 'Teamfoto in een witte studio', label: 'Bedrijfsportret', w: 'mid' },
 ];
 
+// Alleen echte, volledige quotes. Zolang die er niet zijn, is de sectie verborgen (de klantenband is de klantenlijst).
+const QUOTES = CLIENTS.quotes.filter((q) => filled(q.text) && filled(q.name));
+
 /*
- * Over XPSR en klanten op een crème paneel met ronde bovenhoeken.
- * Links de kop en het verhaal, rechts een feitengrid; daaronder een fotostrip die op scroll meedrijft
- * en een klantengrid met dunne lijnen.
+ * Over XPSR op een crème paneel: kop en verhaal links, cijfers rechts, de trust-regel eronder,
+ * een fotostrip met labels die op scroll meedrijft, en (zodra aangeleverd) klantquotes.
  */
 export default function AboutCream() {
   const root = useRef(null);
@@ -32,7 +34,7 @@ export default function AboutCream() {
       lightSurface(el);
       riseIn('.cream__copy > p, .cream__copy > a', '.cream__copy');
       riseIn('.cream__fact', '.cream__facts');
-      riseIn('.cream__client', '.cream__clients', { y: 20, stagger: STAGGER.items });
+      if (QUOTES.length) riseIn('.cream__quote', '.cream__quotes');
       if (prefersReducedMotion()) return;
       gsap.fromTo(
         '.cream__strip-track',
@@ -52,7 +54,7 @@ export default function AboutCream() {
         <div className="cream__copy">
           <p className="mono cream__eyebrow">{ABOUT.label}</p>
           <h2 id="cream-title" className="display cream__h" data-reveal>
-            <Accent text={`${ABOUT.heading.before} ${ABOUT.heading.accent}`} />
+            {ABOUT.heading}
           </h2>
           <p className="lead cream__lead">{ABOUT.lead}</p>
           <ApertureLink to="/over-ons" className="link-arrow">
@@ -67,31 +69,37 @@ export default function AboutCream() {
             </div>
           ))}
         </dl>
+        <p className="mono cream__trust">{ABOUT.trust}</p>
       </div>
 
-      <div className="cream__strip" aria-hidden="true">
+      <div className="cream__strip">
         <div className="cream__strip-track">
           {STRIP.map((s) => (
-            <div key={s.name} className={`cream__shot cream__shot--${s.w}`}>
-              <Picture name={s.name} alt="" sizes="30vw" imgClassName="cream__img" />
-            </div>
+            <figure key={s.name} className={`cream__shot cream__shot--${s.w}`}>
+              <Picture name={s.name} alt={s.alt} sizes="30vw" imgClassName="cream__img" />
+              <figcaption className="mono cream__tag">{s.label}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
 
-      {/* Klanten: alle namen gelijkwaardig. TODO XPSR: toestemming per klant; monochrome SVG-logo's (fase 5). */}
-      <div className="container cream__clients-wrap">
-        <h2 className="display cream__h cream__h--sm" data-reveal>
-          <Accent text={CLIENTS.heading} />
-        </h2>
-        <ul className="cream__clients">
-          {CLIENTS.names.map((c) => (
-            <li key={c} className="cream__client">
-              {c}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {QUOTES.length > 0 && (
+        <div className="container cream__quotes-wrap">
+          <h2 className="display cream__h cream__h--sm">{CLIENTS.heading}</h2>
+          <ul className="cream__quotes">
+            {QUOTES.map((q) => (
+              <li key={q.name} className="cream__quote">
+                <blockquote className="lead">{q.text}</blockquote>
+                <p className="mono">
+                  {q.name}
+                  {filled(q.role) && `, ${q.role}`}
+                  {filled(q.company) && `, ${q.company}`}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

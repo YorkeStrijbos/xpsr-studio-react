@@ -1,14 +1,16 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ApertureLink } from '../Aperture.jsx';
 import { LoopVideo, Picture } from '../Media.jsx';
-import Accent from '../Accent.jsx';
 import { WORK } from '../../content/home.js';
 import { PUBLISHED, filled } from '../../data/cases.js';
 import { STAGGER, gsap } from '../../lib/motion.js';
 import { revealIn, riseIn } from '../../motion/reveal.js';
 
 // Alleen gepubliceerde cases (met beeld). De eerste groot, de rest twee aan twee. Maximaal vijf.
-const WORK_ITEMS = PUBLISHED.slice(0, 5);
+// Volgorde op de homepage: breed beginnen (horeca), industrie is één van de cases, niet de opener.
+const ORDER = ['boterlap', 'de-zwarte-boer', 'reym', 'bij-rosa'];
+const rank = (c) => (ORDER.includes(c.slug) ? ORDER.indexOf(c.slug) : ORDER.length);
+const WORK_ITEMS = [...PUBLISHED].sort((a, b) => rank(a) - rank(b)).slice(0, 5);
 
 function Cover({ c, lead }) {
   if (lead && c.heroMotion) return <LoopVideo name={c.heroMotion} className="wk__img" label={c.cover?.alt ?? c.client} />;
@@ -40,9 +42,8 @@ export default function WorkGrid() {
     <section ref={root} id="werk" className="s-cases wk" aria-labelledby="wk-title">
       <div className="container">
         <div className="wk__head">
-          {/* TODO XPSR: kop kiezen uit WORK.headingOptions. */}
           <h2 id="wk-title" className="display wk__h" data-reveal>
-            <Accent text={WORK.heading} />
+            {WORK.heading}
           </h2>
           <ApertureLink to="/cases" className="btn wk__all">
             {WORK.all}
@@ -65,6 +66,7 @@ export default function WorkGrid() {
                 </ul>
                 <h3 className="wk__name">{c.client}</h3>
                 {filled(c.line) && <p className="wk__line">{c.line}</p>}
+                {filled(c.result) && <p className="mono wk__result">{c.result}</p>}
               </div>
             </article>
           ))}

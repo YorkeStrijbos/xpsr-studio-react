@@ -2,7 +2,8 @@ import { useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ApertureLink, useAperture } from './Aperture.jsx';
 import { CONTACT } from '../data/site.js';
-import { CTA as FOOTER, SERVICES, TAGLINE } from '../content/home.js';
+import { CTA as FINAL, FOOTER } from '../content/home.js';
+import { CTA_PRIMARY } from '../config/cta.js';
 import { BRANCHES } from '../content/branches.js';
 import { DUR, EASE, gsap, prefersReducedMotion } from '../lib/motion.js';
 import '../styles/footer.css';
@@ -22,7 +23,6 @@ export default function Footer() {
   const flashRef = useRef(null);
   const cornersRef = useRef(null);
   const state = useRef({ fill: null, start: 0, raf: 0, busy: false });
-  const year = new Date().getFullYear();
 
   const tick = () => {
     const s = (performance.now() - state.current.start) / 1000;
@@ -46,7 +46,7 @@ export default function Footer() {
     st.fill?.kill();
     gsap.to(recRef.current, { '--fill': '0deg', duration: DUR.fast });
     cancelAnimationFrame(st.raf);
-    tcRef.current.textContent = '00:00:00:00';
+    tcRef.current.textContent = '';
     recRef.current.classList.remove('is-live');
   };
 
@@ -56,7 +56,7 @@ export default function Footer() {
     const st = state.current;
     if (st.busy) return;
     if (prefersReducedMotion() || document.hidden) {
-      go('/contact');
+      go(CTA_PRIMARY.href);
       return;
     }
     st.busy = true;
@@ -84,7 +84,7 @@ export default function Footer() {
           st.busy = false;
           gsap.set(corners, { autoAlpha: 0 });
           gsap.set(['#main', '.fa'], { clearProps: 'filter' });
-          go('/contact');
+          go(CTA_PRIMARY.href);
         },
       })
       .set(corners, { autoAlpha: 1, x: (i) => from[i][0], y: (i) => from[i][1] })
@@ -93,7 +93,7 @@ export default function Footer() {
       .fromTo(flashRef.current, { autoAlpha: 0.9 }, { autoAlpha: 0, duration: 0.1, ease: EASE.linear });
   };
 
-  // Op /contact staat het formulier al: daar geen tweede "Zin in een draaidag?".
+  // Op /contact staat het formulier al: daar geen tweede eind-CTA.
   const { pathname } = useLocation();
   const showAsk = pathname !== '/contact';
 
@@ -102,39 +102,43 @@ export default function Footer() {
       <footer className="fa">
         {showAsk && (
           <div className="fa__stage">
-            <h2 className="display fa__ask">{FOOTER.ask}</h2>
+            <h2 className="display fa__ask">{FINAL.ask}</h2>
             <a
               ref={recRef}
-              href={`${import.meta.env.BASE_URL}contact`}
+              href={`${import.meta.env.BASE_URL}${CTA_PRIMARY.href.slice(1)}`}
               className="rec"
               onClick={press}
               onPointerEnter={enter}
               onPointerLeave={leave}
               onFocus={enter}
               onBlur={leave}
-              aria-label={FOOTER.button}
+              aria-label={CTA_PRIMARY.label}
               data-cursor=""
             >
-              <span ref={tcRef} className="rec__tc mono" aria-hidden="true">
-                00:00:00:00
-              </span>
+              {/* Timecode alleen zichtbaar terwijl hij loopt (hover of focus): nooit stilstaande cijfers. */}
+              <span ref={tcRef} className="rec__tc mono" aria-hidden="true" />
               <span className="rec__label mono" aria-hidden="true">
                 REC
               </span>
             </a>
-            <p className="mono fa__hint">{FOOTER.button}</p>
+            <p className="fa__label">{CTA_PRIMARY.labelKort}</p>
+            <p className="fa__micro">{CTA_PRIMARY.microcopy}</p>
+            <p className="fa__call">
+              {FINAL.call.before}
+              <a href={FINAL.call.href}>{FINAL.call.number}</a>
+            </p>
           </div>
         )}
 
         {/* Doorlopende band naar het formulier. Tweede kopie voor de naadloze lus, niet voorgelezen. */}
         {showAsk && (
-          <ApertureLink to="/contact" className="fa__marquee" aria-label={FOOTER.button}>
+          <ApertureLink to={CTA_PRIMARY.href} className="fa__marquee" aria-label={CTA_PRIMARY.label}>
             <span className="fa__marquee-track" aria-hidden="true">
               {[0, 1].map((n) => (
                 <span key={n} className="fa__marquee-set">
                   {Array.from({ length: 4 }, (_, i) => (
                     <span key={i} className="display fa__marquee-item">
-                      {FOOTER.marquee}
+                      {CTA_PRIMARY.label}
                       <svg viewBox="0 0 12 12">
                         <path d="M2 10L10 2M4 2h6v6" />
                       </svg>
@@ -149,7 +153,7 @@ export default function Footer() {
         <div className="fa__info">
           <div className="container fa__grid">
             <div className="fa__col fa__col--intro">
-              <p className="muted fa__tagline">{TAGLINE}</p>
+              <p className="muted fa__tagline">{FOOTER.tagline}</p>
               <address>
                 {CONTACT.street}
                 <br />
@@ -167,9 +171,9 @@ export default function Footer() {
             <div className="fa__col">
               <h2 className="mono">Diensten</h2>
               <ul>
-                {SERVICES.map((s) => (
-                  <li key={s.code}>
-                    <ApertureLink to="/#diensten">{s.title}</ApertureLink>
+                {FOOTER.services.map((s) => (
+                  <li key={s}>
+                    <ApertureLink to="/#aanpak">{s}</ApertureLink>
                   </li>
                 ))}
               </ul>
@@ -215,7 +219,7 @@ export default function Footer() {
             XPSR
           </p>
           <div className="container fa__base">
-            <span className="mono">© {year} XPSR Studio</span>
+            <span className="mono">{FOOTER.base}</span>
             <nav aria-label="Footer">
               <ApertureLink to="/cases" className="mono">Werk</ApertureLink>
               <ApertureLink to="/over-ons" className="mono">Over ons</ApertureLink>

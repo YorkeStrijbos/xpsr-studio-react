@@ -59,12 +59,13 @@ button {
 }
 
 ::selection {
-  background: var(--red);
-  color: var(--white);
+  background: var(--white);
+  color: var(--black);
 }
 
+/* Rood is alleen voor REC/live, de primaire CTA, de doorhaling en de garantieband: focus is off-white. */
 :focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--white);
   outline-offset: 3px;
 }
 
@@ -393,4 +394,10 @@ p {
   font-size: var(--fs-label);
   letter-spacing: 0.14em;
   color: var(--grey);
+}
+
+/* Woordmasker van de kop-reveal: accenten (ÉÉN) vallen boven de kapitaalhoogte, dus wat lucht erboven. */
+.rw-mask {
+  padding-top: 0.18em;
+  margin-top: -0.18em;
 }
