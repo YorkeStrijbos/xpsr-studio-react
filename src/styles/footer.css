@@ -1,170 +1,225 @@
-.fa {
+/*
+ * Slot-CTA en footer. Zwart dat naar onderen overgaat in een langzaam bewegende gloed van #CA2B39 en #5E0B14,
+ * met lichte korrel. Daarop twee afgeronde crème panelen, 8px tussenruimte en 8px van de rand.
+ */
+.ft {
   position: relative;
-  /* Afsluiter in het volle rode vlak, zoals het kleurvoorbeeld. Harde rand onder het crème paneel. */
-  background: var(--black);
-  /* De reuzenletters (regelhoogte 0,8) lopen anders 88 px onder de pagina door, zichtbaar als donkere strook. */
   overflow: clip;
+  padding-bottom: var(--inset);
+  background: var(--black);
 }
 
-/* Geen lege zwarte ruimte: kop, knop en direct de footerinformatie. */
-.fa__stage {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-4);
-  padding-block: var(--section-s) var(--space-5);
-  text-align: center;
+.ft__glow {
+  position: absolute;
+  inset: 30% -20% -25%;
+  background:
+    radial-gradient(55% 45% at 25% 35%, rgb(202 43 57 / 0.85), transparent 70%),
+    radial-gradient(50% 60% at 75% 80%, rgb(94 11 20 / 0.95), transparent 72%),
+    radial-gradient(60% 50% at 50% 100%, rgb(202 43 57 / 0.7), transparent 75%);
+  filter: blur(40px);
+  animation: ft-glow 18s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
-.fa__ask {
-  font-size: var(--fs-h1);
-  line-height: 0.88;
-  padding-inline: var(--gutter);
+@keyframes ft-glow {
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
 }
 
-.fa__micro {
-  max-width: 46ch;
-  margin: 0;
-  padding-inline: var(--gutter);
-  color: var(--grey);
-}
-
-.fa__call {
-  margin: 0;
-  color: var(--grey-2);
-}
-
-.fa__call a {
-  color: var(--white);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-/* ---------- Band naar het formulier: doorlopende tekst, pauzeert bij hover ---------- */
-.fa__marquee {
-  display: block;
-  overflow: hidden;
-  padding-block: var(--space-3);
-  border-top: 1px solid var(--line);
-  color: var(--white);
-}
-
-.fa__marquee-track {
-  display: flex;
-  width: max-content;
-  animation: fa-marquee 28s linear infinite;
-}
-
-.fa__marquee:hover .fa__marquee-track,
-.fa__marquee:focus-visible .fa__marquee-track {
-  animation-play-state: paused;
-}
-
-.fa__marquee-set {
-  display: flex;
-}
-
-.fa__marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  padding-right: 0.6em;
-  font-size: var(--fs-h2);
-  line-height: 1;
-  white-space: nowrap;
-  transition: color var(--dur-base) var(--ease-reveal);
-}
-
-.fa__marquee:hover .fa__marquee-item {
-  color: var(--grey-2);
-}
-
-.fa__marquee-item svg {
-  width: 0.55em;
-  height: 0.55em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-}
-
-@keyframes fa-marquee {
-  to { transform: translateX(-50%); }
+/* Lichte korrel over de gloed. */
+.ft__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fa__marquee-track {
+  .ft__glow {
     animation: none;
   }
 }
 
-/* ---------- Info ---------- */
-.fa__info {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
+.ft__closing,
+.ft__panels {
+  position: relative;
+  z-index: 1;
 }
 
-.fa__grid {
+/* Slot-CTA op het zwarte deel. */
+.ft__closing {
   display: grid;
-  grid-template-columns: 1.6fr repeat(4, 1fr);
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-4) var(--space-5);
+  padding-block: var(--section) clamp(96px, 12vw, 200px);
 }
 
-.fa__col--intro {
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
-}
-
-.fa__tagline {
-  max-width: 32ch;
-}
-
-.fa h2.mono {
-  margin: 0 0 var(--space-2);
+.ft__closing .lbl {
   color: var(--grey);
 }
 
-.fa address {
-  font-style: normal;
+.ft__head {
+  max-width: 14ch;
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
-.fa ul {
+.ft__ask {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-3);
 }
 
-.fa__info a:hover {
+.ft__ask p {
+  max-width: 44ch;
+  margin: 0;
   color: var(--grey-2);
 }
 
-.fa__mark {
-  margin: var(--space-5) 0 0;
-  padding-inline: var(--gutter);
-  font-size: var(--fs-mega);
-  line-height: 0.8;
-  text-align: center;
-  color: var(--white);
-}
-
-.fa__base {
+.ft__buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding-block: var(--space-3);
-  color: var(--grey);
+  gap: var(--space-1);
 }
 
-.fa__base nav {
-  display: flex;
+/* Panelen. */
+.ft__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: var(--inset);
+  margin-inline: var(--inset);
+}
+
+.ft__panel {
+  border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.ft__panel .lbl {
+  color: var(--cream-muted);
+}
+
+.ft__panel ul {
+  display: grid;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ft__panel a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ft__panel address {
+  font-style: normal;
+}
+
+.ft__panel--map {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-5);
+}
+
+.ft__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
+.ft__follow ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
 
-@media (max-width: 768px) {
-  .fa__grid {
-    grid-template-columns: 1fr 1fr;
+.ft__side {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--inset);
+}
+
+.ft__panel--mark {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding-block: var(--space-3);
+}
+
+/* Woordmerk in het condensed lettertype, over de volle breedte van het paneel. */
+.ft__mark {
+  margin: 0;
+  font-family: var(--font-wordmark);
+  font-size: clamp(5rem, 10vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: var(--cream-ink);
+}
+
+.ft__panel--legal {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-4);
+}
+
+.ft__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  color: var(--cream-muted);
+}
+
+.ft__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ft__icons {
+  display: flex;
+  gap: 6px;
+}
+
+.ft__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--cream-ink);
+  color: var(--cream);
+}
+
+.ft__icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1000px) {
+  .ft__closing,
+  .ft__panels {
+    grid-template-columns: 1fr;
   }
-  .fa__col--intro {
-    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .ft__cols {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-4);
   }
 }

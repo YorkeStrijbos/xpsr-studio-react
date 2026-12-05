@@ -1,3 +1,5 @@
+> Verouderd sinds 5 december: het huidige designsysteem staat in `CLAUDE.md` (rustig en clean, opbouw naar identia).
+
 # XPSR Studio: design system
 
 Bron van waarheid voor kleur, typografie, ruimte, knoppen, nav en motion. De implementatie staat in

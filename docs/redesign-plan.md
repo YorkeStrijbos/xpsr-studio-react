@@ -244,3 +244,5 @@ Designsysteem: zwart #0B0B0B, off-white #EDE8DF, crème #EEE9E1 met #141414, gri
 | 12 | Slot-CTA + footer | `Footer.jsx` | zwart met rode gloed |
 
 Overig: geen eigen cursor en geen globale korrel meer (`App.jsx`); Over ons opnieuw opgebouwd in dezelfde stijl met "Zo maken we het."; branchepagina's industrie en bouw houden VCA Vol, C2-drone en "jullie werken gewoon door".
+
+Uitgevoerd (5 december, `clean-identia`): alle twaalf secties, menu, footer, Over ons en de branchepagina's. Oude homepage-onderdelen (HeroZoom, Pain, HUD, cursor, korrel, vizier, marquees, REC-knop) verwijderd. Controle met `scripts/check-brief.mjs` en `scripts/screenshots.mjs`: geen fouten.
