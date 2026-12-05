@@ -54,7 +54,7 @@
 }
 
 .hz__video .hz__vid:not(.hz__land) {
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 /* Landingsshot: pas zichtbaar tijdens de zoom (zie HeroZoom.jsx). */
@@ -143,9 +143,6 @@
     flex: none;
     margin-left: auto;
     flex-wrap: nowrap;
-  }
-  .hz__feat {
-    margin-left: 0;
   }
 }
 
@@ -393,10 +390,6 @@
   /* De zoeker hoort bij één scherm; over een lange, niet-gepinde strook valt hij weg. */
   .pain__hud {
     display: none;
-  }
-  /* Lange strook: het licht gaat alleen aan rond het laatste frame, onderin. */
-  .pain__lit {
-    background: radial-gradient(ellipse 140% 22% at 50% 84%, #F3E6CF 0%, #E2CFAE 40%, rgb(var(--black-rgb) / 0) 100%);
   }
 }
 
@@ -1344,10 +1337,6 @@
   }
   .pain__lit {
     opacity: 1;
-    background: radial-gradient(ellipse 140% 22% at 50% 84%, #F3E6CF 0%, #E2CFAE 40%, rgb(var(--black-rgb) / 0) 100%);
-  }
-  .pain__line--turn {
-    color: #1A1816;
   }
   .pain__lines {
     position: relative;
@@ -2499,75 +2488,6 @@
    dienstenrijen, vragen. Eigen onderdelen (zoom, statements, crème, REC) blijven.
    ========================================================= */
 
-/* ---------- Hero: uitgelichte case rechtsonder ---------- */
-.hz__feat {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: auto;
-  padding: var(--space-1);
-  padding-right: var(--space-3);
-  border-radius: var(--radius);
-  background: rgb(var(--black-rgb) / 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  transition: background-color var(--dur-base) var(--ease-reveal);
-}
-
-.hz__feat:hover {
-  background: rgb(var(--black-rgb) / 0.9);
-}
-
-.hz__feat-media {
-  position: relative;
-  width: 120px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: calc(var(--radius) - var(--space-1));
-}
-
-.hz__feat-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: scale var(--dur-slow) var(--ease-reveal);
-}
-
-.hz__feat:hover .hz__feat-img {
-  scale: 1.06;
-}
-
-.hz__feat-text {
-  display: grid;
-  gap: var(--space-0);
-}
-
-.hz__feat-label {
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
-  color: var(--grey);
-  text-transform: uppercase;
-}
-
-.hz__feat-name {
-  font-size: var(--fs-lead);
-  font-weight: 600;
-  color: var(--white);
-}
-
-.hz__feat-go {
-  font-size: var(--fs-small);
-  white-space: nowrap;
-}
-
-@media (max-width: 1100px) {
-  .hz__feat {
-    display: none;
-  }
-}
-
 /* ---------- Klantenband ---------- */
 .tk {
   overflow: hidden;
@@ -3261,4 +3181,30 @@
   .sw__card {
     min-height: 0;
   }
+}
+
+/* ---------- Witte secties (Aanpak, Samenwerken) ----------
+   Zelfde componenten, omgekeerde kleuren: de tokens worden binnen de sectie overschreven, zodat tekst, lijnen
+   en vlakken vanzelf donker op wit staan. De primaire CTA en de garantieband blijven rood. */
+.is-paper {
+  --white-rgb: var(--ink-rgb);
+  --white: var(--cream-ink);
+  --grey: var(--cream-muted);
+  --grey-2: #3E3A35;
+  --line: var(--cream-line);
+  --surface: #F3F1ED;
+  background: var(--cream);
+  color: var(--cream-ink);
+}
+
+/* De garantieband houdt off-white tekst op rood. */
+.is-paper .sw__band,
+.is-paper .sw__band-t {
+  color: #F2EDE4;
+}
+
+/* Knoppen in een wit vlak: outline donker, primaire knop ongewijzigd (rood, off-white tekst). */
+.is-paper .btn--primary,
+.is-paper .btn--primary:hover {
+  color: #F2EDE4;
 }

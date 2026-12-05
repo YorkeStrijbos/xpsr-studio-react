@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ApertureLink, useAperture } from '../Aperture.jsx';
-import { LoopVideo, Picture } from '../Media.jsx';
+import { LoopVideo } from '../Media.jsx';
 import { useOpenReel } from '../Reel.jsx';
-import { HERO, MANIFEST, WORK } from '../../content/home.js';
-import { PUBLISHED } from '../../data/cases.js';
+import { HERO, MANIFEST } from '../../content/home.js';
 import { CTA_PRIMARY, CTA_SECONDARY } from '../../config/cta.js';
 import { DUR, EASE, MQ, STAGGER, ScrollTrigger, gsap, useMediaQuery } from '../../lib/motion.js';
 import { playOnScroll } from '../../lib/scroll.js';
@@ -11,8 +10,6 @@ import { playOnScroll } from '../../lib/scroll.js';
 const ZOOM = 70; // eindschaal van de kop: ruim genoeg om met één letterstreep het hele scherm te vullen
 const CAP = 0.735; // hoofdletterhoogte van Anton, als deel van de korps
 const LEADING = 0.86;
-// Uitgelichte case rechtsonder in de hero (horeca, niet industrie).
-const FEATURED = PUBLISHED.find((c) => c.slug === 'boterlap' && c.cover);
 
 /*
  * Zoompunt: het gevulde letterpunt dat het dichtst bij het schermmidden ligt. Wie puur rond dat punt schaalt,
@@ -118,14 +115,22 @@ export default function HeroZoom() {
     const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
-      // Intro: regels schuiven één voor één op, de kop komt licht ingezoomd binnen. Start na de preloader.
+      // Intro: eerst de reel schermvullend, daarna komt de kop binnen: de letters vliegen van groot naar hun plek
+      // (het spiegelbeeld van de zoom) en het zwarte vlak eromheen fadet in. Daarna tekst en knoppen. Na de preloader.
       mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const TEXT_AT = 1.6; // zo lang staat de reel alleen in beeld
         intro.current = gsap
           .timeline({ paused: true })
-          .from('.hz__cut-text', { y: 60, opacity: 0, duration: DUR.slow, ease: EASE.reveal, stagger: STAGGER.lines * 1.5 }, 0)
           // Wrapper, niet de video zelf: die schaalt al mee met de scroll-tijdlijn.
-          .from('.hz__video', { scale: 1.25, duration: DUR.slow, ease: EASE.reveal }, 0)
-          .from('.hz__fade', { autoAlpha: 0, y: 16, duration: DUR.slow, ease: EASE.reveal, stagger: STAGGER.lines }, 0.35);
+          .from('.hz__video', { scale: 1.12, duration: TEXT_AT + 0.8, ease: EASE.reveal }, 0)
+          .from(cut, { autoAlpha: 0, duration: 0.5, ease: EASE.linear }, TEXT_AT)
+          .fromTo(
+            zoomG,
+            { scale: 9, svgOrigin: () => `${zoomAt.current.x} ${zoomAt.current.y}` },
+            { scale: 1, duration: DUR.slow, ease: EASE.reveal },
+            TEXT_AT,
+          )
+          .from(['.hz__eyebrow', '.hz__fade'], { autoAlpha: 0, y: 16, duration: DUR.slow, ease: EASE.reveal, stagger: STAGGER.lines }, TEXT_AT + 0.5);
         return () => {
           intro.current = null;
         };
@@ -139,18 +144,19 @@ export default function HeroZoom() {
         // Puur schalen rond het zoompunt, dat vrijwel op het schermmidden ligt: zo vlieg je recht vooruit.
         const fly = { p: 0 };
         const setScale = () => gsap.set(zoomG, { scale: ZOOM ** fly.p, svgOrigin: `${zoomAt.current.x} ${zoomAt.current.y}` });
-        tl.fromTo(fly, { p: 0 }, { p: 1, duration: 1.3, ease: 'power2.inOut', onUpdate: setScale }, 0)
-          .fromTo('.hz__vid', { scale: 1.12 }, { scale: 1, duration: 1.4, ease: EASE.reveal }, 0)
-          .to(['.hz__meta', '.hz__eyebrow'], { autoAlpha: 0, y: -16, duration: 0.3 }, 0)
+        // Snel en versnellend: rustig de letter in, dan er hard doorheen.
+        tl.fromTo(fly, { p: 0 }, { p: 1, duration: 0.85, ease: 'power2.in', onUpdate: setScale }, 0)
+          .fromTo('.hz__vid', { scale: 1.12 }, { scale: 1, duration: 0.9, ease: EASE.reveal }, 0)
+          .to(['.hz__meta', '.hz__eyebrow'], { autoAlpha: 0, y: -16, duration: 0.2 }, 0)
           // Letters groter dan het scherm: het zwarte vlak (de binnenkant van de letters) fadet weg, zodat dat
           // tussenbeeld nooit blijft staan. Tegelijk komt het landingsshot (horeca) erin.
-          .to(cut, { autoAlpha: 0, duration: 0.35, ease: EASE.linear }, 0.6)
-          .fromTo('.hz__land', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: EASE.linear }, 0.6)
-          // Door de letter heen: het zwarte vlak valt weg, de video is schermvullend.
-          .to('.hz__shade', { opacity: 1, duration: 0.4 }, 1.3)
-          .set('.hz__statement', { autoAlpha: 1 }, 1.35)
-          .to(sWords, { opacity: 1, duration: 0.25, stagger: 0.07 }, 1.4);
-        const strikeAt = 1.4 + 0.07 * sWords.findIndex((w) => w.classList.contains('hz__struck')) + 0.25;
+          .to(cut, { autoAlpha: 0, duration: 0.25, ease: EASE.linear }, 0.5)
+          .fromTo('.hz__land', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: EASE.linear }, 0.5)
+          // Door de letter heen: de video is schermvullend, het statement komt erop.
+          .to('.hz__shade', { opacity: 1, duration: 0.35 }, 0.8)
+          .set('.hz__statement', { autoAlpha: 1 }, 0.85)
+          .to(sWords, { opacity: 1, duration: 0.2, stagger: 0.05 }, 0.9);
+        const strikeAt = 0.9 + 0.05 * sWords.findIndex((w) => w.classList.contains('hz__struck')) + 0.2;
         tl.fromTo('.hz__strike', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: EASE.move }, strikeAt)
           .to('.hz__struck', { opacity: 0.35, duration: 0.3 }, strikeAt + 0.3)
           .fromTo('.hz__foot', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE.reveal }, '>-0.1');
@@ -263,18 +269,6 @@ export default function HeroZoom() {
               {CTA_SECONDARY.label}
             </button>
           </div>
-          {FEATURED && (
-            <ApertureLink to={`/cases/${FEATURED.slug}`} className="hz__feat hz__fade" data-cursor="bekijk">
-              <span className="hz__feat-media">
-                <Picture name={FEATURED.cover.name} alt="" sizes="160px" imgClassName="hz__feat-img" />
-              </span>
-              <span className="hz__feat-text">
-                <span className="mono hz__feat-label">{WORK.featured}</span>
-                <span className="hz__feat-name">{FEATURED.client}</span>
-                <span className="link-arrow hz__feat-go">{WORK.open}</span>
-              </span>
-            </ApertureLink>
-          )}
         </div>
 
         <div className="hz__statement container">

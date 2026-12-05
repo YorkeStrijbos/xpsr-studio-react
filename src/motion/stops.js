@@ -53,17 +53,17 @@ export function homeStops() {
       aperture: 0.3,
     },
     {
-      // Het REC-punt eindigt als de grote REC-knop in de footer: het reist erheen en gaat erin op.
+      // Het rode punt eindigt in de primaire knop van de eind-CTA: het reist erheen en gaat erin op.
       trigger: '.fa__stage',
       end: 'bottom bottom',
       dot: {
         x: 0.5,
         y: () => {
           const s = q('.fa__stage').getBoundingClientRect();
-          const b = q('.rec').getBoundingClientRect();
+          const b = q('.fa__cta').getBoundingClientRect();
           return H() - (s.bottom - (b.top + b.height / 2));
         },
-        scale: () => q('.rec').offsetWidth / 20,
+        scale: () => q('.fa__cta').offsetHeight / 20,
         opacity: 0,
       },
       ring: { x: 0.5, y: 0.6, scale: 0.6, rotate: 1260, opacity: 0 },

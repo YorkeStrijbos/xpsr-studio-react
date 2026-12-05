@@ -3,6 +3,7 @@ import { LoopVideo, Picture } from '../Media.jsx';
 import { AANPAK } from '../../content/home.js';
 import { gsap } from '../../lib/motion.js';
 import { revealIn, riseIn } from '../../motion/reveal.js';
+import { lightSurface } from '../../motion/surface.js';
 
 function Media({ m }) {
   if (!m) return null;
@@ -29,6 +30,7 @@ export default function Aanpak() {
     let undo = () => {};
     const ctx = gsap.context(() => {
       undo = revealIn(el);
+      lightSurface(el);
       riseIn('.ap__col', '.ap__cols');
     }, el);
     return () => {
@@ -38,7 +40,7 @@ export default function Aanpak() {
   }, []);
 
   return (
-    <section ref={root} id="aanpak" className="s-services ap" aria-labelledby="ap-title">
+    <section ref={root} id="aanpak" className="s-services ap is-paper" aria-labelledby="ap-title">
       <div className="container">
         <div className="ap__head">
           <p className="mono ap__label">{AANPAK.label}</p>

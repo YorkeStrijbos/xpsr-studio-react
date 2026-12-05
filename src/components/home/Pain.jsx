@@ -6,15 +6,14 @@ import { EASE, MQ, gsap } from '../../lib/motion.js';
 import { vfEls } from '../../motion/viewfinder.js';
 
 const DIM = 0.14; // woorden die nog niet "belicht" zijn
-const INK = '#1A1816'; // tekstkleur op het lichtste moment: donker op warm wit
 
 // TODO XPSR: video waarin de lichten aangaan (hal, keuken, podium). Zet hier een naam uit src/assets/media;
 // hij komt dan in .pain__media onder de gloed en vervangt die visueel.
 const MEDIA = null;
 
 /*
- * Lichten aan: vier frames in één scène, met de camera-zoeker erover. Het vlak is donker; bij het laatste frame
- * gaat het licht aan: een warm witte gloed (#F3E6CF) en de tekst slaat om naar donker, zodat hij leesbaar blijft.
+ * Lichten aan: vier frames in één scène op een rood-zwart vlak, met de camera-zoeker erover. Bij het laatste frame
+ * gaat het licht aan: het rode vlak wordt feller, met een korte flits. De tekst blijft off-white.
  * Desktop: gepind. Er staat altijd een statement in beeld: de woorden lichten één voor één op terwijl je scrolt,
  * daarna wisselt het naar het volgende: eerst uit, dan in (nooit twee tegelijk, geen afgeknipte regels).
  * Bij "Tijd om de lichten aan te zetten" gaat het licht aan: het vlak wordt fel, met een korte flits.
@@ -50,7 +49,6 @@ export default function Pain() {
         // Lichten aan: fel vlak en een korte flits, daarna even laten staan.
         const end = lines.length - 1 + 0.62;
         tl.to('.pain__lit', { opacity: 1, duration: 0.25, ease: EASE.reveal }, end)
-          .to(words[lines.length - 1], { color: INK, duration: 0.2, ease: EASE.reveal }, end + 0.05)
           .fromTo('.pain__flash', { opacity: 0 }, { opacity: 0.35, duration: 0.04, yoyo: true, repeat: 1 }, end)
           .to({}, { duration: 0.35 });
 
@@ -68,7 +66,6 @@ export default function Pain() {
         });
         const turn = { trigger: '.pain__line--turn', start: 'top 70%', end: 'center 50%', scrub: true };
         gsap.to('.pain__lit', { opacity: 1, ease: EASE.linear, scrollTrigger: turn });
-        gsap.to('.pain__line--turn .pain__w', { color: INK, ease: EASE.linear, scrollTrigger: { ...turn, start: 'top 55%' } });
       });
     }, el);
     return () => {

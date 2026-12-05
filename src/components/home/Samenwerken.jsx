@@ -5,10 +5,11 @@ import { CTA_PRIMARY } from '../../config/cta.js';
 import { filled } from '../../data/cases.js';
 import { gsap } from '../../lib/motion.js';
 import { revealIn, riseIn } from '../../motion/reveal.js';
+import { lightSurface } from '../../motion/surface.js';
 
 /*
  * Samenwerken: maandelijks is de hoofdroute (drie kaarten), per project een rustige rij eronder,
- * en de garantieband (de enige rode achtergrond op de pagina). Prijzen pas zodra XPSR ze invult.
+ * en de garantieband (rood). Wit vlak (is-paper). Prijzen pas zodra XPSR ze invult.
  */
 export default function Samenwerken() {
   const root = useRef(null);
@@ -18,6 +19,7 @@ export default function Samenwerken() {
     let undo = () => {};
     const ctx = gsap.context(() => {
       undo = revealIn(el);
+      lightSurface(el.querySelector('.container'));
       riseIn('.sw__card', '.sw__cards');
       riseIn('.sw__band > *', '.sw__band');
     }, el);
@@ -28,7 +30,7 @@ export default function Samenwerken() {
   }, []);
 
   return (
-    <section ref={root} id="samenwerken" className="s-samen sw" aria-labelledby="sw-title">
+    <section ref={root} id="samenwerken" className="s-samen sw is-paper" aria-labelledby="sw-title">
       <div className="container">
         <p className="mono sw__label">{T.label}</p>
         <h2 id="sw-title" className="display sw__h" data-reveal>

@@ -13,7 +13,11 @@ Ontwerp: `docs/DESIGN.md`. Plan en voortgang: `docs/redesign-plan.md`.
 - Secundair overal: "Bekijk de reel" (outline, `CTA_SECONDARY`).
 
 ## Rood
-Rood (`--red`) alleen voor: REC- en live-indicatoren (REC-knop, REC-stip, cursor), de primaire CTA, de doorhaling in "Geen bedrijfsfilmpje" en de garantieband. Alle koppen off-white, ook het laatste woord (`Accent` kleurt niet meer). Controle: `node scripts/check-brief.mjs`.
+Rood (`--red`) alleen voor: REC- en live-indicatoren (REC-stip in de zoeker, cursor), de primaire CTA, de doorhaling in "Geen bedrijfsfilmpje", de garantieband en het rood-zwarte vlak van "Lichten aan" (op verzoek, ook in het laatste frame). Alle koppen off-white, ook het laatste woord (`Accent` kleurt niet meer). Controle: `node scripts/check-brief.mjs`.
+
+## Vlakken
+- Zwart is de basis. Witte secties (`.is-paper`, tokens omgekeerd): Aanpak, Samenwerken en Over XPSR (`--cream` is wit). De REC-knop in de footer is weg; de eind-CTA is een gewone primaire knop.
+- Hero: eerst de reel schermvullend, daarna vliegen de letters binnen; de zoom door de letters duurt kort (zie `HeroZoom.jsx`).
 
 ## Copy
 - Homepage-copy in `src/content/home.js`, cases in `src/data/cases.js`.

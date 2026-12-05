@@ -38,14 +38,14 @@
   --grey-2: #C9C4BB; /* tertiaire koppen op zwart */
   --line: rgb(var(--white-rgb) / 0.14);
   --red: rgb(var(--red-rgb)); /* accent: off-white op rood 4,8:1, rood op zwart 3,5:1 (alleen grote tekst) */
-  --cream: #ECE5D8; /* lichte secties */
+  --cream: #FFFFFF; /* lichte secties: wit (was crème, 5 december) */
   --cream-ink: rgb(var(--ink-rgb)); /* tekst op crème */
   --cream-muted: #5F5A53; /* secundaire tekst op crème, 5,4:1 */
   --cream-line: rgb(var(--ink-rgb) / 0.14);
 
-  /* Lichten aan: donker met een vleug warm licht, daarna warm wit (#F3E6CF). Geen rood. */
-  --grad-scene: radial-gradient(ellipse 80% 78% at 50% 100%, #3A332A 0%, #221E19 40%, #141210 70%, rgb(var(--black-rgb)) 100%);
-  --grad-scene-lit: radial-gradient(ellipse 85% 85% at 50% 55%, #F3E6CF 0%, #EADBC0 32%, #B9A684 58%, #3A332A 84%, rgb(var(--black-rgb)) 100%);
+  /* Lichten aan: rood-zwart vlak, licht van onderen; bij het laatste frame feller en hoger (op verzoek, 5 december). */
+  --grad-scene: radial-gradient(ellipse 80% 78% at 50% 100%, #D2402A 0%, #A8241A 26%, #6E170F 52%, #2A0806 78%, rgb(var(--black-rgb)) 100%);
+  --grad-scene-lit: radial-gradient(ellipse 95% 95% at 50% 85%, #F26A3E 0%, #DA3A24 30%, #A8241A 58%, #4A0F0A 86%, rgb(var(--black-rgb)) 100%);
 
   /* Typografie */
   --font-display: 'Anton', 'Anton Fallback', Impact, 'Arial Narrow', sans-serif;
