@@ -11,14 +11,30 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 ## Primaire CTA
 - Eén bron: `src/config/cta.js` (`CTA_PRIMARY`: label "Plan een gratis contentscan", labelKort "Gratis contentscan", href `/contact?onderwerp=contentscan`, microcopy). Elke primaire knop leest daaruit. "Plan een draaidag" bestaat niet meer als knop of kop.
 
+## Groen = klikbaar
+- XPSR-groen #B3E7B0 (`--green`) staat alleen op klikbare dingen: knoppen, links bij hover, actieve keuzes, focusringen (2px, 3px afstand) en voortgangsbalken. Verder nergens groen.
+- Knoppen via `components/Btn.jsx`. Primair: groene pil (48px), zwarte tekst en een zwarte REC-stip die pulseert; hover laat de stip groeien tot een pijl, rolt het label en geeft een groene gloed; op desktop beweegt hij max. 6px mee. Op crème omgekeerd (zwart met groen). Secundair: transparant met groene rand (op crème #141414).
+- Rood (#CA2B39 en de verloopkleuren) alleen nog in de verlopen: manifest, doelpanelen, garantiekaart en footergloed. Geen rode knoppen.
+- Boven video's (`data-cursor="kijk"`) een klein groen pilletje "▶ Kijk" (`components/VideoCursor.jsx`).
+
+## Sector (de site past zich aan)
+- `lib/sector.jsx`: sector uit ?sector=, een bezoek aan /branche/:slug, of localStorage; anders "alle". De geprerenderde HTML is altijd "alle".
+- De sector bepaalt het label en de H1 in de hero (`HERO.heads` in `content/home.js`, clip via `HERO.clips`), de actieve reel-chip (`REEL_FOR_SECTOR` in `config/reels.js`), de volgorde van de doelen (`ORDER` in `config/goals.js`) en de volgorde van de cases (`bySector` in `data/cases.ts`).
+
+## Databestanden
+- `src/data/cases.ts`: cases met klant, sector, resultaat, aanpak, deliverables, periode, kanalen, media, quote. Kaart en casepagina tonen het resultaat eerst; zonder resultaat de aanpak, zonder beide de regel.
+- `src/data/prospects.ts`: persoonlijke pagina's /voor/:slug (noindex, niet in de sitemap). Het voorbeeld werkt alleen in development.
+- `src/config/reels.js`: chips (starttijden in de hoofdreel), Social-feed en "Ruw vs. XPSR"-paren; zonder data verborgen. Met ?demo=1 in development voorbeelddata.
+- `src/config/goals.js`: de negen doelen en de volgorde per sector.
+
 ## Designsysteem (rustig en clean, opbouw naar identia.com; geen teksten, beelden, kleuren of vormen van identia)
-- **Kleur:** zwart #0B0B0B (basis), off-white #EDE8DF (tekst op zwart), crème #EEE9E1 met #141414 (lichte secties, `.on-cream`), grijs #8B857E (tweede regels; kleine grijze tekst op crème #645F58 voor contrast). Rood #CA2B39 alleen voor de REC-stip, de primaire knoppen, de doorhaling in de statement-kop en de vloeiende rood-zwarte gloed (`components/FluidGlow.jsx`) achter de slot-CTA/footer en in de garantiekaart.
+- **Kleur:** zwart #0B0B0B (basis), off-white #EDE8DF (tekst op zwart), crème #EEE9E1 met #141414 (lichte secties, `.on-cream`), grijs #8B857E (tweede regels; kleine grijze tekst op crème #645F58 voor contrast). Rood alleen in de verlopen (zie Groen = klikbaar).
 - **Letters:** één grotesk (Geist) voor alles, 400 of 500, koppen in zinsletters, nooit hoofdletters. Anton (`--font-wordmark`) alleen voor het XPSR-woordmerk in de footer.
 - **Koppen in twee tinten** (`.head2`, `components/clean/Head2.jsx`): eerste zin hoofdkleur, tweede grijs; clamp 40 tot 72px, regelafstand 1.05, hooguit drie regels.
 - **Labels** (`.lbl`): klein, mono, hoofdletters, 0.08em. Geen kader of hoekjes.
 - **Containers:** hero, reel en cases als afgeronde kaarten, 8px van de rand, radius 20px. De footer heeft geen panelen: sitemap, woordmerk en juridische regel staan in witte tekst direct op de gloed. Andere secties zonder kaders, minstens 160px verticale ruimte (96px mobiel).
 - **Scheidingen:** haarlijnen 1px op 10%. Geen boxen of gekleurde vlakken als scheiding.
-- **Knoppen:** 40px hoog, radius 10px. Primair rood met witte REC-stip; secundair op zwart #1E1E1E; op crème zwart met crème tekst.
+- **Knoppen:** zie Groen = klikbaar.
 - **Beweging:** rustig. Koppen per regel van grijs naar hun kleur (`motion/clean.js`). Geen eigen cursor, geen marquees, geen HUD of camera-overlay, geen video in letters, geen grote REC-knop.
 - Homepage-componenten: `src/components/clean/`, stijlen `src/styles/clean.css`.
 - Hero: alleen de video (`public/media/hero-reel.mp4`, uit eigen videoclips), label, grote kop linksonder, direct daaronder de tekst en de knop.
@@ -52,3 +68,4 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - `node scripts/check-brief.mjs`: verboden onderdelen, rood, hoofdletters, hero-inhoud en -frames, CTA's, `[...]`, lege kaders.
 - `node scripts/check-round.mjs`: verboden woorden, gedachtestreepjes, H1/title/description/canonical per pagina, JSON-LD, links en preview in "Wat we doen", doel-tabs.
 - `node scripts/check-manifest.mjs`: manifest per stelling (screenshots en contrast).
+- `node scripts/check-groen.mjs`: groen alleen op klikbaar, sectorlogica, showreel (demo), "Ik wil ...", cases, formulier, /voor/, verdwenen zinnen.

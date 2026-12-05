@@ -1791,8 +1791,9 @@
 }
 
 .cloud__chip.is-on {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--green);
+  border-color: var(--green);
+  color: #0B0B0B;
 }
 
 .cloud__count {

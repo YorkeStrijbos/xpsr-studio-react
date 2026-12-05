@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import CasesWall from '../components/CasesWall.jsx';
 import { ScanCard, bindScan } from '../components/home/CasesScan.jsx';
-import { PUBLISHED } from '../data/cases.js';
+import { PUBLISHED } from '../data/cases.ts';
 import { gsap, prefersReducedMotion } from '../lib/motion.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import '../styles/home.css';

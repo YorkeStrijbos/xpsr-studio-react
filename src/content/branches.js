@@ -11,7 +11,7 @@
  *   onSite          alleen industrie en bouw: wat van de homepage hierheen ging (VCA Vol, C2-drone, doorwerken)
  *   heroSlot        media-slot voor de hero-video van de branchepagina (zie src/data/media.js)
  *   intro           korte intro bovenaan de branchepagina
- *   cases           functie die bepaalt welke cases bij deze branche horen (op data/cases.js)
+ *   cases           functie die bepaalt welke cases bij deze branche horen (op data/cases.ts)
  *   services        dienstcodes uit content/home.js die hier het meest gevraagd worden
  *   faq             vragen en antwoorden
  *   meta            title en description voor deze pagina

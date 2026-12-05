@@ -1,10 +1,12 @@
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import Btn from './Btn.jsx';
 import { ApertureLink } from './Aperture.jsx';
 import { CONTACT } from '../data/site.js';
 import { CLOSING, FOOTER } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { BRANCHES } from '../content/branches.js';
-import { filled } from '../data/cases.js';
+import { filled } from '../data/cases.ts';
 import FluidGlow from './FluidGlow.jsx';
 import '../styles/footer.css';
 
@@ -19,6 +21,18 @@ const SOCIAL_ICONS = {
  * met lichte korrel. Links op zwart het label en de kop, rechts microcopy en knoppen. Daaronder, zonder kaders en in
  * witte tekst op de gloed: links de sitemap, rechts het woordmerk en de juridische regel.
  */
+// Live klok in Harderwijk (Europe/Amsterdam). TODO XPSR: openingstijden voor een status; tot dan alleen de klok.
+function Clock() {
+  const fmt = () => new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' }).format(new Date());
+  const [time, setTime] = useState(null);
+  useEffect(() => {
+    setTime(fmt());
+    const t = setInterval(() => setTime(fmt()), 15000);
+    return () => clearInterval(t);
+  }, []);
+  return <span className="ft__clock">Harderwijk{time && ` · ${time}`}</span>;
+}
+
 export default function Footer() {
   // Op /contact staat het formulier al: daar geen slot-CTA.
   const { pathname } = useLocation();
@@ -41,13 +55,18 @@ export default function Footer() {
           <div className="ft__ask">
             <p>{CTA_PRIMARY.microcopy}</p>
             <div className="ft__buttons">
-              <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
-                {CTA_PRIMARY.label}
-              </ApertureLink>
-              <a href={CLOSING.call.href} className="btn">
+              <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
+              <Btn href={CLOSING.call.href} variant="secondary">
                 {CLOSING.call.label}
-              </a>
+              </Btn>
+              {filled(CLOSING.whatsapp.href) && (
+                <Btn href={CLOSING.whatsapp.href} variant="secondary" target="_blank" rel="noreferrer">
+                  {CLOSING.whatsapp.label}
+                </Btn>
+              )}
             </div>
+            {/* TODO XPSR: twee kleine ronde portretten (40px) naast deze regel zodra de portretten er zijn. */}
+            <p className="ft__team">{CLOSING.team}</p>
           </div>
         </div>
       )}
@@ -132,7 +151,9 @@ export default function Footer() {
               <span>{FOOTER.kvk}</span>
             </p>
             <div className="ft__base">
-              <span>{FOOTER.copyright}</span>
+              <span>
+                {FOOTER.copyright} · <Clock />
+              </span>
               <span className="ft__icons">
                 {CONTACT.socials.map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="ft__icon">

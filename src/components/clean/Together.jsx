@@ -1,16 +1,16 @@
 import { useLayoutEffect, useRef } from 'react';
-import { ApertureLink } from '../Aperture.jsx';
+import Btn from '../Btn.jsx';
 import Head2 from './Head2.jsx';
 import FluidGlow from '../FluidGlow.jsx';
 import { TOGETHER as T } from '../../content/home.js';
 import { CTA_PRIMARY } from '../../config/cta.js';
-import { filled } from '../../data/cases.js';
+import { filled } from '../../data/cases.ts';
 import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
 /*
- * Samenwerken en garantie op zwart. Maandelijks als drie kolommen met haarlijnen (geen kaarten), prijzen pas als
- * XPSR ze invult. Per project één grijze regel. De garantie als afgeronde kaart met de REC-stip.
+ * Samenwerken op zwart: kop en tekst, maandelijks als drie kolommen met haarlijnen (prijzen pas als XPSR ze
+ * invult), de primaire knop, één grijze projectregel en de garantiekaart met de rode gloed.
  */
 export default function Together() {
   const root = useRef(null);
@@ -26,7 +26,10 @@ export default function Together() {
   return (
     <section ref={root} id="samenwerken" className="ch-section" aria-labelledby="tg-title">
       <div className="container">
-        <Head2 id="tg-title" lines={T.head} />
+        <div className="ch-split tg__head">
+          <Head2 id="tg-title" lines={T.head} />
+          <p className="ch-body">{T.body}</p>
+        </div>
         <p className="lbl ch-group__label">{T.monthlyLabel}</p>
         <ul className="ch-cols">
           {T.monthly.map((m) => (
@@ -38,16 +41,16 @@ export default function Together() {
           ))}
         </ul>
         <div className="ch-actions">
-          <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
-            {CTA_PRIMARY.label}
-          </ApertureLink>
+          <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
         </div>
         <p className="ch-muted ch-project">{T.project}</p>
 
         <div id="garantie" className="ch-guarantee">
           <FluidGlow className="ch-guarantee__glow" />
-          <span className="ch-rec" aria-hidden="true" />
-          <h3 className="ch-guarantee__head">{T.guarantee.head}</h3>
+          <h3 className="ch-guarantee__head">
+            {T.guarantee.head[0]}
+            <span className="ch-guarantee__b">{T.guarantee.head[1]}</span>
+          </h3>
           <p className="ch-guarantee__text">{T.guarantee.text}</p>
         </div>
       </div>

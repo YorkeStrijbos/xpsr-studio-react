@@ -7,6 +7,7 @@ import { DUR, EASE, STAGGER, gsap, prefersReducedMotion } from '../lib/motion.js
 import { hexClipPath } from '../motion/iris.js';
 import { CTA_PRIMARY, CTA_SECONDARY } from '../config/cta.js';
 import '../styles/nav.css';
+import Btn from './Btn.jsx';
 
 // Ankers (#) verwijzen naar secties op de homepage: Diensten is de sectie Wat we doen.
 const LINKS = [
@@ -109,12 +110,12 @@ export default function Nav() {
         </nav>
 
         <div className="nav__actions">
-          <button type="button" className="btn nav__reel" onClick={openReel}>
+          <button type="button" className="btn btn--secondary nav__reel" onClick={openReel}>
             Reel
           </button>
-          <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary nav__cta">
+          <Btn to={CTA_PRIMARY.href} className="nav__cta">
             {CTA_PRIMARY.labelKort}
-          </ApertureLink>
+          </Btn>
           <button
             ref={toggleRef}
             type="button"
@@ -149,9 +150,7 @@ export default function Nav() {
             >
               {CTA_SECONDARY.label}
             </button>
-            <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
-              {CTA_PRIMARY.label}
-            </ApertureLink>
+            <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
           </div>
         </nav>
       </div>

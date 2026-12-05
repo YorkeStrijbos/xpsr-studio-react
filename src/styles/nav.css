@@ -76,7 +76,10 @@
   transition: color var(--dur-fast) var(--ease-reveal);
 }
 
-.nav__link:hover,
+.nav__link:hover {
+  color: var(--green);
+}
+
 .nav__link.is-active {
   color: var(--white);
 }

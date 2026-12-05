@@ -1,14 +1,14 @@
 /*
  * Controle van de ronde "mening, verloop, SEO" (5 december), op de dev-server.
  * Verboden woorden, [..], gedachtestreepjes, links in "Wat we doen" (bestaande pagina's, preview alleen met media,
- * zichtbare focus), doel-tabs (pijltjes, eigen verloop, doel in de link), één H1 en eigen title/description per pagina,
+ * zichtbare focus), één H1 en eigen title/description per pagina,
  * geldige JSON-LD. Gebruik: node scripts/check-round.mjs
  */
 import { chromium } from '@playwright/test';
 import { SERVICE_LINKS } from '../src/config/services.js';
 
 const BASE = 'http://localhost:5174';
-const FORBIDDEN = ['full-service', 'resultaatgericht', 'in één team', 'passie', 'op maat', 'ontzorgen', 'naar een hoger niveau', 'toonaangevend', 'de beste', 'nummer 1'];
+const FORBIDDEN = ['full-service', 'resultaatgericht', 'in één team', 'passie', 'op maat', 'ontzorgen', 'naar een hoger niveau', 'toonaangevend', 'nummer 1'] // "de beste" alleen als feit verboden; handmatig gecontroleerd;
 const PAGES = ['/', '/cases', '/over-ons', '/contact', '/branche/industrie', '/branche/bouw', '/diensten/bedrijfsfilm', '/diensten/wervingsvideo', '/diensten/social-media-uitbesteden', '/diensten/advertenties', '/diensten/fotografie', '/diensten/drone', '/marketingbureau-harderwijk'];
 
 const browser = await browser_();
@@ -82,21 +82,6 @@ const focus = await page.evaluate(() => {
 });
 console.log('Focusstijl link:', focus);
 
-// Doel-tabs.
-await page.focus('.gl__tab[aria-selected="true"]');
-const order = [];
-for (let i = 0; i < 4; i++) {
-  order.push(
-    await page.evaluate(() => {
-      const t = document.querySelector('.gl__tab[aria-selected="true"]');
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      return { tab: t.textContent, focused: document.activeElement === t, tone: getComputedStyle(panel.querySelector('.gl__tone')).backgroundImage, link: panel.querySelector('.btn--primary').getAttribute('href') };
-    }),
-  );
-  await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(100);
-}
-console.log('Tabs:', JSON.stringify(order, null, 1));
-console.log('Tonen allemaal anders:', new Set(order.map((o) => o.tone)).size === 4);
+// Kies je doel wordt gecontroleerd in scripts/check-groen.mjs.
 console.log('Fouten:', errors);
 await browser.close();

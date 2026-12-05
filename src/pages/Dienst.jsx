@@ -6,11 +6,12 @@ import NotFound from './NotFound.jsx';
 import { DIENSTEN, HARDERWIJK, STEPS, getDienst } from '../content/diensten.js';
 import { FAQ } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
-import { PUBLISHED, filled } from '../data/cases.js';
+import { PUBLISHED, filled } from '../data/cases.ts';
 import { faqPage, service } from '../lib/schema.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { getStill } from '../lib/media.js';
 import '../styles/clean.css';
+import Btn from '../components/Btn.jsx';
 
 /*
  * Dienstpagina's (/diensten/:slug) en /marketingbureau-harderwijk: één template.
@@ -39,9 +40,7 @@ export function DienstPage({ d }) {
           </div>
           <div className="ch-about__side">
             <p className="ch-body">{d.intro}</p>
-            <ApertureLink to={CTA_PRIMARY.href} className="btn btn--primary">
-              {CTA_PRIMARY.label}
-            </ApertureLink>
+            <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
           </div>
         </div>
       </header>

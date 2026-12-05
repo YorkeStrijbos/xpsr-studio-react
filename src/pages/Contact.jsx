@@ -6,10 +6,13 @@ import { SERVICES } from '../content/home.js';
 import { BRANCHES } from '../content/branches.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { CTA_PRIMARY } from '../config/cta.js';
+import Btn from '../components/Btn.jsx';
+import ScanForm from '../components/ScanForm.jsx';
 import '../styles/pages.css';
 
 /*
- * Contact: een kort aanvraagformulier en wat er daarna gebeurt.
+ * Contact: een kort aanvraagformulier en wat er daarna gebeurt. Bij ?onderwerp=contentscan de aanvraag in drie
+ * stappen (components/ScanForm.jsx).
  * Versturen opent het mailprogramma met een kant-en-klare mail naar XPSR (mailto): geen externe dienst,
  * geen opslag. TODO XPSR: later eventueel een formulierdienst kiezen; dan alleen handleSubmit aanpassen.
  */
@@ -56,94 +59,96 @@ export default function Contact() {
       </header>
 
       <section className="section container contact" aria-label={T.form.title}>
-        <form className="contact__form" onSubmit={handleSubmit}>
-          <label className="contact__field">
-            <span className="label">{T.form.topic}</span>
-            <select key={initialTopic} name="topic" defaultValue={initialTopic}>
-              <option value="" disabled>
-                Kies
-              </option>
-              {T.form.topics.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <fieldset className="contact__field">
-            <legend className="label">{T.form.what}</legend>
-            <div className="contact__chips">
-              {SERVICES.map((s) => (
-                <label key={s.code} className="contact__chip">
-                  <input type="checkbox" name="what" value={s.title} />
-                  <span>{s.title}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <div className="contact__row">
+        {scan ? (
+          <ScanForm />
+        ) : (
+          <form className="contact__form" onSubmit={handleSubmit}>
             <label className="contact__field">
-              <span className="label">{T.form.branche}</span>
-              <select name="branche" defaultValue="">
-                <option value="" disabled>
-                  Kies een branche
-                </option>
-                {BRANCHES.map((b) => (
-                  <option key={b.slug}>{b.name}</option>
-                ))}
-                <option>Anders</option>
-              </select>
-            </label>
-            <label className="contact__field">
-              <span className="label">{T.form.when}</span>
-              <select name="when" defaultValue="">
+              <span className="label">{T.form.topic}</span>
+              <select key={initialTopic} name="topic" defaultValue={initialTopic}>
                 <option value="" disabled>
                   Kies
                 </option>
-                {T.form.whenOptions.map((o) => (
-                  <option key={o}>{o}</option>
+                {T.form.topics.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
                 ))}
               </select>
             </label>
-          </div>
 
-          <label className="contact__field">
-            <span className="label">{T.form.message}</span>
-            <textarea name="message" rows={4} />
-          </label>
+            <fieldset className="contact__field">
+              <legend className="label">{T.form.what}</legend>
+              <div className="contact__chips">
+                {SERVICES.map((s) => (
+                  <label key={s.code} className="contact__chip">
+                    <input type="checkbox" name="what" value={s.title} />
+                    <span>{s.title}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
-          <div className="contact__row">
-            <label className="contact__field">
-              <span className="label">{T.form.name}</span>
-              <input name="name" autoComplete="name" required />
-            </label>
-            <label className="contact__field">
-              <span className="label">{T.form.company}</span>
-              <input name="company" autoComplete="organization" />
-            </label>
-          </div>
-          <div className="contact__row">
-            <label className="contact__field">
-              <span className="label">{T.form.email}</span>
-              <input name="email" type="email" autoComplete="email" required />
-            </label>
-            <label className="contact__field">
-              <span className="label">{T.form.phone}</span>
-              <input name="phone" type="tel" autoComplete="tel" />
-            </label>
-          </div>
+            <div className="contact__row">
+              <label className="contact__field">
+                <span className="label">{T.form.branche}</span>
+                <select name="branche" defaultValue="">
+                  <option value="" disabled>
+                    Kies een branche
+                  </option>
+                  {BRANCHES.map((b) => (
+                    <option key={b.slug}>{b.name}</option>
+                  ))}
+                  <option>Anders</option>
+                </select>
+              </label>
+              <label className="contact__field">
+                <span className="label">{T.form.when}</span>
+                <select name="when" defaultValue="">
+                  <option value="" disabled>
+                    Kies
+                  </option>
+                  {T.form.whenOptions.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
 
-          <div className="contact__submit">
-            <button type="submit" className="btn btn--primary">
-              {T.form.submit}
-            </button>
-            <p className="contact__note" role="status">
-              {sent ? T.form.sent : T.form.note}
-            </p>
-          </div>
-        </form>
+            <label className="contact__field">
+              <span className="label">{T.form.message}</span>
+              <textarea name="message" rows={4} />
+            </label>
+
+            <div className="contact__row">
+              <label className="contact__field">
+                <span className="label">{T.form.name}</span>
+                <input name="name" autoComplete="name" required />
+              </label>
+              <label className="contact__field">
+                <span className="label">{T.form.company}</span>
+                <input name="company" autoComplete="organization" />
+              </label>
+            </div>
+            <div className="contact__row">
+              <label className="contact__field">
+                <span className="label">{T.form.email}</span>
+                <input name="email" type="email" autoComplete="email" required />
+              </label>
+              <label className="contact__field">
+                <span className="label">{T.form.phone}</span>
+                <input name="phone" type="tel" autoComplete="tel" />
+              </label>
+            </div>
+
+            <div className="contact__submit">
+              <Btn type="submit">{T.form.submit}</Btn>
+              <p className="contact__note" role="status">
+                {sent ? T.form.sent : T.form.note}
+              </p>
+            </div>
+          </form>
+        )}
 
         <aside className="contact__side">
           <div>

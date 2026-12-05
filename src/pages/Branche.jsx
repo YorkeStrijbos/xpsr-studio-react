@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { useSector } from '../lib/sector.jsx';
 import { ApertureLink } from '../components/Aperture.jsx';
 import { Picture } from '../components/Media.jsx';
 import { getBranche } from '../content/branches.js';
 import { SERVICES } from '../content/home.js';
-import { PUBLISHED, filled } from '../data/cases.js';
+import { PUBLISHED, filled } from '../data/cases.ts';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import NotFound from './NotFound.jsx';
 import '../styles/pages.css';
@@ -17,6 +19,11 @@ export default function Branche() {
   const { slug } = useParams();
   const b = getBranche(slug);
   usePageTitle(b?.meta.title ?? 'Niet gevonden', b?.meta.description);
+  // Een bezoek aan een branchepagina zet de sector voor de rest van de site.
+  const { setSector } = useSector();
+  useEffect(() => {
+    if (b) setSector(b.slug);
+  }, [b, setSector]);
   if (!b) return <NotFound />;
 
   const cases = PUBLISHED.filter(b.cases);

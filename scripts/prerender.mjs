@@ -3,13 +3,13 @@
  * gezet (dist/<route>/index.html). Zo staat alle tekst, de titel, meta, canonical en JSON-LD in de HTML die de
  * server teruggeeft, ook voor crawlers zonder JavaScript. Daarna neemt React het gewoon over (createRoot).
  * Gerenderd met prefers-reduced-motion, zodat er geen animatie-beginstanden in de HTML terechtkomen.
- * Maakt ook dist/sitemap.xml. Gebruik: node scripts/prerender.mjs (na de build; GITHUB_PAGES=1 voor de Pages-base).
+ * Maakt ook dist/sitemap.xml. Persoonlijke pagina's (/voor/...) worden niet geprerenderd en staan niet in de sitemap. Gebruik: node scripts/prerender.mjs (na de build; GITHUB_PAGES=1 voor de Pages-base).
  */
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
-import { CASES } from '../src/data/cases.js';
+import { CASES } from '../src/data/cases.ts';
 import { BRANCHES } from '../src/content/branches.js';
 import { DIENSTEN, HARDERWIJK } from '../src/content/diensten.js';
 import { SITE_URL } from '../src/config/site.js';
@@ -47,7 +47,11 @@ for (let i = 0; i < 50; i++) {
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-await ctx.addInitScript(() => sessionStorage.setItem('xpsr-seen', '1'));
+// Altijd de standaardversie (Alle sectoren) in de HTML: geen bewaarde sector.
+await ctx.addInitScript(() => {
+  sessionStorage.setItem('xpsr-seen', '1');
+  localStorage.clear();
+});
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));

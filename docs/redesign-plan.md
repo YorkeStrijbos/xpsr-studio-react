@@ -268,3 +268,22 @@ Designsysteem blijft. Vier onderwerpen: teksten met een mening, een verloop dat 
 SEO: dienstpagina's via één template (`pages/Dienst.jsx`, content `src/content/diensten.js`), `/marketingbureau-harderwijk`, JSON-LD (ProfessionalService, Service, FAQPage, VideoObject), canonical en Open Graph per pagina, `sitemap.xml`, `robots.txt`, prerendering na de build (`scripts/prerender.mjs`, Playwright, geen nieuwe dependency).
 
 Uitgevoerd (5 december, `mening-verloop-seo`): alle secties, dienstpagina's, /marketingbureau-harderwijk, JSON-LD, canonical en Open Graph, prerendering met sitemap, robots.txt. Controles: `check-round.mjs`, `check-manifest.mjs`, `check-brief.mjs`, curl na build en preview.
+
+## Groen, op maat, showreel, doelen, cases (5 december, branch `groen-op-maat`)
+| # | Onderdeel | Waar |
+|---|---|---|
+| 1 | Groen #B3E7B0 = klikbaar; knoppen (pil, REC-stip, hover met rollend label en pijl, magnetisch), focus, video-cursor "▶ Kijk"; rood alleen in verlopen | `tokens.css`, `base.css`, `components/Button.jsx`, `components/VideoCursor.jsx` |
+| 2 | Sector-keuze (label in de hero, ?sector=, localStorage, branchepagina) | `lib/sector.jsx` |
+| 3 | Hero: H1 per sector, nieuwe sub, clip per sector | `clean/Hero.jsx`, `content/home.js` |
+| 4 | "0" telt af van 100 | `clean/Proof.jsx` |
+| 5 | Showreel: kaart groeit naar schermvullend, chips, Social-telefoonframe, Ruw vs. XPSR | `clean/Statement.jsx`, `config/reels.js` |
+| 6 | "Ik wil [doel ▾]." met negen doelen, volgorde per sector, vorige/volgende | `clean/Goals.jsx`, `config/goals.js` |
+| 7 | Cases resultaat eerst, ook op de casepagina | `data/cases.ts`, `clean/Work.jsx`, `pages/CaseDetail.jsx` |
+| 8 | Samenwerken en garantie: nieuwe copy | `clean/Together.jsx` |
+| 9 | Over XPSR: twee makers | `clean/AboutXpsr.jsx` |
+| 10 | Slot-CTA: regel en knoppen | `Footer.jsx` |
+| 11 | Contentscan in drie stappen | `pages/Contact.jsx` |
+| 12 | /voor/:slug voor prospects (noindex, niet in de sitemap) | `data/prospects.ts`, `pages/Prospect.jsx` |
+| 13 | Live klok in de footer | `Footer.jsx` |
+
+Uitgevoerd (5 december, `groen-op-maat`): alle dertien onderdelen. Controle: `scripts/check-groen.mjs` (groen, sector, doelen, showreel met demo, formulier, prospect, teksten), `check-round.mjs`, build met prerender.

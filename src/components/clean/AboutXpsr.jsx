@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ApertureLink } from '../Aperture.jsx';
 import { Picture } from '../Media.jsx';
+import Btn from '../Btn.jsx';
 import Head2 from './Head2.jsx';
 import { ABOUT, QUOTES } from '../../content/home.js';
-import { filled } from '../../data/cases.js';
+import { filled } from '../../data/cases.ts';
 import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
@@ -17,13 +18,17 @@ const STRIP = [
 
 const QUOTE_ITEMS = QUOTES.items.filter((q) => filled(q.text) && filled(q.name));
 
-/* Over XPSR en (zodra er echte quotes zijn) klantquotes. Crème. */
+/*
+ * Over XPSR (crème): twee makers. Kop en tekst, daarna Yorke en Liam naast elkaar. Portretten (4:5, radius 16px)
+ * zodra ze er zijn; tot dan naam, rol en contact zonder leeg kader. Daarna de trust-regel, de fotostrip en
+ * (zodra er echte quotes zijn) klantquotes.
+ */
 export default function AboutXpsr() {
   const root = useRef(null);
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       revealHeads(root.current);
-      riseIn('.ch-about__side > *', '.ch-about__side');
+      riseIn('.ch-about__side > *, .ab__maker', '.ch-about');
       riseIn('.ch-strip figure', '.ch-strip');
     }, root);
     return () => ctx.revert();
@@ -42,6 +47,24 @@ export default function AboutXpsr() {
           </div>
         </div>
         <div className="container">
+          <ul className="ab__makers">
+            {ABOUT.makers.map((p) => (
+              <li key={p.name} className="ab__maker">
+                {filled(p.portrait) && (
+                  <div className="ab__portrait">
+                    <Picture name={p.portrait} alt={`Portret van ${p.name}`} sizes="(min-width: 900px) 30vw, 45vw" />
+                  </div>
+                )}
+                <h3 className="ab__name">{p.name}</h3>
+                <p className="ch-muted">{p.role}</p>
+                {filled(p.call.href) && (
+                  <Btn href={p.call.href} variant="secondary">
+                    {p.call.label}
+                  </Btn>
+                )}
+              </li>
+            ))}
+          </ul>
           <p className="ch-trust">{ABOUT.trust}</p>
           <div className="ch-strip">
             {STRIP.map((s) => (

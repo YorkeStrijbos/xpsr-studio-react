@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { FAQ } from '../../content/home.js';
-import { filled } from '../../data/cases.js';
+import { filled } from '../../data/cases.ts';
 import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 import JsonLd from '../JsonLd.jsx';

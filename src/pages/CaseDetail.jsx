@@ -2,7 +2,8 @@ import { useParams } from 'react-router-dom';
 import { ApertureLink } from '../components/Aperture.jsx';
 import { LoopVideo, Picture } from '../components/Media.jsx';
 import NotFound from './NotFound.jsx';
-import { filled, getCase, hasMedia, nextCase } from '../data/cases.js';
+import { caseLead } from '../components/clean/Work.jsx';
+import { filled, getCase, hasMedia, nextCase } from '../data/cases.ts';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import '../styles/pages.css';
 
@@ -29,8 +30,8 @@ function CaseMeta({ c, className = '' }) {
 
 /*
  * Casepagina: werk laten zien en daarna de stap naar een aanvraag.
- * Opbouw: kop, hero-beeld, meta, verhaal (alleen ingevulde blokken), quote van de klant (als die er is),
- * beeldreeks, credits en de volgende case. Daarna volgt de footer met "Zin in een draaidag?": de stap naar een aanvraag.
+ * Opbouw: kop (resultaat eerst als dat bekend is), hero-beeld, meta, Uitdaging · Wat we deden · Resultaat (alleen
+ * ingevulde blokken), quote van de klant (als die er is), Beeld, credits en de volgende case. Daarna de slot-CTA.
  * Cases zonder beeld zijn niet gepubliceerd en geven de 404.
  */
 export default function CaseDetail() {
@@ -42,10 +43,12 @@ export default function CaseDetail() {
   const next = nextCase(c.slug);
   // Elk beeld maximaal één keer: zonder hero-video is de cover de hero en valt hij uit de galerij.
   const gallery = c.heroMotion || !c.cover ? c.gallery : c.gallery.filter((g) => g.name !== c.cover.name);
+  // Zelfde opbouw als de kaart op de homepage: Uitdaging · Wat we deden · Resultaat · Beeld.
+  const done = [c.aanpak, c.deliverables?.filter(filled).join(' · ')].filter(filled).join(' ');
   const story = [
-    ['Vraag', c.question],
-    ['Aanpak', c.approach],
-    ['Resultaat', c.outcome],
+    ['Uitdaging', c.uitdaging],
+    ['Wat we deden', done],
+    ['Resultaat', c.resultaat],
   ].filter(([, t]) => filled(t));
   const quote = c.quote && filled(c.quote.text) ? c.quote : null;
   const credits = (c.credits ?? []).filter(filled);
@@ -55,7 +58,7 @@ export default function CaseDetail() {
       <header className="page-head container">
         <span className="mono label--red">Case</span>
         <h1 className="display h1">{c.client}</h1>
-        {filled(c.line) && <p className="lead">{c.line}</p>}
+        <p className="lead">{caseLead(c).big}</p>
       </header>
 
       <div className="case-detail__hero container">
@@ -91,7 +94,10 @@ export default function CaseDetail() {
       )}
 
       {gallery.length > 0 && (
-        <section className="container case-detail__gallery" aria-label="Beelden">
+        <section className="container case-detail__gallery" aria-labelledby="case-beeld">
+          <h2 id="case-beeld" className="mono label--red case-detail__gallery-h">
+            Beeld
+          </h2>
           {gallery.map((g) => (
             <figure key={g.name} className="case-detail__shot">
               <Picture name={g.name} alt={g.alt} sizes="(min-width: 768px) 50vw, 100vw" />

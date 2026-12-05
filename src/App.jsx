@@ -11,14 +11,18 @@ import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import Branche from './pages/Branche.jsx';
 import Dienst, { Harderwijk } from './pages/Dienst.jsx';
+import Prospect from './pages/Prospect.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { initSmoothScroll } from './lib/scroll.js';
+import { SectorProvider } from './lib/sector.jsx';
+import VideoCursor from './components/VideoCursor.jsx';
 
 export default function App() {
   useEffect(() => initSmoothScroll(), []);
 
   return (
     <ApertureProvider>
+      <SectorProvider>
       <ReelProvider>
         <a href="#main" className="skip-link">
           Naar de inhoud
@@ -34,11 +38,14 @@ export default function App() {
             <Route path="/branche/:slug" element={<Branche />} />
             <Route path="/diensten/:slug" element={<Dienst />} />
             <Route path="/marketingbureau-harderwijk" element={<Harderwijk />} />
+            <Route path="/voor/:slug" element={<Prospect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
+        <VideoCursor />
       </ReelProvider>
+      </SectorProvider>
     </ApertureProvider>
   );
 }

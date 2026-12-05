@@ -3,7 +3,7 @@
  * XPSR is een content- en marketingbureau voor alle branches: bedenken, maken, verspreiden, meten.
  * Regels: geen em dashes, geen verzonnen claims, cijfers of quotes. Industrie, VCA en drone horen op
  * /branche/industrie en /branche/bouw (src/content/branches.js). Primaire CTA: src/config/cta.js.
- * "[IN TE VULLEN]" en andere [...]-velden worden nooit getoond (filled() in src/data/cases.js).
+ * "[IN TE VULLEN]" en andere [...]-velden worden nooit getoond (filled() in src/data/cases.ts).
  * Koppen in twee tinten: [hoofdkleur, grijs].
  * Toon (5 december): kort, eigenwijs, met een mening. De lezer is "je"; "jullie" alleen voor het bedrijf van de lezer.
  * Verboden woorden: full-service, resultaatgericht, in één team, passie, op maat, ontzorgen, naar een hoger niveau,
@@ -15,10 +15,21 @@ export const META = {
   description: 'XPSR maakt bedrijven zichtbaar: video, fotografie, social media en advertenties, zelf gemaakt en gemeten. Vanuit Harderwijk, voor heel Nederland.',
 };
 
+// Hero. Het label is een keuzemenu ("... voor [sector ▾]"); de H1 volgt de gekozen sector (lib/sector.jsx).
+// clip: een passende clip uit src/assets/media voor die sector; zonder clip de standaard hero-video.
 export const HERO = {
-  label: 'Content- en marketingbureau · Harderwijk',
-  head: ['Je concurrent is niet beter.', 'Wel beter zichtbaar.'],
-  sub: 'XPSR is het content- en marketingbureau voor bedrijven die beter zijn dan ze online laten zien. We bedenken het, maken het zelf en zorgen dat de juiste mensen het zien.',
+  labelBefore: 'Content- en marketingbureau voor',
+  heads: {
+    alle: 'Je bent beter dan je eruitziet.',
+    horeca: 'Je keuken is beter dan je Instagram.',
+    industrie: 'Je vakmensen zijn beter dan je vacaturetekst.',
+    bouw: 'Je projecten zijn mooier dan je foto’s.',
+    events: 'Je event is beter dan je aftermovie.',
+    zorg: 'Je zorg is warmer dan je vacaturetekst.',
+    retail: 'Je producten zijn beter dan je productfoto’s.',
+  },
+  clips: { horeca: 'reel-boterlap-tafel', industrie: 'loop-reym-juri' },
+  sub: 'Zonde. XPSR is het content- en marketingbureau dat laat zien wat je echt in huis hebt. We bedenken het, maken het zelf en zorgen dat de juiste mensen het zien.',
 };
 
 export const PROOF = {
@@ -29,7 +40,7 @@ export const PROOF = {
     { big: '10+', small: 'merken in ons portfolio' },
     { big: '6', small: 'branches' },
     { big: '2 weken', small: 'van opname tot oplevering' },
-    { big: '0', small: 'stockbeelden, alles maken we zelf' },
+    { big: '0', small: 'stockbeelden, alles maken we zelf', from: 100 }, // telt af van 100 naar 0
   ],
 };
 
@@ -66,53 +77,14 @@ export const SECTORS = {
   more: 'Bekijk',
 };
 
-// Kies je doel: vier tabs. media: clip of still uit src/assets/media. tone: het eigen verloop (zie clean.css).
+// Kies je doel: de doelen zelf staan in src/config/goals.js.
 export const GOALS = {
-  head: ['Kies je doel.', 'Wij kiezen de middelen.'],
+  before: 'Ik wil',
+  sub: 'Kies je doel. Wij kiezen de middelen.',
   inside: 'Dit zit erin',
   fits: 'Past bij',
-  tabs: [
-    {
-      id: 'sollicitaties',
-      tab: 'Meer sollicitaties',
-      claim: 'Je volgende collega zoekt geen vacature. Die zit te scrollen.',
-      text: 'We laten zien hoe het is om bij je te werken, met je eigen mensen op je eigen vloer. Daarna zetten we het met vacature-ads op Meta en LinkedIn voor de juiste mensen neer, en meten we wat het oplevert in sollicitaties.',
-      inside: ['wervingsvideo', 'testimonials van medewerkers', 'vacature-ads', 'maandrapport'],
-      fits: 'Werving',
-      tone: 'werving',
-      media: { type: 'motion', name: 'loop-reym-juri', alt: 'Juri van REYM aan het werk' },
-    },
-    {
-      id: 'klanten',
-      tab: 'Meer klanten',
-      claim: 'Je klanten scrollen. Wij zorgen dat ze stoppen.',
-      text: 'Elke maand content die opvalt, en advertenties die we testen tot ze werken. Jij hoeft niet achter de camera en niet achter de planning.',
-      inside: ['social content', 'social media beheer', 'advertenties', 'maandrapport'],
-      fits: 'Merk of Partner',
-      tone: 'klanten',
-      media: { type: 'motion', name: 'loop-boterlap-tafel', alt: 'Gerechten op tafel bij Boterlap' },
-    },
-    {
-      id: 'lancering',
-      tab: 'Een lancering die opvalt',
-      claim: 'Een opening zonder publiek is een generale repetitie.',
-      text: 'Een teaser vooraf, registratie op de dag zelf met een reel dezelfde avond, en ads om na te campagnen.',
-      inside: ['teaser', 'reel op de dag zelf', 'aftermovie', 'ads'],
-      fits: 'Launch Pack',
-      tone: 'lancering',
-      media: { type: 'still', name: 'stelz-hard-drinks-launch', alt: 'Koelkast met blikjes bij de lancering van Stëlz Hard Drinks' },
-    },
-    {
-      id: 'merk',
-      tab: 'Een merk dat blijft hangen',
-      claim: 'Mensen onthouden geen slogans. Ze onthouden beelden.',
-      text: 'Een bedrijfsfilm die mensen wel afkijken, foto’s die je jaren gebruikt en één herkenbare stijl op elk kanaal.',
-      inside: ['bedrijfsfilm', 'fotografie', 'drone', 'contentplan'],
-      fits: 'Bedrijfsvideo of Merk',
-      tone: 'merk',
-      media: { type: 'motion', name: 'reel-boterlap-tafel', alt: 'Een bord wordt opgediend bij Boterlap' },
-    },
-  ],
+  prev: 'Vorig doel',
+  next: 'Volgend doel',
 };
 
 export const WORK = {
@@ -121,26 +93,31 @@ export const WORK = {
 };
 
 export const TOGETHER = {
-  head: ['Begin met één project.', 'Blijf voor het resultaat.'],
+  head: ['Een marketingafdeling.', 'Zonder vacature.'],
+  body: 'Wij maken, posten en adverteren voor je alsof we bij je in dienst zijn. Zonder sollicitatieronde.',
   monthlyLabel: 'Maandelijks',
   monthly: [
     { name: 'Werving', line: 'Een vacaturecampagne die blijft lopen. Video, vacature-ads en elke maand een rapport over sollicitaties.', price: '[IN TE VULLEN]' },
     { name: 'Merk', line: 'Elke maand nieuwe content en een social kanaal dat loopt. Jullie hoeven niet zelf achter de camera of de planning.', price: '[IN TE VULLEN]' },
     { name: 'Partner', line: 'Strategie, content, social beheer en advertenties, door dezelfde mensen. Elke maand bijsturen op wat werkt.', price: '[IN TE VULLEN]' },
   ],
-  project: 'Liever eerst één project? Bedrijfsvideo · Ads Pack · Werving Pack · Launch Pack · Event · Fotografie',
+  project: 'Liever eerst één klus? Bedrijfsvideo · Ads Pack · Werving Pack · Launch Pack · Event Pack · Fotografie',
   guarantee: {
-    head: 'Vullen. Of gratis.',
-    text: 'Meer weergaven binnen drie maanden, of de volgende maand is gratis. Geldt voor maandpartners. Hoe we meten lees je bij de vragen.',
+    head: ['Geen groei?', 'Dan is de volgende maand op ons.'],
+    text: 'Geldt voor maandpartners. We vergelijken je bereik in Meta Insights met de drie maanden voordat we begonnen. Zo zeker zijn we van ons werk.',
   },
 };
 
 export const ABOUT = {
-  // Ambitie, als ambitie geformuleerd (geen feit).
-  head: ['Harderwijk. Daarna Europa.', 'We willen het beste bureau van Europa worden. We zeggen het hardop, zodat je ons eraan kunt houden.'],
-  body: 'Yorke doet strategie, klanten en fotografie. Liam doet film, productie en techniek. Waar een reclamebureau het beeld inkoopt, maken wij het zelf. Dat scheelt een schakel, een factuur en een hoop ruis.',
+  head: ['Twee makers.', 'Geen accountmanagers.'],
+  body: 'Je praat altijd met de mensen die het maken. Yorke doet strategie, klanten en fotografie. Liam doet film, productie en techniek. Waar een reclamebureau het beeld inkoopt, maken wij het zelf. Vanuit Harderwijk, door heel Nederland.',
   link: 'Over ons en hoe we werken',
   trust: 'VCA Vol · Drone A1/A2/A3 · Eigen klantportaal voor feedback en oplevering',
+  // Portretten (4:5) volgen; tot dan zonder beeld. TODO XPSR: portretten en Liams contact.
+  makers: [
+    { name: 'Yorke', role: 'Strategie, klanten en fotografie', portrait: '[IN TE VULLEN]', call: { label: 'Bel Yorke', href: 'tel:+31655188054' } },
+    { name: 'Liam', role: 'Film, productie en techniek', portrait: '[IN TE VULLEN]', call: { label: 'Contact Liam', href: '[IN TE VULLEN]' } },
+  ],
 };
 
 // Alleen echte quotes, door XPSR aangeleverd: { text, name, role, company }. Leeg = sectie verborgen.
@@ -184,6 +161,8 @@ export const FAQ = {
 
 export const CLOSING = {
   label: 'Volgende stap',
+  team: 'Je krijgt ons zelf aan de lijn.',
+  whatsapp: { label: 'App ons', href: '[IN TE VULLEN]' }, // TODO XPSR: WhatsApp-link
   head: ['Genoeg gelezen.', 'Tijd om gezien te worden.'],
   call: { label: 'Bel Yorke', href: 'tel:+31655188054' },
 };

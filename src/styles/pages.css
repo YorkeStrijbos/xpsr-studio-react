@@ -101,7 +101,7 @@
 
 .next-case:hover .next-case__title,
 .next-case:focus-visible .next-case__title {
-  color: var(--red);
+  color: var(--green);
 }
 
 .next-case__media {
@@ -473,4 +473,82 @@
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
   color: var(--grey-2);
+}
+
+.case-detail__gallery-h {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* ---------- Contentscan in drie stappen ---------- */
+.scan {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.scan__progress {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--white-rgb) / 0.12);
+  overflow: hidden;
+}
+
+.scan__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.4s var(--ease-reveal);
+}
+
+.scan__count {
+  margin: 0;
+  color: var(--grey);
+}
+
+.scan__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.scan__title:focus {
+  outline: none;
+}
+
+.scan__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+
+.scan__fields[hidden] {
+  display: none;
+}
+
+.scan__wide {
+  grid-column: 1 / -1;
+}
+
+.scan__nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.scan__done {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.scan__thanks {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+}
+
+@media (max-width: 600px) {
+  .scan__fields {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,6 +1,6 @@
 import { CONTACT } from '../data/site.js';
 import { SITE_NAME, SITE_URL } from '../config/site.js';
-import { filled } from '../data/cases.js';
+import { filled } from '../data/cases.ts';
 
 /*
  * JSON-LD-bouwers. Alleen echte gegevens: velden met [IN TE VULLEN] vallen weg.

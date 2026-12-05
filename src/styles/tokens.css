@@ -38,6 +38,9 @@
   --grey-2: #B5AFA7; /* tekst op zwart die iets meer nadruk krijgt */
   --line: rgb(var(--white-rgb) / 0.1); /* haarlijn 1px op 10% */
   --red: rgb(var(--red-rgb)); /* accent: off-white op rood 4,8:1, rood op zwart 3,5:1 (alleen grote tekst) */
+  /* Groen = klikbaar: knoppen, links bij hover, actieve keuzes, focusringen en voortgangsbalken. Verder nergens. */
+  --green: #B3E7B0;
+  --green-rgb: 179 231 176;
   --cream: #EEE9E1; /* lichte secties */
   --cream-ink: rgb(var(--ink-rgb)); /* tekst op crème: #141414 */
   --cream-grey: #8B857E; /* tweede regel van grote koppen op crème (alleen groot: 3:1) */

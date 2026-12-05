@@ -2,7 +2,7 @@ import { ApertureLink } from '../Aperture.jsx';
 import { Picture } from '../Media.jsx';
 import NoSignal from '../NoSignal.jsx';
 import { EASE, gsap } from '../../lib/motion.js';
-import { filled } from '../../data/cases.js';
+import { filled } from '../../data/cases.ts';
 import { scramble } from '../../motion/scramble.js';
 
 /** Eén kaart: technische laag eronder, echte laag erboven, onthuld door een rode laserlijn (--scan). */
