@@ -15,8 +15,8 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - **Kleur:** zwart #0B0B0B (basis), off-white #EDE8DF (tekst op zwart), crème #EEE9E1 met #141414 (lichte secties, `.on-cream`), grijs #8B857E (tweede regels; kleine grijze tekst op crème #645F58 voor contrast). Rood #CA2B39 alleen voor de REC-stip, de primaire knoppen, de doorhaling in de statement-kop en de vloeiende rood-zwarte gloed (`components/FluidGlow.jsx`) achter de slot-CTA/footer en in de garantiekaart.
 - **Letters:** één grotesk (Geist) voor alles, 400 of 500, koppen in zinsletters, nooit hoofdletters. Anton (`--font-wordmark`) alleen voor het XPSR-woordmerk in de footer.
 - **Koppen in twee tinten** (`.head2`, `components/clean/Head2.jsx`): eerste zin hoofdkleur, tweede grijs; clamp 40 tot 72px, regelafstand 1.05, hooguit drie regels.
-- **Labels** (`.lbl`): klein, mono, hoofdletters, 0.08em, met vier zoekerhoekjes in plaats van een kader.
-- **Containers:** hero, reel, cases en footerpanelen als afgeronde kaarten, 8px van de rand, radius 20px. Andere secties zonder kaders, minstens 160px verticale ruimte (96px mobiel).
+- **Labels** (`.lbl`): klein, mono, hoofdletters, 0.08em. Geen kader of hoekjes.
+- **Containers:** hero, reel en cases als afgeronde kaarten, 8px van de rand, radius 20px. De footer heeft geen panelen: sitemap, woordmerk en juridische regel staan in witte tekst direct op de gloed. Andere secties zonder kaders, minstens 160px verticale ruimte (96px mobiel).
 - **Scheidingen:** haarlijnen 1px op 10%. Geen boxen of gekleurde vlakken als scheiding.
 - **Knoppen:** 40px hoog, radius 10px. Primair rood met witte REC-stip; secundair op zwart #1E1E1E; op crème zwart met crème tekst.
 - **Beweging:** rustig. Koppen per regel van grijs naar hun kleur (`motion/clean.js`). Geen eigen cursor, geen marquees, geen HUD of camera-overlay, geen video in letters, geen grote REC-knop.

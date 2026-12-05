@@ -801,6 +801,8 @@
   position: absolute;
   left: var(--space-1h);
   bottom: var(--space-1h);
+  padding: 4px 8px;
+  border-radius: 6px;
   color: #FFFFFF;
   background-color: rgb(11 11 11 / 0.45);
 }

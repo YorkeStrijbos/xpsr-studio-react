@@ -16,8 +16,8 @@ const SOCIAL_ICONS = {
 
 /*
  * Slot-CTA en footer op zwart dat naar onderen overgaat in een vloeiende, bewegende rood-zwarte gloed (FluidGlow)
- * met lichte korrel. Links op zwart het label en de kop, rechts microcopy en knoppen. Daaronder twee afgeronde
- * crème panelen: links de sitemap, rechts het woordmerk en de juridische regel.
+ * met lichte korrel. Links op zwart het label en de kop, rechts microcopy en knoppen. Daaronder, zonder kaders en in
+ * witte tekst op de gloed: links de sitemap, rechts het woordmerk en de juridische regel.
  */
 export default function Footer() {
   // Op /contact staat het formulier al: daar geen slot-CTA.
@@ -50,7 +50,7 @@ export default function Footer() {
       )}
 
       <div className="ft__panels">
-        <div className="ft__panel ft__panel--map on-cream">
+        <div className="ft__panel ft__panel--map">
           <div className="ft__cols">
             <div>
               <p className="lbl">Diensten</p>
@@ -114,12 +114,12 @@ export default function Footer() {
         </div>
 
         <div className="ft__side">
-          <div className="ft__panel ft__panel--mark on-cream">
+          <div className="ft__panel ft__panel--mark">
             <p className="ft__mark" aria-label="XPSR Studio">
               XPSR
             </p>
           </div>
-          <div className="ft__panel ft__panel--legal on-cream">
+          <div className="ft__panel ft__panel--legal">
             <p className="ft__legal">
               {legal.map((l) => (
                 <ApertureLink key={l.label} to={l.to}>
