@@ -100,6 +100,22 @@
   padding-inline: var(--gutter);
 }
 
+/* Desktop: tekst links, knoppen en de uitgelichte case rechts op één regel. */
+@media (min-width: 1101px) {
+  .hz__meta {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .hz__ctas {
+    flex: none;
+    margin-left: auto;
+    flex-wrap: nowrap;
+  }
+  .hz__feat {
+    margin-left: 0;
+  }
+}
+
 .hz__sub {
   max-width: 40ch;
   margin: 0;
@@ -1996,469 +2012,6 @@
   color: var(--red);
 }
 
-/* ---------- Diensten: accordion met beeldkaart ---------- */
-.svl {
-  padding-block: var(--space-7) var(--space-6);
-  background: var(--black);
-}
-
-.svl__h {
-  margin: 0 0 var(--space-6);
-  font-size: var(--fs-h2);
-}
-
-
-.svl__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
-  align-items: start;
-}
-
-.svl__list {
-  grid-column: 1 / span 6;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.svl__item {
-  border-bottom: 1px solid var(--line);
-}
-
-.svl__head {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-3) 0;
-  border: 0;
-  background: none;
-  color: var(--grey);
-  text-align: left;
-  cursor: pointer;
-  transition: color var(--dur-base) var(--ease-reveal);
-}
-
-.svl__head:hover,
-.svl__item.is-open .svl__head {
-  color: var(--white);
-}
-
-.svl__mark {
-  width: 18px;
-  height: 18px;
-  fill: var(--grey);
-  opacity: 0.5;
-  transition: opacity var(--dur-base) var(--ease-reveal), rotate var(--dur-slow) var(--ease-reveal);
-}
-
-.svl__item.is-open .svl__mark {
-  opacity: 1;
-  rotate: 30deg;
-  fill: var(--red); /* actieve state */
-}
-
-.svl__title {
-  font-size: var(--fs-h4);
-  line-height: 1.1;
-}
-
-/* Plus die een min wordt, in een ronde knop. */
-.svl__toggle {
-  position: relative;
-  width: var(--touch);
-  height: var(--touch);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition: background-color var(--dur-base) var(--ease-reveal), border-color var(--dur-base) var(--ease-reveal);
-}
-
-.svl__toggle::before,
-.svl__toggle::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 1.5px;
-  margin: -0.75px 0 0 calc(-1 * var(--space-1));
-  background: currentColor;
-  transition: rotate var(--dur-base) var(--ease-reveal);
-}
-
-.svl__toggle::after {
-  rotate: 90deg;
-}
-
-.svl__item.is-open .svl__toggle {
-  border-color: var(--red);
-  background: var(--red);
-}
-
-.svl__item.is-open .svl__toggle::after {
-  rotate: 0deg;
-}
-
-/* Hoogte animeren zonder te meten: grid-rows van 0fr naar 1fr. */
-.svl__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--dur-slow) var(--ease-reveal);
-}
-
-.svl__item.is-open .svl__panel {
-  grid-template-rows: 1fr;
-}
-
-.svl__panel-in {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-2);
-  min-height: 0;
-  overflow: hidden;
-  padding-left: calc(var(--space-2) + var(--space-3));
-}
-
-.svl__item.is-open .svl__panel-in {
-  padding-bottom: var(--space-4);
-}
-
-.svl__line {
-  margin: 0;
-  max-width: 40ch;
-  font-size: var(--fs-lead);
-  color: var(--white);
-}
-
-.svl__cam {
-  margin: 0;
-  font-size: var(--fs-label);
-  color: var(--grey);
-  letter-spacing: 0.08em;
-}
-
-.svl__aside {
-  grid-column: 8 / -1;
-  position: sticky;
-  top: calc(var(--nav-h) + var(--space-3));
-  display: grid;
-  gap: var(--space-3);
-}
-
-.svl__card {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.svl__media,
-.svl__media picture,
-.svl__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.svl__img {
-  object-fit: cover;
-}
-
-.svl__media {
-  animation: svl-in var(--dur-slow) var(--ease-reveal);
-}
-
-@keyframes svl-in {
-  from {
-    opacity: 0;
-    scale: 1.08;
-  }
-}
-
-.svl__card::after {
-  content: '';
-  position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(to top, rgb(var(--black-rgb) / 0.75), transparent);
-  pointer-events: none;
-}
-
-.svl__cap {
-  position: absolute;
-  left: var(--space-3);
-  bottom: var(--space-3);
-  z-index: 1;
-  display: grid;
-  gap: var(--space-0);
-}
-
-.svl__cap .mono {
-  font-size: var(--fs-label);
-  color: var(--grey-2);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.svl__cap-title {
-  font-size: var(--fs-lead);
-}
-
-.svl__go {
-  position: absolute;
-  right: var(--space-3);
-  bottom: var(--space-3);
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--black);
-  transition: scale var(--dur-base) var(--ease-reveal);
-}
-
-.svl__go:hover {
-  scale: 1.1;
-}
-
-.svl__go svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-}
-
-.svl__thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1h);
-}
-
-.svl__thumb {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  overflow: hidden;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--grey-2);
-  font-size: var(--fs-label);
-  cursor: pointer;
-  transition: border-color var(--dur-base) var(--ease-reveal), scale var(--dur-base) var(--ease-reveal);
-}
-
-.svl__thumb picture,
-.svl__thumb .svl__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.svl__thumb:hover {
-  scale: 1.06;
-}
-
-.svl__thumb.is-on {
-  border: 2px solid var(--red);
-}
-
-@media (max-width: 767px) {
-  .svl__list,
-  .svl__aside {
-    grid-column: 1 / -1;
-  }
-  .svl__aside {
-    position: relative;
-    top: auto;
-    margin-top: var(--space-5);
-  }
-}
-
-/* ---------- Cases: horizontale rail ---------- */
-.rail {
-  /* Dieper zwart dan de rest; bovenaan loopt het in vanuit het gewone zwart, zonder lijn. */
-  background: var(--black);
-}
-
-.rail__stage {
-  position: relative;
-  display: grid;
-  /* Eén kolom op schermbreedte: de track steekt eruit en wordt verschoven, de voortgangslijn blijft in de container. */
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  min-height: 100svh;
-  padding-block: calc(var(--nav-h) + var(--space-4)) var(--space-5);
-  overflow: hidden;
-}
-
-.rail__track {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(var(--space-3), 4vw, var(--space-5));
-  width: max-content;
-  padding-inline: var(--gutter);
-  will-change: transform;
-}
-
-.rail__intro {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-  width: min(34vw, 520px);
-  padding-top: var(--space-4);
-}
-
-.rail__h {
-  margin: 0;
-  font-size: var(--fs-h2);
-}
-
-.rail__sub {
-  margin: 0;
-  color: var(--grey-2);
-}
-
-.rail__card {
-  display: grid;
-  gap: var(--space-2);
-  width: clamp(280px, 27vw, 440px);
-}
-
-.rail__media {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  margin-bottom: var(--space-1);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.rail__media picture,
-.rail__img,
-.rail__media .nosignal {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.rail__img {
-  object-fit: cover;
-  transition: scale var(--dur-slow) var(--ease-reveal);
-}
-
-.rail__media:hover .rail__img {
-  scale: 1.05;
-}
-
-.rail__media .media-toggle {
-  display: none;
-}
-
-.rail__tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1);
-  margin: 0;
-  font-size: var(--fs-label);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--grey-2);
-}
-
-.rail__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--grey);
-}
-
-.rail__tags > span:first-child.rail__dot {
-  display: none;
-}
-
-.rail__client {
-  margin: 0;
-  font-size: var(--fs-h4);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.rail__line {
-  margin: 0;
-  max-width: 34ch;
-  color: var(--grey-2);
-}
-
-.rail__more {
-  justify-self: start;
-  margin-top: var(--space-1);
-}
-
-.rail__progress {
-  position: relative;
-  height: 1px;
-  margin-top: var(--space-5);
-  background: var(--line);
-}
-
-.rail__bar {
-  position: absolute;
-  inset: 0;
-  background: var(--red);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-@media (max-width: 767px) {
-  .rail__stage {
-    min-height: 0;
-    padding-block: var(--space-6);
-  }
-  .rail__track {
-    width: auto;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .rail__intro {
-    width: 80vw;
-    flex: none;
-  }
-  .rail__card {
-    flex: none;
-    width: 78vw;
-    scroll-snap-align: start;
-  }
-  .rail__progress {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rail__track {
-    width: auto;
-    overflow-x: auto;
-  }
-  .rail__progress {
-    display: none;
-  }
-}
-
 /* ---------- Over XPSR en klanten: crème paneel ---------- */
 .cream {
   --r: clamp(20px, 2.6vw, 36px);
@@ -2846,22 +2399,358 @@
   }
 }
 
-/* Dienst zonder beeld: het formaat als kader (16:9, 9:16, 2.39:1 ...), met label en camera-instellingen. */
-.svl__card {
+
+/* =========================================================
+   V6: indeling naar Pechschwarz. Uitgelichte case in de hero, klantenband, projectgrid,
+   dienstenrijen, vragen. Eigen onderdelen (zoom, statements, crème, REC) blijven.
+   ========================================================= */
+
+/* ---------- Hero: uitgelichte case rechtsonder ---------- */
+.hz__feat {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  padding: var(--space-1);
+  padding-right: var(--space-3);
+  border-radius: var(--radius);
+  background: rgb(var(--black-rgb) / 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  transition: background-color var(--dur-base) var(--ease-reveal);
+}
+
+.hz__feat:hover {
+  background: rgb(var(--black-rgb) / 0.9);
+}
+
+.hz__feat-media {
+  position: relative;
+  width: 120px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--space-1));
+}
+
+.hz__feat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--dur-slow) var(--ease-reveal);
+}
+
+.hz__feat:hover .hz__feat-img {
+  scale: 1.06;
+}
+
+.hz__feat-text {
+  display: grid;
+  gap: var(--space-0);
+}
+
+.hz__feat-label {
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--grey);
+  text-transform: uppercase;
+}
+
+.hz__feat-name {
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  color: var(--white);
+}
+
+.hz__feat-go {
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .hz__feat {
+    display: none;
+  }
+}
+
+/* ---------- Klantenband ---------- */
+.tk {
+  overflow: hidden;
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+  background: var(--black);
+}
+
+.tk__track {
+  display: flex;
+  width: max-content;
+  animation: tk-run 40s linear infinite;
+}
+
+.tk__set {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk__name {
+  padding-inline: var(--space-4);
+  font-size: var(--fs-h4);
+  line-height: 1;
+  color: var(--grey);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tk__name::after {
+  content: '';
+  display: inline-block;
+  width: 0.28em;
+  height: 0.28em;
+  margin-left: var(--space-4);
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+@keyframes tk-run {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk__track {
+    animation: none;
+  }
+}
+
+/* ---------- Werk: projectgrid ---------- */
+.wk {
+  padding-block: var(--section-m) var(--section-s);
+  background: var(--black);
+}
+
+.wk__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.wk__h {
+  margin: 0;
+  font-size: var(--fs-h2);
+}
+
+.wk__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--col-gap);
+}
+
+.wk__item--lead {
+  grid-column: 1 / -1;
+}
+
+.wk__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.wk__item--lead .wk__media {
+  aspect-ratio: 21 / 9;
+}
+
+.wk__img,
+.wk__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--dur-slow) var(--ease-reveal);
+}
+
+.wk__media:hover .wk__img,
+.wk__media:hover video {
+  scale: 1.04;
+}
+
+.wk__meta {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.wk__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wk__tag {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-label);
+  color: var(--grey-2);
+}
+
+.wk__name {
+  margin: 0;
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+}
+
+.wk__line {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--grey);
+}
+
+@media (max-width: 767px) {
+  .wk__grid {
+    grid-template-columns: 1fr;
+  }
+  .wk__item--lead .wk__media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---------- Diensten: rijen tussen dunne lijnen ---------- */
+.sv {
+  padding-block: var(--section-m);
+  background: var(--black);
+}
+
+.sv__h {
+  margin: 0 0 var(--space-5);
+  font-size: var(--fs-h2);
+}
+
+.sv__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.sv__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.62fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.sv__lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sv__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1h);
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-display);
+}
+
+.sv__mark {
+  flex: none;
+  width: 0.36em;
+  height: 0.36em;
+  fill: var(--red);
+}
+
+.sv__go {
+  display: grid;
+  place-items: center;
+  width: var(--btn-h);
+  height: var(--btn-h);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
+  transition: background-color var(--dur-base) var(--ease-reveal), color var(--dur-base) var(--ease-reveal);
+}
+
+.sv__go:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+.sv__go svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.sv__body {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sv__line {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-tight);
+  color: var(--white);
+}
+
+.sv__cam {
+  margin: 0;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--grey);
+}
+
+.sv__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
   container-type: size;
 }
 
-.svl__format {
+.sv__media picture {
+  position: absolute;
+  inset: 0;
+}
+
+.sv__img,
+.sv__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dienst zonder beeld: het formaat als kader (16:9, 9:16, 2.39:1 ...), met label en camera-instellingen. */
+.sv__format {
   position: absolute;
   inset: 0;
   display: grid;
   place-content: center;
   justify-items: center;
   gap: var(--space-2);
-  background: var(--surface);
 }
 
-.svl__frame {
+.sv__frame {
   --ar: 1.7778;
   display: grid;
   place-items: center;
@@ -2870,16 +2759,148 @@
   border: 1px solid rgb(var(--white-rgb) / 0.6);
 }
 
-.svl__fmt,
-.svl__specs {
+.sv__fmt {
   font-size: var(--fs-label);
   letter-spacing: var(--tracking-label);
-}
-
-.svl__fmt {
   color: var(--white);
 }
 
-.svl__specs {
+@media (max-width: 900px) {
+  .sv__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
+
+/* ---------- Klanten op crème: tegels in plaats van een lijnenraster ---------- */
+.cream__clients {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+  border: 0;
+}
+
+.cream__client {
+  min-height: clamp(96px, 9vw, 150px);
+  border: 0;
+  border-radius: var(--radius);
+  background: rgb(var(--ink-rgb) / 0.05);
+  color: var(--cream-muted);
+}
+
+.cream__client:hover {
+  background: var(--cream-ink);
+  color: var(--cream);
+}
+
+@media (max-width: 767px) {
+  .cream__clients {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Vragen ---------- */
+.faq {
+  padding-block: var(--section-m);
+  background: var(--black);
+}
+
+.faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.faq__head {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--space-4));
+  display: grid;
+  gap: var(--space-2);
+}
+
+.faq__head p {
+  margin: 0;
+}
+
+.faq__h {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+
+.faq__list {
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  padding-block: var(--space-3);
+  font-size: var(--fs-lead);
+  color: var(--white);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq__q:hover {
+  color: var(--grey-2);
+}
+
+/* Plus die een min wordt. */
+.faq__icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: '';
+  position: absolute;
+  inset: 6px 0;
+  background: currentColor;
+  transition: rotate var(--dur-base) var(--ease-reveal);
+}
+
+.faq__icon::after {
+  rotate: 90deg;
+}
+
+.faq__item[open] .faq__icon::after {
+  rotate: 0deg;
+}
+
+.faq__a {
+  max-width: 60ch;
+  margin: 0;
+  padding-bottom: var(--space-3);
   color: var(--grey);
+}
+
+@media (max-width: 767px) {
+  .faq__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .faq__head {
+    position: static;
+  }
+}
+
+/* Mobiel: een formaatkader zonder beeld voegt weinig toe en kost een schermhoogte. */
+@media (max-width: 900px) {
+  .sv__media:has(.sv__format) {
+    display: none;
+  }
 }

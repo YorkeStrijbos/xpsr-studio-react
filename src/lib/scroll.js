@@ -56,10 +56,17 @@ export function playOnScroll(tl, { reverseSpeed = 1.8 } = {}) {
   };
   return {
     onUpdate: (self) => {
-      if (busy || !lenis || performance.now() - inputAt > 400) return;
+      if (busy || !lenis) return;
+      // Sprong naar boven zonder gebruiker (logo, scrollToTop): de kop staat weer zoals bij binnenkomst.
+      if (performance.now() - inputAt > 400) {
+        if (self.progress === 0) tl.progress(0);
+        return;
+      }
       if (self.direction > 0 && self.progress > 0 && tl.progress() < 1) run(self, true);
       else if (self.direction < 0 && self.progress < 1 && tl.progress() > 0) run(self, false);
     },
+    // Terug in de pin zonder gebruiker (sprong naar boven): beginstand.
+    onEnterBack: (self) => !busy && performance.now() - inputAt > 400 && self.progress < 0.05 && tl.progress(0),
     onLeave: () => !busy && tl.progress(1),
     onLeaveBack: () => !busy && tl.progress(0),
   };

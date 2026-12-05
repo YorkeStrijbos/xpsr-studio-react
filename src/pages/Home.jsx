@@ -5,8 +5,10 @@ import { useAperture } from '../components/Aperture.jsx';
 import HeroZoom from '../components/home/HeroZoom.jsx';
 import Pain from '../components/home/Pain.jsx';
 import AboutCream from '../components/home/AboutCream.jsx';
-import CasesRail from '../components/home/CasesRail.jsx';
-import ServicesList from '../components/home/ServicesList.jsx';
+import ClientTicker from '../components/home/ClientTicker.jsx';
+import WorkGrid from '../components/home/WorkGrid.jsx';
+import ServicesRows from '../components/home/ServicesRows.jsx';
+import Faq from '../components/home/Faq.jsx';
 import Branches from '../components/home/Branches.jsx';
 import Werkwijze from '../components/home/Werkwijze.jsx';
 import { ScrollTrigger, gsap, prefersReducedMotion } from '../lib/motion.js';
@@ -67,11 +69,13 @@ export default function Home() {
       <ViewfinderLayer ref={vfRef} />
       <HeroZoom />
       <Pain />
-      <CasesRail />
-      <ServicesList />
+      <ClientTicker />
+      <WorkGrid />
+      <ServicesRows />
       <Branches />
       <Werkwijze />
       <AboutCream />
+      <Faq />
     </>
   );
 }

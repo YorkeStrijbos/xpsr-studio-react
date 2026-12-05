@@ -26,9 +26,11 @@
 }
 
 /* Vanaf de eerste scroll volledig dekkend: er schuift niets zichtbaar onder de nav door. */
-.nav.is-solid {
-  background: var(--black);
-  border-bottom-color: var(--line);
+/* Geen balk: logo en links worden zwevende pillen met een dekkende achtergrond zodra er content onder schuift. */
+.nav.is-solid .nav__logo,
+.nav.is-solid .nav__links {
+  background: rgb(var(--black-rgb) / 0.86);
+  border-color: var(--line);
 }
 
 .nav.is-menu {
@@ -61,6 +63,11 @@ html.hero-ctas .nav__actions .btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1h);
+  padding: 6px 16px;
+  margin-left: -16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur-base) var(--ease-reveal), border-color var(--dur-base) var(--ease-reveal);
 }
 
 .wordmark {
@@ -86,35 +93,33 @@ html.hero-ctas .nav__actions .btn {
 
 .nav__links {
   display: flex;
-  gap: var(--space-4);
-  margin-left: auto;
+  gap: var(--space-0);
+  margin-inline: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--black-rgb) / 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color var(--dur-base) var(--ease-reveal);
 }
 
 .nav__link {
-  position: relative;
-  padding-block: var(--space-1);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
   font-size: var(--fs-small);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color var(--dur-fast) var(--ease-reveal), color var(--dur-fast) var(--ease-reveal);
 }
 
-.nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 2px;
-  height: 2px;
-  background: var(--red);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-base) var(--ease-reveal);
+.nav__link:hover {
+  background: var(--surface-2);
 }
 
-.nav__link:hover::after,
-.nav__link.is-active::after {
-  transform: scaleX(1);
+.nav__link.is-active {
+  background: var(--white);
+  color: var(--black);
 }
 
 /* Vaste ruimte tussen links en knoppen, en tussen de knoppen onderling. */
@@ -122,8 +127,6 @@ html.hero-ctas .nav__actions .btn {
   display: flex;
   align-items: center;
   gap: var(--space-1h);
-  padding-left: var(--space-4);
-  border-left: 1px solid var(--line);
 }
 
 .nav__toggle {
@@ -177,9 +180,6 @@ html.hero-ctas .nav__actions .btn {
 }
 
 @media (max-width: 1080px) {
-  .nav__links {
-    gap: var(--space-3);
-  }
   .nav__reel {
     display: none;
   }
@@ -192,8 +192,6 @@ html.hero-ctas .nav__actions .btn {
   }
   .nav__actions {
     margin-left: auto;
-    padding-left: 0;
-    border-left: 0;
   }
   .nav__toggle {
     display: block;

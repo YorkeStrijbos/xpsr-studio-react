@@ -2,7 +2,8 @@ import { useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ApertureLink, useAperture } from './Aperture.jsx';
 import { CONTACT } from '../data/site.js';
-import { CTA as FOOTER, TAGLINE } from '../content/home.js';
+import { CTA as FOOTER, SERVICES, TAGLINE } from '../content/home.js';
+import { BRANCHES } from '../content/branches.js';
 import { DUR, EASE, gsap, prefersReducedMotion } from '../lib/motion.js';
 import '../styles/footer.css';
 
@@ -125,19 +126,35 @@ export default function Footer() {
           </div>
         )}
 
+        {/* Doorlopende band naar het formulier. Tweede kopie voor de naadloze lus, niet voorgelezen. */}
+        {showAsk && (
+          <ApertureLink to="/contact" className="fa__marquee" aria-label={FOOTER.button}>
+            <span className="fa__marquee-track" aria-hidden="true">
+              {[0, 1].map((n) => (
+                <span key={n} className="fa__marquee-set">
+                  {Array.from({ length: 4 }, (_, i) => (
+                    <span key={i} className="display fa__marquee-item">
+                      {FOOTER.marquee}
+                      <svg viewBox="0 0 12 12">
+                        <path d="M2 10L10 2M4 2h6v6" />
+                      </svg>
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </span>
+          </ApertureLink>
+        )}
+
         <div className="fa__info">
           <div className="container fa__grid">
-            <p className="muted fa__tagline">{TAGLINE}</p>
-            <div>
-              <h2 className="mono">Adres</h2>
+            <div className="fa__col fa__col--intro">
+              <p className="muted fa__tagline">{TAGLINE}</p>
               <address>
                 {CONTACT.street}
                 <br />
                 {CONTACT.city}
               </address>
-            </div>
-            <div>
-              <h2 className="mono">Contact</h2>
               <ul>
                 <li>
                   <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
@@ -147,7 +164,41 @@ export default function Footer() {
                 </li>
               </ul>
             </div>
-            <div>
+            <div className="fa__col">
+              <h2 className="mono">Diensten</h2>
+              <ul>
+                {SERVICES.map((s) => (
+                  <li key={s.code}>
+                    <ApertureLink to="/#diensten">{s.title}</ApertureLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="fa__col">
+              <h2 className="mono">Branches</h2>
+              <ul>
+                {BRANCHES.map((b) => (
+                  <li key={b.slug}>
+                    <ApertureLink to={`/branche/${b.slug}`}>{b.name}</ApertureLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="fa__col">
+              <h2 className="mono">Studio</h2>
+              <ul>
+                <li>
+                  <ApertureLink to="/cases">Werk</ApertureLink>
+                </li>
+                <li>
+                  <ApertureLink to="/over-ons">Over ons</ApertureLink>
+                </li>
+                <li>
+                  <ApertureLink to="/contact">Contact</ApertureLink>
+                </li>
+              </ul>
+            </div>
+            <div className="fa__col">
               <h2 className="mono">Volg ons</h2>
               <ul>
                 {CONTACT.socials.map((s) => (

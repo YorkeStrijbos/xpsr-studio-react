@@ -79,6 +79,63 @@
   font-size: var(--fs-label);
 }
 
+/* ---------- Band naar het formulier: doorlopende tekst, pauzeert bij hover ---------- */
+.fa__marquee {
+  display: block;
+  overflow: hidden;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+  color: var(--white);
+}
+
+.fa__marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fa-marquee 28s linear infinite;
+}
+
+.fa__marquee:hover .fa__marquee-track,
+.fa__marquee:focus-visible .fa__marquee-track {
+  animation-play-state: paused;
+}
+
+.fa__marquee-set {
+  display: flex;
+}
+
+.fa__marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding-right: 0.6em;
+  font-size: var(--fs-h2);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-reveal);
+}
+
+.fa__marquee:hover .fa__marquee-item {
+  color: var(--red);
+}
+
+.fa__marquee-item svg {
+  width: 0.55em;
+  height: 0.55em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+@keyframes fa-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa__marquee-track {
+    animation: none;
+  }
+}
+
 /* ---------- Info ---------- */
 .fa__info {
   padding-top: var(--space-4);
@@ -87,8 +144,14 @@
 
 .fa__grid {
   display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
+  grid-template-columns: 1.6fr repeat(4, 1fr);
   gap: var(--space-4);
+}
+
+.fa__col--intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
 }
 
 .fa__tagline {
@@ -173,7 +236,7 @@
   .fa__grid {
     grid-template-columns: 1fr 1fr;
   }
-  .fa__tagline {
+  .fa__col--intro {
     grid-column: 1 / -1;
   }
 }

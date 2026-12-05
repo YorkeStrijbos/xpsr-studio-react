@@ -38,6 +38,8 @@ export const WORK = {
   headingOptions: ['Dit lieten we zien.', 'Zo zag het eruit.', 'Recent in beeld.'],
   heading: 'Dit lieten we zien.',
   all: 'Al het werk',
+  featured: 'Uitgelicht',
+  open: 'Bekijk de case',
 };
 
 // Diensten: copy uit de brief; ar en cam zijn de formaten en camera-instellingen in het onderschrift van de kaart.
@@ -110,9 +112,33 @@ export const CLIENTS = {
   names: ['REYM', 'WIKO', 'E-tronic', 'HBM Machines', 'Lichtbedrijf', 'Bij RoSa', 'Verlan', 'De Zwarte Boer', 'Buitenplaats Het Loo', 'YOUNG Group'],
 };
 
+// Vragen en antwoorden. Elk antwoord komt uit copy die al op de site staat (werkwijze, diensten, feiten), niets nieuws.
+// TODO XPSR: copy check; VCA en dronecertificaten bevestigen (zie ABOUT en WERKWIJZE).
+export const FAQ = {
+  label: 'Vragen',
+  heading: 'Vragen over een draaidag.',
+  items: [
+    {
+      q: 'Wat levert één draaidag op?',
+      a: 'Film, foto en social content uit dezelfde dag: een bedrijfsfilm, recruitmentfilm of productfilm, fotografie, drone en social. Een maand aan content uit één dag.',
+    },
+    {
+      q: 'Hoe verloopt een project?',
+      a: 'In vijf stappen: plan, script, storyboard, draaidag en oplevering. Eén team, van idee tot laatste formaat.',
+    },
+    { q: 'Wanneer is alles klaar?', a: 'Film, foto’s en reels binnen twee weken.' },
+    {
+      q: 'Kunnen jullie filmen terwijl wij doorwerken?',
+      a: 'Ja. Eén dag op locatie, jullie werken gewoon door. We zijn VCA-gecertificeerd, dus ook welkom op locaties waar anderen niet binnenkomen.',
+    },
+    { q: 'Vliegen jullie ook met een drone?', a: 'Ja, drone hoort bij de draaidag: het overzicht dat je vanaf de grond niet ziet. Gecertificeerd voor A1, A2 en A3.' },
+  ],
+};
+
 export const CTA = {
   ask: 'Zin in een draaidag?',
   button: 'Plan een draaidag',
+  marquee: 'Plan een draaidag',
 };
 
 export const TAGLINE = 'Film, foto en social content. Productiehuis uit Harderwijk.';

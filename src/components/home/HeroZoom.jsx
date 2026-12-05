@@ -1,14 +1,17 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ApertureLink, useAperture } from '../Aperture.jsx';
-import { LoopVideo } from '../Media.jsx';
+import { LoopVideo, Picture } from '../Media.jsx';
 import { useOpenReel } from '../Reel.jsx';
-import { HERO, MANIFEST } from '../../content/home.js';
+import { HERO, MANIFEST, WORK } from '../../content/home.js';
+import { PUBLISHED } from '../../data/cases.js';
 import { DUR, EASE, MQ, STAGGER, ScrollTrigger, gsap, useMediaQuery } from '../../lib/motion.js';
 import { playOnScroll } from '../../lib/scroll.js';
 
 const ZOOM = 70; // eindschaal van de kop: ruim genoeg om met één letterstreep het hele scherm te vullen
 const CAP = 0.735; // hoofdletterhoogte van Anton, als deel van de korps
 const LEADING = 0.86;
+// Uitgelichte case rechtsonder in de hero: de laatste gepubliceerde case met een still.
+const FEATURED = [...PUBLISHED].reverse().find((c) => c.cover);
 
 /*
  * Zoompunt: het gevulde letterpunt dat het dichtst bij het schermmidden ligt. Wie puur rond dat punt schaalt,
@@ -251,6 +254,18 @@ export default function HeroZoom() {
               {HERO.secondary}
             </ApertureLink>
           </div>
+          {FEATURED && (
+            <ApertureLink to={`/cases/${FEATURED.slug}`} className="hz__feat hz__fade" data-cursor="bekijk">
+              <span className="hz__feat-media">
+                <Picture name={FEATURED.cover.name} alt="" sizes="160px" imgClassName="hz__feat-img" />
+              </span>
+              <span className="hz__feat-text">
+                <span className="mono hz__feat-label">{WORK.featured}</span>
+                <span className="hz__feat-name">{FEATURED.client}</span>
+                <span className="link-arrow hz__feat-go">{WORK.open}</span>
+              </span>
+            </ApertureLink>
+          )}
         </div>
 
         <div className="hz__statement container">

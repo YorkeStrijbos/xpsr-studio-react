@@ -171,3 +171,14 @@ Volledige bevindingen en screenshots: `screenshots/audit/` (1440 en 390, per sec
 ## Opleveren (na fase 8)
 - Lijst van alle media-slots: bestandsnaam, waar gebruikt, afmetingen, lengte, formaat en encode-instellingen (scrub-video's met korte GOP, bijvoorbeeld een keyframe per frame of per twee frames).
 - Lijst van open punten en bewuste keuzes.
+
+## Indeling naar Pechschwarz (5 december)
+- [x] Nav als zwevende pillen (logo, links, knoppen), geen balk
+- [x] Hero: uitgelichte case rechtsonder
+- [x] Klantenband tussen statements en werk
+- [x] Werk als projectgrid (één groot, twee kolommen, tags) in plaats van de gepinde rail: minder scrollen
+- [x] Diensten als rijen met pijlknop, regel, specs en beeld of formaatkader
+- [x] Klanten op crème als tegels
+- [x] Vragen (FAQ) uit bestaande copy, TODO XPSR copy check
+- [x] Footer: doorlopende band "Plan een draaidag" en sitemap met diensten en branches
+- Behouden: zoom door de letters, rood statementvlak met zoeker, crème paneel, formaatkaarten, REC-knop
