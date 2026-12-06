@@ -3209,3 +3209,62 @@
 .is-paper .btn--primary:hover {
   color: #F2EDE4;
 }
+
+/* ---------- Wall met alle cases (6 december) ----------
+   De wolk groeit mee met het aantal rijen; elke tegel is een link. Titelkaarten krijgen een passende maat. */
+.cloud {
+  height: calc(var(--rows, 5) * 46svh + var(--cloud-gap));
+}
+
+.cloud__frame {
+  display: block;
+}
+
+.cloud__frame .tc {
+  padding: clamp(10px, 1.2vw, 20px);
+}
+
+.cloud__frame .tc__name {
+  font-size: clamp(1rem, 0.6rem + 1.4vw, 2.25rem);
+}
+
+.cloud__item--d02 .tc__name {
+  font-size: clamp(0.875rem, 0.5rem + 0.9vw, 1.5rem);
+}
+
+.cloud__frame .tc__label {
+  font-size: 0.75rem;
+}
+
+/* Rood alleen in verlopen: het label bij een gefilterde tegel is off-white met zwart. */
+.cloud__tag {
+  background: var(--white);
+  color: #0B0B0B;
+}
+
+/* Titelkaarten rustig, net als de beelden: gedempt tot hover of filter. */
+.cloud__frame .tc {
+  filter: saturate(0.45) brightness(0.62);
+  transition: filter var(--dur-base) var(--ease-reveal);
+}
+
+.cloud__frame:hover .tc,
+.cloud__frame:focus-visible .tc,
+.cloud.is-filtered .is-match .tc {
+  filter: none;
+}
+
+@media (max-width: 767px) {
+  .cloud {
+    height: calc(var(--rows, 5) * 30svh + var(--cloud-gap));
+  }
+  .cloud__filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: calc(100% - 2 * var(--gutter));
+    scrollbar-width: none;
+  }
+  .cloud__chip {
+    flex: none;
+  }
+}

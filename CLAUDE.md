@@ -26,7 +26,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 
 ## Databestanden
 - `src/data/cases.ts`: cases met slug, client, sector, title, services, media, result en placeholder. Beeld alleen als het echt bij die klant hoort; zonder beeld een titelkaart (`blocks/TitleCard.jsx`). placeholder: true = tijdelijk beeld of tekst: noindex, niet in de sitemap, achteraan gesorteerd.
-- Werk-sectie (`blocks/CasesFilter.jsx`, op /branches en /cases): chips met aantal (?branche=), vier groot, daarna drie kolommen, "Toon meer" na tien kaarten.
+- Werk: de zwevende wall (`components/CasesWall.jsx`, op /cases en /branches) toont alle cases als tegels op drie dieptes (scroll-parallax, muis), beeld of titelkaart, filter op branche (?branche=) laat de match oplichten. Hoogte groeit mee met het aantal cases. Op /cases kan ook "Lijst" (`blocks/CasesFilter.jsx`: vier groot, drie kolommen, Toon meer).
 - `src/data/prospects.ts`: persoonlijke pagina's /voor/:slug (noindex, niet in de sitemap). Het voorbeeld werkt alleen in development.
 - Showreel: geen pin; de kaart groeit mee met de scroll tot zijn volle maat, met zwarte randen rondom.
 - `src/config/reels.js`: chips (starttijden in de hoofdreel), Social-feed en "Ruw vs. XPSR"-paren; zonder data verborgen. Met ?demo=1 in development voorbeelddata.

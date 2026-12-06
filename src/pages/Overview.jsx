@@ -10,10 +10,11 @@ import IndexList from '../components/blocks/IndexList.jsx';
 import Unpacked from '../components/blocks/Unpacked.jsx';
 import WordReveal from '../components/blocks/WordReveal.jsx';
 import BrancheIndex from '../components/blocks/BrancheIndex.jsx';
-import CasesFilter from '../components/blocks/CasesFilter.jsx';
+import CasesWall from '../components/CasesWall.jsx';
 import { CHAPTERS, MONTHLY_ROWS, SERVICES, SERVICES_FAQ, serviceHref } from '../data/services.ts';
 import { SECTORS_PAGE, countWordCap } from '../data/sectors.ts';
-import { SECTORS as SECTOR_COPY, CLOSING } from '../content/home.js';
+import { SECTORS as SECTOR_COPY, CLOSING, WORK } from '../content/home.js';
+import '../styles/home.css';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { filled } from '../data/cases.ts';
 import { breadcrumb, faqPage } from '../lib/schema.js';
@@ -124,7 +125,7 @@ export function DienstenPage() {
 }
 
 /*
- * /branches: hero, de branche-index, een statement dat woord voor woord oplicht, cases met filterchips,
+ * /branches: hero, de branche-index, een statement dat woord voor woord oplicht, de zwevende wall met alle cases,
  * "Staat jouw branche er niet tussen?" en de vragen.
  */
 export function BranchesPage() {
@@ -153,7 +154,13 @@ export function BranchesPage() {
         </div>
       </section>
 
-      <CasesFilter />
+      {/* Werk: de zwevende wall met alle cases (zelfde als /cases). */}
+      <section className="ch-section bs__work" aria-labelledby="bs-work">
+        <div className="container">
+          <Head2 id="bs-work" lines={WORK.head} />
+        </div>
+        <CasesWall />
+      </section>
 
       <section className="ch-section" aria-labelledby="bs-missing">
         <div className="container ch-split">
