@@ -25,6 +25,8 @@ const ROUTES = [
   ...CASES.filter(hasMedia).map((c) => `/cases/${c.slug}`),
   '/over-ons',
   '/contact',
+  '/diensten',
+  '/branches',
   ...BRANCHES.map((b) => `/branche/${b.slug}`),
   ...DIENSTEN.map((d) => `/diensten/${d.slug}`),
   `/${HARDERWIJK.slug}`,

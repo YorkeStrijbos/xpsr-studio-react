@@ -9,15 +9,16 @@ import { CTA_PRIMARY, CTA_SECONDARY } from '../config/cta.js';
 import '../styles/nav.css';
 import Btn from './Btn.jsx';
 
-// Ankers (#) verwijzen naar secties op de homepage: Diensten is de sectie Wat we doen.
+// Elke link in het menu is een eigen pagina.
 const LINKS = [
-  { to: '/#wat-we-doen', label: 'Diensten' },
+  { to: '/diensten', label: 'Diensten' },
   { to: '/cases', label: 'Werk' },
-  { to: '/#branches', label: 'Branches' },
+  { to: '/branches', label: 'Branches' },
   { to: '/over-ons', label: 'Over ons' },
   { to: '/contact', label: 'Contact' },
 ];
-const isActive = (to, pathname) => !to.includes('#') && pathname.startsWith(to);
+// Actief op de pagina zelf en op de onderliggende pagina's (/diensten/..., /branche/...).
+const isActive = (to, pathname) => pathname.startsWith(to) || (to === '/branches' && pathname.startsWith('/branche/'));
 
 export function Wordmark() {
   return (

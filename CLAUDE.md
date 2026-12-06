@@ -60,6 +60,9 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Geen verzonnen cijfers, resultaten, quotes of prijzen. `[IN TE VULLEN]` en andere `[...]`-velden worden nooit getoond (`filled()` in `src/data/cases.js`).
 - Ontbreekt beeld: geen leeg kader; element verbergen.
 
+## Menu
+- Elke link in het menu is een eigen pagina: /diensten en /branches (`pages/Overview.jsx`), /cases, /over-ons, /contact. Geen ankers naar de homepage.
+
 ## SEO
 - Prerendering: `npm run build:seo` (vite build + `scripts/prerender.mjs`) zet elke route als statische HTML in `dist/`, plus `sitemap.xml`. `npm run deploy` doet dit ook. Nieuwe route? Voeg hem toe aan de lijst in het prerender-script. AI-crawlers voeren geen JavaScript uit.
 - Per pagina: precies één H1, een H2 per sectie, een eigen title en meta description via `usePageTitle` (zet ook canonical en Open Graph). Domein in `src/config/site.js`.

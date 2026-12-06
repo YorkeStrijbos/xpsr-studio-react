@@ -12,6 +12,7 @@ import Contact from './pages/Contact.jsx';
 import Branche from './pages/Branche.jsx';
 import Dienst, { Harderwijk } from './pages/Dienst.jsx';
 import Prospect from './pages/Prospect.jsx';
+import { BranchesPage, DienstenPage } from './pages/Overview.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { initSmoothScroll } from './lib/scroll.js';
 import { SectorProvider } from './lib/sector.jsx';
@@ -36,7 +37,9 @@ export default function App() {
             <Route path="/over-ons" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/branche/:slug" element={<Branche />} />
+            <Route path="/diensten" element={<DienstenPage />} />
             <Route path="/diensten/:slug" element={<Dienst />} />
+            <Route path="/branches" element={<BranchesPage />} />
             <Route path="/marketingbureau-harderwijk" element={<Harderwijk />} />
             <Route path="/voor/:slug" element={<Prospect />} />
             <Route path="*" element={<NotFound />} />

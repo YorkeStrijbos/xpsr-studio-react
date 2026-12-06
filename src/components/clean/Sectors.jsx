@@ -15,7 +15,7 @@ const ALL_STILLS = BRANCHES.every((b) => b.image);
  * Voor wie we werken: zes kolommen met haarlijnen ertussen (mobiel twee per rij). Per kolom beeld of icoon,
  * een genummerd label, één zin en een link naar de branchepagina. Crème.
  */
-export default function Sectors() {
+export default function Sectors({ showHead = true }) {
   const root = useRef(null);
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -26,9 +26,9 @@ export default function Sectors() {
   }, []);
 
   return (
-    <section ref={root} id="branches" className="ch-section ch-sectors-wrap on-cream" aria-labelledby="se-title">
+    <section ref={root} id="branches" className="ch-section ch-sectors-wrap on-cream" aria-labelledby={showHead ? 'se-title' : undefined} aria-label={showHead ? undefined : 'Sectoren'}>
       <div className="container">
-        <Head2 id="se-title" lines={T.head} />
+        {showHead && <Head2 id="se-title" lines={T.head} />}
         <ol className="ch-sectors">
           {BRANCHES.map((b, i) => (
             <li key={b.slug} className="ch-sector">
