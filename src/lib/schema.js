@@ -37,14 +37,26 @@ export const faqPage = (items) => ({
     .map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
 
-export const service = (d) => ({
+export const service = ({ name, description, path }) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: d.name,
-  description: d.intro,
-  url: `${SITE_URL}/diensten/${d.slug}`,
+  name,
+  description,
+  url: `${SITE_URL}${path}`,
   provider: { '@id': `${SITE_URL}/#organization` },
   areaServed: { '@type': 'Country', name: 'Nederland' },
+});
+
+// Kruimelpad: items van { name, path }, beginnend bij de homepage.
+export const breadcrumb = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...items].map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    item: `${SITE_URL}${it.path}`,
+  })),
 });
 
 // VideoObject. TODO XPSR: uploadDate per video (Google vraagt erom); tot dan weggelaten.

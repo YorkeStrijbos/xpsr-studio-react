@@ -287,3 +287,13 @@ Uitgevoerd (5 december, `mening-verloop-seo`): alle secties, dienstpagina's, /ma
 | 13 | Live klok in de footer | `Footer.jsx` |
 
 Uitgevoerd (5 december, `groen-op-maat`): alle dertien onderdelen. Controle: `scripts/check-groen.mjs` (groen, sector, doelen, showreel met demo, formulier, prospect, teksten), `check-round.mjs`, build met prerender.
+
+## Dienst- en branchepagina's (6 december, branch `groen-op-maat`)
+- [x] Eén bron: `src/data/services.ts` en `src/data/sectors.ts` (matrix, hero-zinnen, SEO)
+- [x] Routes /diensten, /diensten/:slug, /branches, /branches/:slug; /branche/:slug stuurt door
+- [x] /diensten: hero, drie hoofdstukken met indexrijen, "Eén draaidag, uitgepakt", doelkiezer, samenwerken, vragen
+- [x] Dienst-template: In het kort, loop met ▶ Kijk, tijdlijn, Voor wie, Wat het kost (verborgen), Combineer met, afsluiter, JSON-LD
+- [x] Nieuwe dienstpagina's: eventvideo, ai-productbeelden
+- [x] /branches: branche-index met sluiter, statement, cases met filter, "Staat jouw branche er niet tussen?", vragen
+- [x] Branche-template: hero, herkenning, diensten, bewijs, waarom wij, vragen, andere branches, afsluiter
+- Controle: `scripts/check-pages.mjs`, curl na build en preview

@@ -6,6 +6,7 @@ import Picker from '../Picker.jsx';
 import { HERO } from '../../content/home.js';
 import { CTA_PRIMARY } from '../../config/cta.js';
 import { SECTORS, useSector } from '../../lib/sector.jsx';
+import { getSector } from '../../data/sectors.ts';
 import { DUR, EASE, gsap, prefersReducedMotion } from '../../lib/motion.js';
 import { getMotion } from '../../lib/media.js';
 import { SLOTS } from '../../data/media.js';
@@ -51,7 +52,7 @@ export default function Hero() {
           </p>
           <h1 id="hero-title" className="ch-hero__head">
             <span key={sector} className="ch-hero__swap">
-              {HERO.heads[sector] ?? HERO.heads.alle}
+              {getSector(sector)?.h1 ?? HERO.heads.alle}
             </span>
           </h1>
           <p className="ch-hero__sub">{HERO.sub}</p>

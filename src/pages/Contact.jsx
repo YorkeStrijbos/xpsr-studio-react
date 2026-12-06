@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { CONTACT } from '../data/site.js';
 import { CONTACT_PAGE as T } from '../content/contact.js';
 import { SERVICES } from '../content/home.js';
-import { BRANCHES } from '../content/branches.js';
+import { SECTORS_DATA as BRANCHES } from '../data/sectors.ts';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import Btn from '../components/Btn.jsx';

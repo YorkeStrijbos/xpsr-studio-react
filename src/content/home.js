@@ -2,7 +2,7 @@
  * Alle copy van de homepage op één plek, letterlijk uit de brief "rustig en clean" (5 december).
  * XPSR is een content- en marketingbureau voor alle branches: bedenken, maken, verspreiden, meten.
  * Regels: geen em dashes, geen verzonnen claims, cijfers of quotes. Industrie, VCA en drone horen op
- * /branche/industrie en /branche/bouw (src/content/branches.js). Primaire CTA: src/config/cta.js.
+ * /branches/industrie en /branches/bouw (src/data/sectors.ts). Primaire CTA: src/config/cta.js.
  * "[IN TE VULLEN]" en andere [...]-velden worden nooit getoond (filled() in src/data/cases.ts).
  * Koppen in twee tinten: [hoofdkleur, grijs].
  * Toon (5 december): kort, eigenwijs, met een mening. De lezer is "je"; "jullie" alleen voor het bedrijf van de lezer.
@@ -19,15 +19,8 @@ export const META = {
 // clip: een passende clip uit src/assets/media voor die sector; zonder clip de standaard hero-video.
 export const HERO = {
   labelBefore: 'Content- en marketingbureau voor',
-  heads: {
-    alle: 'Je bent beter dan je eruitziet.',
-    horeca: 'Je keuken is beter dan je Instagram.',
-    industrie: 'Je vakmensen zijn beter dan je vacaturetekst.',
-    bouw: 'Je projecten zijn mooier dan je foto’s.',
-    events: 'Je event is beter dan je aftermovie.',
-    zorg: 'Je zorg is warmer dan je vacaturetekst.',
-    retail: 'Je producten zijn beter dan je productfoto’s.',
-  },
+  // De H1 per sector staat in src/data/sectors.ts (h1); dit is de standaard.
+  heads: { alle: 'Je bent beter dan je eruitziet.' },
   clips: { horeca: 'reel-boterlap-tafel', industrie: 'loop-reym-juri' },
   sub: 'Zonde. XPSR is het content- en marketingbureau dat laat zien wat je echt in huis hebt. We bedenken het, maken het zelf en zorgen dat de juiste mensen het zien.',
 };
@@ -182,16 +175,7 @@ export const CLOSING = {
 };
 
 export const FOOTER = {
-  // Naar de dienstpagina's; diensten zonder eigen pagina wijzen naar de best passende.
-  services: [
-    { label: 'Strategie', to: '/diensten/social-media-uitbesteden' },
-    { label: 'Social media beheer', to: '/diensten/social-media-uitbesteden' },
-    { label: 'Advertenties', to: '/diensten/advertenties' },
-    { label: 'Vacaturecampagnes', to: '/diensten/wervingsvideo' },
-    { label: 'Video', to: '/diensten/bedrijfsfilm' },
-    { label: 'Fotografie', to: '/diensten/fotografie' },
-    { label: 'Drone', to: '/diensten/drone' },
-  ],
+  // Diensten en branches in de footer komen uit src/data/services.ts en src/data/sectors.ts.
   studio: [
     { to: '/cases', label: 'Werk' },
     { to: '/over-ons', label: 'Over ons' },

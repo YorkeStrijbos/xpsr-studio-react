@@ -9,7 +9,7 @@ import { SERVICE_LINKS } from '../src/config/services.js';
 
 const BASE = 'http://localhost:5174';
 const FORBIDDEN = ['full-service', 'resultaatgericht', 'in één team', 'passie', 'op maat', 'ontzorgen', 'naar een hoger niveau', 'toonaangevend', 'nummer 1'] // "de beste" alleen als feit verboden; handmatig gecontroleerd;
-const PAGES = ['/', '/cases', '/over-ons', '/contact', '/branche/industrie', '/branche/bouw', '/diensten/bedrijfsfilm', '/diensten/wervingsvideo', '/diensten/social-media-uitbesteden', '/diensten/advertenties', '/diensten/fotografie', '/diensten/drone', '/marketingbureau-harderwijk'];
+const PAGES = ['/', '/cases', '/over-ons', '/contact', '/branches/industrie', '/branches/bouw', '/diensten/bedrijfsfilm', '/diensten/wervingsvideo', '/diensten/social-media-uitbesteden', '/diensten/advertenties', '/diensten/fotografie', '/diensten/drone', '/diensten/eventvideo', '/diensten/ai-productbeelden', '/diensten', '/branches', '/marketingbureau-harderwijk'];
 
 const browser = await browser_();
 async function browser_() {
@@ -62,7 +62,7 @@ for (const p of PAGES) {
 // Wat we doen: links, preview en focus.
 await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 const links = await page.$$eval('.wd__link', (as) => as.map((a) => ({ text: a.textContent, href: a.getAttribute('href') })));
-const bad = links.filter((l) => !PAGES.includes(l.href) && l.href !== '/#wat-we-doen');
+const bad = links.filter((l) => !PAGES.includes(l.href.split('#')[0]) && l.href !== '/#wat-we-doen');
 console.log('Wat we doen: links', links.length, 'naar onbestaande pagina:', bad);
 for (const l of links.slice(0, 9)) {
   const el = page.locator('.wd__link', { hasText: l.text }).first();

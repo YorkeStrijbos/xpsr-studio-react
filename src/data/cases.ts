@@ -1,6 +1,6 @@
 /*
  * Alle cases op één plek (5 december). Velden per case:
- *   klant, sector (sleutel uit content/branches.js), sectorLabel (zoals getoond), resultaat (één regel),
+ *   klant, sector (sleutel uit data/sectors.ts), sectorLabel (zoals getoond), resultaat (één regel),
  *   aanpak (één zin met aantallen), deliverables (lijst), periode, kanalen (lijst), media, quote (optioneel),
  *   regel (de huidige korte zin; terugval als resultaat en aanpak ontbreken), uitdaging (voor de casepagina).
  * Niets verzinnen: alles met [IN TE VULLEN] of [PLACEHOLDER] wordt nooit getoond (zie filled).

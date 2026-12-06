@@ -1,0 +1,843 @@
+/*
+ * Blokken voor de dienst- en branchepagina's (6 december): indexrijen, hoofdstukken, "Eén draaidag, uitgepakt",
+ * tijdlijn, woord-voor-woord, afsluitblok, branche-index, casefilter, branchehero.
+ * Groen = klikbaar; rood alleen in de verlopen. Mono-labels nooit kleiner dan 12px.
+ */
+
+/* ---------- Indexrijen ---------- */
+.ix {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.ix > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.ix__row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: clamp(20px, 2.4vw, 32px) 0;
+  transition: transform 0.35s var(--ease-reveal);
+}
+
+.ix__row:hover,
+.ix__row:focus-visible {
+  transform: translateX(12px);
+}
+
+.ix__no {
+  align-self: start;
+  padding-top: 0.9em;
+  color: var(--grey);
+}
+
+.ix__main {
+  display: grid;
+  gap: 6px;
+}
+
+.ix__name {
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.ix__promise {
+  color: var(--muted, var(--grey));
+  max-width: 52ch;
+}
+
+.ix__price {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--muted, var(--grey));
+  white-space: nowrap;
+}
+
+.ix__arrow {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  transition: stroke var(--dur-fast) var(--ease-reveal), translate var(--dur-fast) var(--ease-reveal);
+}
+
+.ix__row:hover .ix__arrow,
+.ix__row:focus-visible .ix__arrow {
+  stroke: var(--green);
+  translate: 2px -2px;
+}
+
+/* Op crème is groen te licht: de pijl wordt daar zwart met een groene achtergrond. */
+.on-cream .ix__row:hover .ix__arrow,
+.on-cream .ix__row:focus-visible .ix__arrow {
+  stroke: #0B0B0B;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.ix__preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  width: 240px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+  opacity: 0;
+  scale: 0.9;
+  pointer-events: none;
+  transition: opacity 0.25s ease, scale 0.3s var(--ease-reveal);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.25);
+}
+
+.ix__preview.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.ix__preview picture,
+.ix__preview-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobiel: geen preview, wel een still boven de naam. */
+.ix__still {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ix__still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  .ix__row {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 22px;
+    row-gap: var(--space-2);
+  }
+  .ix__price {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .ix__row:hover,
+  .ix__row:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ix__row,
+  .ix__preview {
+    transition: none;
+  }
+}
+
+/* ---------- Hoofdstukken op /diensten ---------- */
+.chp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.chp__side {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--space-4));
+  display: grid;
+  gap: var(--space-2);
+}
+
+.chp__side .lbl {
+  color: var(--muted);
+}
+
+.chp__name {
+  margin: 0;
+  font-size: clamp(3rem, 1.8rem + 3.6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.chp__line {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .chp__grid {
+    grid-template-columns: 1fr;
+  }
+  .chp__side {
+    position: static;
+  }
+}
+
+/* ---------- Eén draaidag, uitgepakt ---------- */
+.up {
+  padding-block: var(--section);
+  background: var(--black);
+}
+
+.up__diagram {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr) auto;
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.up__start {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  font-weight: 300;
+}
+
+.up__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 8px rgb(var(--white-rgb) / 0.08);
+}
+
+.up__lines {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  overflow: visible;
+}
+
+.up__lines path {
+  fill: none;
+  stroke: rgb(var(--white-rgb) / 0.4);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s var(--ease-reveal);
+}
+
+.up.is-on .up__lines path {
+  stroke-dashoffset: 0;
+}
+
+.up__out {
+  display: grid;
+  align-content: space-around;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+}
+
+.up__out li {
+  padding-left: var(--space-2);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.up.is-on .up__out li {
+  opacity: 1;
+}
+
+.up__after {
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  color: var(--grey);
+}
+
+@media (max-width: 767px) {
+  .up__diagram {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .up__lines {
+    display: none;
+  }
+  .up__out {
+    gap: var(--space-2);
+    border-left: 1px solid rgb(var(--white-rgb) / 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .up__lines path,
+  .up__out li {
+    transition: none;
+  }
+}
+
+/* ---------- Zo gaat het: tijdlijn ---------- */
+.pr__track {
+  position: relative;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.pr__track::before,
+.pr__fill {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 1px;
+  background: var(--line);
+}
+
+.pr__fill {
+  --p: 1;
+  background: var(--cream-ink);
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+}
+
+.pr__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr__steps li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.pr__dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1.5px solid var(--cream-ink);
+}
+
+.pr__name {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  line-height: 1.15;
+}
+
+@media (max-width: 767px) {
+  .pr__track::before,
+  .pr__fill {
+    left: 7px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    height: auto;
+  }
+  .pr__fill {
+    transform: scaleY(var(--p));
+    transform-origin: center top;
+  }
+  .pr__steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .pr__steps li {
+    grid-template-columns: 15px 1fr;
+    column-gap: var(--space-2);
+  }
+  .pr__steps li > :not(.pr__dot) {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Woord voor woord ---------- */
+.wr {
+  margin: 0;
+}
+
+.bs__statement {
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Afsluitblok ---------- */
+.cl {
+  padding: var(--section) var(--inset) 0;
+}
+
+.cl__card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background: #1A0508;
+}
+
+.cl__glow {
+  z-index: 0;
+}
+
+.cl__in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: clamp(48px, 7vw, 112px) clamp(24px, 5vw, 80px);
+}
+
+.cl__head {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Branche-index ---------- */
+.bi__list {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.bi__list > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.bi__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 140px;
+  padding-inline: var(--space-2);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bi__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inset(50% 0);
+  transition: clip-path 0.5s var(--ease-reveal);
+}
+
+.bi__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(11 11 11 / 0.85), rgb(11 11 11 / 0.5));
+}
+
+.bi__img,
+.bi__media picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+
+.bi__row:hover .bi__media,
+.bi__row:focus-visible .bi__media {
+  clip-path: inset(0 0);
+}
+
+.bi__no {
+  color: var(--grey);
+}
+
+/* De naam rolt omhoog en maakt plaats voor de hero-zin. */
+.bi__roll {
+  display: grid;
+  height: clamp(3.4rem, 2rem + 5vw, 7.4rem);
+  overflow: hidden;
+}
+
+.bi__name,
+.bi__line {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  transition: transform 0.5s var(--ease-reveal), opacity 0.5s var(--ease-reveal);
+}
+
+.bi__name {
+  font-size: clamp(3rem, 1.6rem + 5vw, 7rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.bi__line {
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.bi__row:hover .bi__name,
+.bi__row:focus-visible .bi__name {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.bi__row:hover .bi__line,
+.bi__row:focus-visible .bi__line {
+  transform: none;
+  opacity: 1;
+}
+
+.bi__services {
+  color: var(--grey);
+  font-size: 0.9375rem;
+  text-align: right;
+}
+
+.bi__row:hover .bi__arrow,
+.bi__row:focus-visible .bi__arrow {
+  stroke: var(--green);
+}
+
+/* Mobiel: kaarten met een still, de naam en de hero-zin. */
+@media (max-width: 767px) {
+  .bi__row {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 22px;
+    min-height: 0;
+    padding: var(--space-3) 0;
+  }
+  .bi__media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    grid-column: 1 / -1;
+    order: -1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    clip-path: none;
+  }
+  .bi__media::after {
+    display: none;
+  }
+  .bi__img,
+  .bi__media picture {
+    opacity: 1;
+  }
+  .bi__roll {
+    height: auto;
+    display: grid;
+    gap: 6px;
+  }
+  .bi__name,
+  .bi__line {
+    grid-area: auto;
+    transform: none;
+    opacity: 1;
+  }
+  .bi__name {
+    font-size: 2.5rem;
+  }
+  .bi__line {
+    font-size: 1.125rem;
+    color: var(--grey-2);
+  }
+  .bi__row:hover .bi__name,
+  .bi__row:focus-visible .bi__name {
+    transform: none;
+    opacity: 1;
+  }
+  .bi__services {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bi__media,
+  .bi__name,
+  .bi__line {
+    transition: none;
+  }
+}
+
+/* ---------- Casefilter ---------- */
+.cf__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cf__chip {
+  border: 1px solid var(--line);
+}
+
+/* ---------- Branchehero ---------- */
+.bp__hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  margin: 0 var(--inset);
+  padding: calc(var(--nav-h) + var(--space-5)) 0 clamp(32px, 5vw, 72px);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius) var(--radius);
+  isolation: isolate;
+  background: #1A0508;
+}
+
+.bp__media,
+.bp__media picture {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.bp__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bp__glow {
+  z-index: -2;
+}
+
+.bp__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(11 11 11 / 0.8) 0%, rgb(11 11 11 / 0.35) 55%, transparent 85%),
+    linear-gradient(0deg, rgb(11 11 11 / 0.8) 0%, transparent 55%);
+}
+
+.bp__text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.bp__text .lbl {
+  color: var(--white);
+}
+
+.bp__h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.75rem, 1.4rem + 4.4vw, 6.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.bp__sub {
+  max-width: 52ch;
+}
+
+/* Herkenning */
+.bp__statements {
+  display: grid;
+  gap: clamp(40px, 6vw, 96px);
+  margin: 0 auto;
+  list-style: none;
+}
+
+.bp__statements li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.bp__statements .lbl {
+  color: var(--muted);
+}
+
+.bp__statement {
+  max-width: 24ch;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 4rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Waarom wij hier */
+.bp__why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--inset);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp__why li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.bp__why .lbl {
+  color: var(--muted);
+}
+
+.bp__why p {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+/* Andere branches */
+.bp__others {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--section);
+}
+
+.bp__others .lbl {
+  color: var(--grey);
+}
+
+.bp__others ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp__other {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.bp__other:hover,
+.bp__other:focus-visible {
+  color: var(--green);
+  text-decoration-color: var(--green);
+}
+
+@media (max-width: 900px) {
+  .bp__why {
+    grid-template-columns: 1fr;
+  }
+  .bp__statements li {
+    grid-template-columns: 2.5rem 1fr;
+  }
+}
+
+/* ---------- Dienstpagina ---------- */
+.dn__intro {
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.dn__short {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dn__short-h {
+  margin: 0;
+  padding: var(--space-2) 0;
+  color: var(--grey);
+}
+
+.dn__short div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.dn__short dt {
+  color: var(--grey);
+}
+
+.dn__short dd {
+  margin: 0;
+}
+
+.dn__hero {
+  aspect-ratio: 21 / 9;
+}
+
+.dn__hero video,
+.dn__hero picture,
+.dn__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dn__price {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+  font-weight: 300;
+}
+
+.dn__case {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+}
+
+.dn__crumbs {
+  padding-block: var(--space-4) 0;
+  color: var(--grey);
+  font-size: 0.875rem;
+}
+
+.dn__crumbs a:hover {
+  color: var(--green);
+}
+
+@media (max-width: 767px) {
+  .dn__hero {
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -1,117 +1,174 @@
-import { useLayoutEffect, useRef } from 'react';
-import { ApertureLink } from '../components/Aperture.jsx';
-import { Picture } from '../components/Media.jsx';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import Btn from '../components/Btn.jsx';
+import JsonLd from '../components/JsonLd.jsx';
 import Head2 from '../components/clean/Head2.jsx';
-import Services from '../components/clean/Services.jsx';
-import Sectors from '../components/clean/Sectors.jsx';
 import Goals from '../components/clean/Goals.jsx';
 import Together from '../components/clean/Together.jsx';
-import Work from '../components/clean/Work.jsx';
 import Faq from '../components/clean/Faq.jsx';
-import Icon from '../components/clean/Icon.jsx';
-import { DIENSTEN } from '../content/diensten.js';
-import { SECTORS } from '../content/home.js';
-import { BRANCHES } from '../content/branches.js';
+import IndexList from '../components/blocks/IndexList.jsx';
+import Unpacked from '../components/blocks/Unpacked.jsx';
+import WordReveal from '../components/blocks/WordReveal.jsx';
+import BrancheIndex from '../components/blocks/BrancheIndex.jsx';
+import CasesFilter from '../components/blocks/CasesFilter.jsx';
+import { CHAPTERS, MONTHLY_ROWS, SERVICES, SERVICES_FAQ, serviceHref } from '../data/services.ts';
+import { SECTORS_PAGE } from '../data/sectors.ts';
+import { SECTORS as SECTOR_COPY, CLOSING } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
+import { filled } from '../data/cases.ts';
+import { breadcrumb, faqPage } from '../lib/schema.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
+import { scrollToElement } from '../lib/scroll.js';
 import { gsap } from '../lib/motion.js';
-import { revealHeads, riseIn } from '../motion/clean.js';
+import { revealHeads } from '../motion/clean.js';
 import '../styles/clean.css';
+import '../styles/blocks.css';
 
-function useReveal(ref) {
+function useHeads(ref) {
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      revealHeads(ref.current);
-      riseIn('.ov__card', '.ov__grid');
-    }, ref);
+    const ctx = gsap.context(() => revealHeads(ref.current), ref);
     return () => ctx.revert();
   }, [ref]);
 }
 
+// Ankers binnen de pagina (bijvoorbeeld /diensten#samenwerken vanuit 03 Vullen).
+function useHashScroll() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = setTimeout(() => scrollToElement(document.querySelector(hash)), 150);
+    return () => clearTimeout(id);
+  }, [hash]);
+}
+
+/** Eén hoofdstuk van de methode: links sticky het hoofdstuk, rechts de diensten als indexrijen. */
+function Chapter({ ch }) {
+  const list = ch.id === 'vullen' ? MONTHLY_ROWS : SERVICES.filter((s) => s.chapter === ch.id);
+  const rows = list.map((s, i) => ({ key: s.slug, no: `${ch.no}.${i + 1}`, name: s.name, promise: s.promise, price: s.price, href: s.href ?? serviceHref(s), media: s.media }));
+  return (
+    <section className="ch-section on-cream chp" aria-labelledby={`chp-${ch.id}`}>
+      <div className="container chp__grid">
+        <div className="chp__side">
+          <p className="lbl">{ch.no}</p>
+          <h2 id={`chp-${ch.id}`} className="chp__name">
+            {ch.name}
+          </h2>
+          <p className="chp__line">{ch.line}</p>
+        </div>
+        <IndexList rows={rows} className="ix--cream" />
+      </div>
+    </section>
+  );
+}
+
 /*
- * /diensten: alles wat XPSR doet op één pagina. Kop, de grote zin met links (zoals op de homepage), de
- * dienstpagina's als kaarten, "Ik wil ...", samenwerken. Bestaande copy, niets nieuws verzonnen.
+ * /diensten: hero, de drie hoofdstukken van de methode (Vastleggen, Verspreiden, Vullen) met tussen 01 en 02
+ * "Eén draaidag, uitgepakt", daarna de doelkiezer, samenwerken (met de packs) en de vragen.
  */
 export function DienstenPage() {
   const root = useRef(null);
-  usePageTitle('Diensten', 'Video, fotografie, drone, social content, social media beheer, advertenties en vacaturecampagnes. Zelf gemaakt en gemeten door XPSR.');
-  useReveal(root);
+  usePageTitle(null, 'Diensten van XPSR: video, fotografie, drone, AI-productbeelden, social media, advertenties en vacaturecampagnes. Bedacht, gemaakt en verspreid door dezelfde mensen.', {
+    fullTitle: 'Diensten: video, fotografie, social media en advertenties | XPSR',
+  });
+  useHeads(root);
+  useHashScroll();
+  const faq = SERVICES_FAQ.filter((f) => filled(f.q) && filled(f.a));
 
   return (
     <div ref={root}>
+      <JsonLd data={breadcrumb([{ name: 'Diensten', path: '/diensten' }])} />
+      <JsonLd data={faqPage(faq)} />
       <header className="ch-section ch-page-head">
         <div className="container ch-split">
           <div>
             <p className="lbl ch-eyebrow">Diensten</p>
-            <Head2 as="h1" lines={['Wat we doen.', 'Vastleggen. Verspreiden. Vullen.']} />
+            <Head2 as="h1" lines={['Mooi maken is de helft.', 'De andere helft doen we ook.']} />
           </div>
           <div className="ch-about__side">
-            <p className="ch-body">{CTA_PRIMARY.microcopy}</p>
+            <p className="ch-body">
+              Video, fotografie, drone en AI-productbeelden. Daarna social media, advertenties en vacaturecampagnes. Bedacht, gemaakt en verspreid door dezelfde mensen.
+            </p>
             <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
           </div>
         </div>
       </header>
 
-      <section className="ch-section" aria-label="Diensten">
-        <ul className="container ov__grid">
-          {DIENSTEN.map((d) => (
-            <li key={d.slug}>
-              <ApertureLink to={`/diensten/${d.slug}`} className="ov__card">
-                <span className="ov__media">
-                  <Picture name={d.image} alt="" sizes="(min-width: 900px) 30vw, 90vw" />
-                </span>
-                <span className="lbl ov__label">{d.name}</span>
-                <span className="ov__title">{d.h1}</span>
-                <span className="ov__go">
-                  Bekijk {d.name.toLowerCase()}
-                  <Icon name="arrow" />
-                </span>
-              </ApertureLink>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Chapter ch={CHAPTERS[0]} />
+      <Unpacked />
+      <Chapter ch={CHAPTERS[1]} />
+      <Chapter ch={CHAPTERS[2]} />
 
-      <Services />
-      <Goals />
+      <Goals intro="Weet je niet wat je nodig hebt?" />
       <Together />
+
+      <section className="ch-section ch-faq on-cream" aria-labelledby="dv-faq">
+        <div className="container ch-split">
+          <h2 id="dv-faq" className="head2">
+            <span className="head2__a">Vragen over onze diensten.</span>
+          </h2>
+          <div className="ch-faq__list">
+            {faq.map((f) => (
+              <details key={f.q} className="ch-faq__item">
+                <summary>
+                  {f.q}
+                  <span className="ch-plus" aria-hidden="true" />
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
 /*
- * /branches: de zes sectoren op één pagina. Kop, de sectorkolommen (met link naar elke branchepagina), het werk
- * (cases uit de gekozen sector bovenaan) en de vragen.
+ * /branches: hero, de branche-index, een statement dat woord voor woord oplicht, cases met filterchips,
+ * "Staat jouw branche er niet tussen?" en de vragen.
  */
 export function BranchesPage() {
   const root = useRef(null);
-  usePageTitle('Branches', 'Industrie, bouw, horeca, events, zorg en retail: XPSR maakt content en marketing voor elke sector. Vanuit Harderwijk, door heel Nederland.');
-  useReveal(root);
+  usePageTitle(null, 'Industrie, bouw, horeca, events, zorg en retail: XPSR maakt video, foto en content per sector. Vanuit Harderwijk, door heel Nederland.', {
+    fullTitle: 'Branches: video en content per sector | XPSR',
+  });
+  useHeads(root);
+  const missing = SECTORS_PAGE.missing.lines.filter(filled);
 
   return (
     <div ref={root}>
+      <JsonLd data={breadcrumb([{ name: 'Branches', path: '/branches' }])} />
       <header className="ch-section ch-page-head">
-        <div className="container ch-split">
-          <div>
-            <p className="lbl ch-eyebrow">Branches</p>
-            <Head2 as="h1" lines={SECTORS.head} />
-          </div>
-          <div className="ch-about__side">
-            <ul className="ov__list">
-              {BRANCHES.map((b) => (
-                <li key={b.slug}>
-                  <ApertureLink to={`/branche/${b.slug}`} className="ch-link">
-                    {b.name}
-                  </ApertureLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="container">
+          <p className="lbl ch-eyebrow">Branches</p>
+          <Head2 as="h1" lines={SECTOR_COPY.head} />
         </div>
       </header>
-      <Sectors showHead={false} />
-      <Work />
+
+      <BrancheIndex />
+
+      <section className="ch-section on-cream" aria-label="Statement">
+        <div className="container">
+          <WordReveal text={SECTORS_PAGE.statement} className="bs__statement" />
+        </div>
+      </section>
+
+      <CasesFilter />
+
+      <section className="ch-section" aria-labelledby="bs-missing">
+        <div className="container ch-split">
+          <h2 id="bs-missing" className="head2">
+            <span className="head2__a">{SECTORS_PAGE.missing.head}</span>
+          </h2>
+          <div className="ch-about__side">
+            <p className="ch-body">{missing.join(' ')}</p>
+            <Btn href={CLOSING.call.href} variant="secondary">
+              {CLOSING.call.label}
+            </Btn>
+          </div>
+        </div>
+      </section>
+
       <Faq />
     </div>
   );

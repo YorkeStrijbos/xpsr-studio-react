@@ -10,8 +10,8 @@ import { spawn } from 'node:child_process';
 import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { CASES } from '../src/data/cases.ts';
-import { BRANCHES } from '../src/content/branches.js';
-import { DIENSTEN, HARDERWIJK } from '../src/content/diensten.js';
+import { SECTORS_DATA } from '../src/data/sectors.ts';
+import { PAGES, HARDERWIJK } from '../src/data/services.ts';
 import { SITE_URL } from '../src/config/site.js';
 
 const BASE = process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/';
@@ -27,8 +27,8 @@ const ROUTES = [
   '/contact',
   '/diensten',
   '/branches',
-  ...BRANCHES.map((b) => `/branche/${b.slug}`),
-  ...DIENSTEN.map((d) => `/diensten/${d.slug}`),
+  ...SECTORS_DATA.map((b) => `/branches/${b.slug}`),
+  ...PAGES.map((d) => `/diensten/${d.slug}`),
   `/${HARDERWIJK.slug}`,
   '/',
 ];
@@ -82,6 +82,14 @@ ${ROUTES.map((r) => `  <url><loc>${SITE_URL}${r === '/' ? '/' : r}</loc><lastmod
 </urlset>
 `;
 await writeFile('dist/sitemap.xml', sitemap);
+
+// Oude adressen /branche/:slug: een statische doorverwijzing naar /branches/:slug (ook zonder JavaScript).
+for (const b of SECTORS_DATA) {
+  const to = `${BASE}branches/${b.slug}/`;
+  const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Doorverwijzing</title><link rel="canonical" href="${SITE_URL}/branches/${b.slug}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head><body><a href="${to}">Ga naar ${b.name}</a></body></html>`;
+  await mkdir(`dist/branche/${b.slug}`, { recursive: true });
+  await writeFile(`dist/branche/${b.slug}/index.html`, html);
+}
 if (errors.length) {
   console.error('Fouten tijdens prerenderen:', errors);
   process.exit(1);

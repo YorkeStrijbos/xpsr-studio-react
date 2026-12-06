@@ -4,12 +4,12 @@ import { Picture } from '../Media.jsx';
 import Head2 from './Head2.jsx';
 import Icon from './Icon.jsx';
 import { SECTORS as T } from '../../content/home.js';
-import { BRANCHES } from '../../content/branches.js';
+import { SECTORS_DATA as BRANCHES } from '../../data/sectors.ts';
 import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
 // Beeld alleen als er voor alle zes een still is; anders voor alle zes een lijnicoon (TODO XPSR: stills Zorg en Retail).
-const ALL_STILLS = BRANCHES.every((b) => b.image);
+const ALL_STILLS = BRANCHES.every((b) => b.media.still);
 
 /*
  * Voor wie we werken: zes kolommen met haarlijnen ertussen (mobiel twee per rij). Per kolom beeld of icoon,
@@ -34,7 +34,7 @@ export default function Sectors({ showHead = true }) {
             <li key={b.slug} className="ch-sector">
               {ALL_STILLS ? (
                 <div className="ch-sector__img">
-                  <Picture name={b.image} alt="" sizes="(min-width: 900px) 15vw, 45vw" />
+                  <Picture name={b.media.still} alt={b.media.alt} sizes="(min-width: 900px) 15vw, 45vw" />
                 </div>
               ) : (
                 <span className="ch-row__icon ch-sector__icon">
@@ -45,7 +45,7 @@ export default function Sectors({ showHead = true }) {
                 {i + 1} {b.name}
               </span>
               <p className="ch-sector__line">{b.card}</p>
-              <ApertureLink to={`/branche/${b.slug}`} className="ch-sector__go">
+              <ApertureLink to={`/branches/${b.slug}`} className="ch-sector__go">
                 {T.more} {b.name}
                 <Icon name="arrow" />
               </ApertureLink>

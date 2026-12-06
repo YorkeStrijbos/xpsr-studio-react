@@ -5,7 +5,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 
 ## Positionering
 - XPSR is een **content- en marketingbureau voor alle branches**: het bedenkt, maakt, verspreidt en meet (strategie, film, foto, social, advertenties).
-- Industrie, **VCA en drone** zijn troeven, maar horen op `/branche/industrie` en `/branche/bouw` (`src/content/branches.js`, veld `onSite`). Op de homepage staat VCA bij Industrie, in FAQ 7, in de regel onder Over XPSR en in de USP's onder de cijfers (op verzoek, 6 december).
+- Industrie, **VCA en drone** zijn troeven, maar horen op `/branches/industrie` en `/branches/bouw` (`src/data/sectors.ts`, veld `why`). Op de homepage staat VCA bij Industrie, in FAQ 7, in de regel onder Over XPSR en in de USP's onder de cijfers (op verzoek, 6 december).
 - "Draaidag" is geen knop of kop; op de homepage alleen in de rij Social content en in FAQ 6.
 
 ## Primaire CTA
@@ -60,8 +60,17 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Geen verzonnen cijfers, resultaten, quotes of prijzen. `[IN TE VULLEN]` en andere `[...]`-velden worden nooit getoond (`filled()` in `src/data/cases.js`).
 - Ontbreekt beeld: geen leeg kader; element verbergen.
 
-## Menu
+## Menu en routes
 - Elke link in het menu is een eigen pagina: /diensten en /branches (`pages/Overview.jsx`), /cases, /over-ons, /contact. Geen ankers naar de homepage.
+- Dienstpagina's: /diensten/:slug (`pages/Dienst.jsx`). Branchepagina's: /branches/:slug (`pages/Branche.jsx`). Het oude /branche/:slug stuurt door (in de app en als statische pagina na de prerender).
+
+## Diensten en branches (één bron)
+- `src/data/services.ts`: alle diensten (hoofdstuk, belofte, prijs, media, SEO, intro, wat je krijgt, in het kort, combineer met, afsluiter), de hoofdstukken, "Eén draaidag, uitgepakt", de tijdlijn en de vragen van /diensten.
+- `src/data/sectors.ts`: alle branches (hero-zin = H1 op de branchepagina én in de hero van de homepage, sub, stellingen, diensten in volgorde = de matrix, een regel per dienst, waarom wij, vragen, afsluiter).
+- Homepage-zin, homepage-kolommen, overzichtspagina's, detailpagina's, footer, sitemap en JSON-LD lezen hieruit.
+- Een bezoek aan /branches/:slug zet de sector (zelfde localStorage-key als de keuze in de hero); de knop daar draagt ?sector= mee en het formulier vult de branche in.
+- Blokken in `src/components/blocks/`: IndexList (indexrijen met cursor-preview), Unpacked, Process, WordReveal, CaseCard, CasesFilter, BrancheIndex, Closing.
+- Per pagina hooguit één homepage-sectie hergebruiken; mono-labels minimaal 12px.
 
 ## SEO
 - Prerendering: `npm run build:seo` (vite build + `scripts/prerender.mjs`) zet elke route als statische HTML in `dist/`, plus `sitemap.xml`. `npm run deploy` doet dit ook. Nieuwe route? Voeg hem toe aan de lijst in het prerender-script. AI-crawlers voeren geen JavaScript uit.
@@ -76,4 +85,5 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - `node scripts/check-round.mjs`: verboden woorden, gedachtestreepjes, H1/title/description/canonical per pagina, JSON-LD, links en preview in "Wat we doen", doel-tabs.
 - `node scripts/check-manifest.mjs`: manifest per stelling (screenshots en contrast).
 - `node scripts/check-cijfers.mjs`: cijferrij onder de hero (voor, tijdens, na; vaste breedte; reduced motion).
+- `node scripts/check-pages.mjs`: dienst- en branchepagina's (screenshots, hover, H1, sector, reduced motion).
 - `node scripts/check-groen.mjs`: groen alleen op klikbaar, sectorlogica, showreel (demo), "Ik wil ...", cases, formulier, /voor/, verdwenen zinnen.

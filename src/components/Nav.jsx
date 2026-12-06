@@ -17,8 +17,8 @@ const LINKS = [
   { to: '/over-ons', label: 'Over ons' },
   { to: '/contact', label: 'Contact' },
 ];
-// Actief op de pagina zelf en op de onderliggende pagina's (/diensten/..., /branche/...).
-const isActive = (to, pathname) => pathname.startsWith(to) || (to === '/branches' && pathname.startsWith('/branche/'));
+// Actief op de pagina zelf en op de onderliggende pagina's (/diensten/..., /branches/...).
+const isActive = (to, pathname) => pathname.startsWith(to);
 
 export function Wordmark() {
   return (

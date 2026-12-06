@@ -10,6 +10,7 @@ import { gsap, prefersReducedMotion } from '../../lib/motion.js';
 import { riseIn } from '../../motion/clean.js';
 
 const LAST = 'xpsr-doel'; // laatste keuze, voor het formulier
+const GoalTitle = ({ as: Tag, ...rest }) => <Tag {...rest} />;
 
 /*
  * Kies je doel. De kop is een zin met een keuzemenu: "Ik wil [meer sollicitaties ▾]." (listbox, toetsenbord,
@@ -17,7 +18,7 @@ const LAST = 'xpsr-doel'; // laatste keuze, voor het formulier
  * Het paneel: clip of alleen het verloop, stelling, alinea, "Dit zit erin", "Past bij", de primaire knop met
  * ?doel=..., en knoppen voor vorige en volgende. De volgorde van de doelen hangt af van de gekozen sector.
  */
-export default function Goals() {
+export default function Goals({ intro }) {
   const root = useRef(null);
   const { sector } = useSector();
   const goals = goalsFor(sector);
@@ -61,16 +62,22 @@ export default function Goals() {
   const step = (d) => pick(goals[(i + d + goals.length) % goals.length].id);
 
   return (
-    <section ref={root} id="doel" className="ch-section gl" aria-labelledby="gl-title" onPointerDown={() => setTouched(true)} onFocusCapture={() => setTouched(true)}>
+    <section ref={root} id="doel" className="ch-section gl" aria-labelledby={intro ? 'gl-intro' : 'gl-title'} onPointerDown={() => setTouched(true)} onFocusCapture={() => setTouched(true)}>
       <div className="container gl__head">
-        <h2 id="gl-title" className="head2 gl__title">
+        {/* Met intro (bijvoorbeeld op /diensten) is dat de kop en wordt de zin eronder een H3. */}
+        {intro && (
+          <h2 id="gl-intro" className="head2 gl__intro">
+            <span className="head2__a">{intro}</span>
+          </h2>
+        )}
+        <GoalTitle as={intro ? 'h3' : 'h2'} id="gl-title" className="head2 gl__title">
           <span className="head2__a">
             {T.before}{' '}
             <Picker value={g.id} options={goals.map((x) => ({ key: x.id, label: x.phrase }))} onChange={pick} onInteract={() => setTouched(true)} label="Kies je doel" />
             .
           </span>
           <span className="head2__b">{T.sub}</span>
-        </h2>
+        </GoalTitle>
       </div>
 
       <div className="ch-card gl__stage" data-cursor={g.media?.type === 'motion' ? 'kijk' : undefined}>

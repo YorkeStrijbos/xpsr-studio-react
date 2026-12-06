@@ -9,7 +9,7 @@ import Cases from './pages/Cases.jsx';
 import CaseDetail from './pages/CaseDetail.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
-import Branche from './pages/Branche.jsx';
+import Branche, { BrancheRedirect } from './pages/Branche.jsx';
 import Dienst, { Harderwijk } from './pages/Dienst.jsx';
 import Prospect from './pages/Prospect.jsx';
 import { BranchesPage, DienstenPage } from './pages/Overview.jsx';
@@ -36,7 +36,8 @@ export default function App() {
             <Route path="/cases/:slug" element={<CaseDetail />} />
             <Route path="/over-ons" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/branche/:slug" element={<Branche />} />
+            <Route path="/branches/:slug" element={<Branche />} />
+            <Route path="/branche/:slug" element={<BrancheRedirect />} />
             <Route path="/diensten" element={<DienstenPage />} />
             <Route path="/diensten/:slug" element={<Dienst />} />
             <Route path="/branches" element={<BranchesPage />} />

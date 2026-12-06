@@ -5,7 +5,8 @@ import { ApertureLink } from './Aperture.jsx';
 import { CONTACT } from '../data/site.js';
 import { CLOSING, FOOTER } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
-import { BRANCHES } from '../content/branches.js';
+import { SECTORS_DATA } from '../data/sectors.ts';
+import { PAGES } from '../data/services.ts';
 import { filled } from '../data/cases.ts';
 import FluidGlow from './FluidGlow.jsx';
 import '../styles/footer.css';
@@ -77,9 +78,9 @@ export default function Footer() {
             <div>
               <p className="lbl">Diensten</p>
               <ul>
-                {FOOTER.services.map((s) => (
-                  <li key={s.label}>
-                    <ApertureLink to={s.to}>{s.label}</ApertureLink>
+                {PAGES.map((s) => (
+                  <li key={s.slug}>
+                    <ApertureLink to={`/diensten/${s.slug}`}>{s.name}</ApertureLink>
                   </li>
                 ))}
               </ul>
@@ -87,9 +88,9 @@ export default function Footer() {
             <div>
               <p className="lbl">Branches</p>
               <ul>
-                {BRANCHES.map((b) => (
+                {SECTORS_DATA.map((b) => (
                   <li key={b.slug}>
-                    <ApertureLink to={`/branche/${b.slug}`}>{b.name}</ApertureLink>
+                    <ApertureLink to={`/branches/${b.slug}`}>{b.name}</ApertureLink>
                   </li>
                 ))}
               </ul>

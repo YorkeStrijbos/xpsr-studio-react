@@ -12,7 +12,7 @@ const THANKS_AFTER = 'Yorke of Liam neemt binnen [IN TE VULLEN] contact met je o
 
 /*
  * Contentscan-aanvraag in drie stappen met een groene voortgangsbalk. Doel en sector zijn vooraf ingevuld
- * (?doel=, de laatste keuze bij "Kies je doel", de gekozen sector). Versturen gaat via de bestaande methode:
+ * (?doel=, de laatste keuze bij "Kies je doel", ?sector= of de gekozen sector). Versturen gaat via de bestaande methode:
  * het mailprogramma opent met een kant-en-klare mail (mailto). Geen externe dienst, geen opslag.
  */
 export default function ScanForm() {
@@ -131,7 +131,7 @@ export default function ScanForm() {
         </label>
         <label className="contact__field">
           <span className="label">Sector</span>
-          <select name="sector" defaultValue={sector}>
+          <select name="sector" defaultValue={SECTORS.some((s) => s.key === params.get('sector')) ? params.get('sector') : sector}>
             {SECTORS.map((s) => (
               <option key={s.key} value={s.key}>
                 {s.label}
