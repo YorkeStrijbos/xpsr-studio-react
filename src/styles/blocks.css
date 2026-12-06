@@ -521,6 +521,7 @@
 }
 
 .bi__services {
+  max-width: 24ch; /* smal houden: de naam en hero-zin links moeten op één regel passen */
   color: var(--grey);
   font-size: 0.9375rem;
   text-align: right;
@@ -840,4 +841,148 @@
   .dn__hero {
     aspect-ratio: 4 / 3;
   }
+}
+
+/* Branche zonder beeld: een verloop uit het lichtpalet met korrel, op de plek van de video (zelfde sluiter en
+   overlay). Per rij een iets andere stand. */
+.bi__fallback {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background: radial-gradient(70% 120% at 20% 100%, #E4572E 0%, #5E0B14 45%, #1A0508 100%);
+}
+
+.bi__fallback--1 {
+  background: radial-gradient(60% 140% at 80% 0%, #E4572E 0%, #5E0B14 50%, #1A0508 100%);
+}
+
+.bi__fallback--2 {
+  background: linear-gradient(110deg, #1A0508 10%, #5E0B14 55%, #E4572E 120%);
+}
+
+@media (max-width: 767px) {
+  .bi__fallback {
+    position: absolute;
+  }
+}
+
+/* ---------- Titelkaart (case zonder beeld) ---------- */
+.tc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: var(--space-1);
+  padding: clamp(18px, 2.4vw, 32px);
+  overflow: hidden;
+  color: var(--white);
+}
+
+.tc__label {
+  position: relative;
+  z-index: 2;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.tc__name {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.ch-case--small .tc__name {
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+}
+
+/* ---------- Werk: filter, groot en klein ---------- */
+.cf__chips {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 var(--space-4);
+}
+
+.cf__count {
+  margin-left: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.cf__small {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px) var(--col-gap);
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-case--small .ch-case__media {
+  aspect-ratio: 16 / 10;
+}
+
+.ch-case--small .ch-case__lead {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  line-height: 1.25;
+}
+
+.ch-case--big .ch-case__media {
+  aspect-ratio: 16 / 10;
+}
+
+/* Filterwissel: kaarten faden in met 8px verschuiving. */
+.cf__grid.is-swapping .ch-case {
+  animation: cf-in 0.25s var(--ease-reveal) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 30ms);
+}
+
+@keyframes cf-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.cf__more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 900px) {
+  .cf__small {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Chips horizontaal scrollbaar, met een fade aan de rand. */
+  .cf__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 48px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 48px), transparent 100%);
+  }
+  .cf__chip {
+    flex: none;
+  }
+  .cf__small {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf__grid.is-swapping .ch-case {
+    animation: none;
+  }
+}
+
+.bp__all {
+  margin: var(--space-4) 0 0;
 }

@@ -1,19 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { SECTORS_DATA } from '../data/sectors.ts';
 
 /*
  * Sector: de site past zich aan aan wie er kijkt. Bepaalt het label en de H1 in de hero, de actieve reel-chip,
  * de volgorde van de doelen en van de cases. Bron, in volgorde: ?sector= in de URL, een bezoek aan /branche/:slug
  * (via setSector), localStorage, anders "alle". De HTML zonder JavaScript (prerender) is altijd "alle".
  */
-export const SECTORS = [
-  { key: 'alle', label: 'Alle sectoren' },
-  { key: 'horeca', label: 'Horeca' },
-  { key: 'industrie', label: 'Industrie' },
-  { key: 'bouw', label: 'Bouw' },
-  { key: 'events', label: 'Events' },
-  { key: 'zorg', label: 'Zorg' },
-  { key: 'retail', label: 'Retail' },
-];
+// Alle branches uit src/data/sectors.ts (korte naam), met "Alle sectoren" vooraan.
+export const SECTORS = [{ key: 'alle', label: 'Alle sectoren' }, ...SECTORS_DATA.map((s) => ({ key: s.slug, label: s.shortName }))];
 const KEY = 'xpsr-sector';
 const valid = (k) => SECTORS.some((s) => s.key === k);
 

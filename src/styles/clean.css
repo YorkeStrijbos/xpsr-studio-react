@@ -2156,3 +2156,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+.ch-sectors__all {
+  margin: var(--space-4) 0 0;
+}
+
+/* /cases: ruimte onder het menu voor de werk-sectie. */
+.ch-page-top {
+  height: calc(var(--nav-h) + var(--space-3));
+}

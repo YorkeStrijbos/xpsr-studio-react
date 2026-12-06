@@ -14,6 +14,7 @@ import { SECTORS_DATA, getSector } from '../data/sectors.ts';
 import { getService, serviceHref } from '../data/services.ts';
 import { PUBLISHED, filled } from '../data/cases.ts';
 import { CTA_PRIMARY } from '../config/cta.js';
+import { FAQ } from '../content/home.js';
 import { useSector } from '../lib/sector.jsx';
 import { breadcrumb, faqPage, service as serviceLd } from '../lib/schema.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
@@ -32,9 +33,11 @@ export function BranchePage({ s }) {
   const href = `${CTA_PRIMARY.href}&sector=${s.slug}`;
   const path = `/branches/${s.slug}`;
   const services = s.services.map(getService).filter(Boolean);
-  const cases = PUBLISHED.filter((c) => c.sector === s.slug);
+  // Bewijs: maximaal vier cases van deze branche, echte eerst (PUBLISHED is al zo gesorteerd).
+  const cases = PUBLISHED.filter((c) => c.sector === s.slug).slice(0, 4);
   const why = s.why.filter((w) => filled(w.text) && filled(w.label));
-  const faq = s.faq.filter((f) => filled(f.q) && filled(f.a));
+  // Vragen: die van de branche; tot er branchevragen zijn de algemene vragen.
+  const faq = (s.faq.length ? s.faq : FAQ.items).filter((f) => filled(f.q) && filled(f.a));
   const others = SECTORS_DATA.filter((x) => x.slug !== s.slug);
   usePageTitle(null, s.seo.description, { fullTitle: s.seo.title, ...(s.media.still ? { image: getStill(s.media.still).jpg } : {}) });
 
@@ -108,6 +111,11 @@ export function BranchePage({ s }) {
                 <CaseCard key={c.slug} c={c} />
               ))}
             </ul>
+            <p className="bp__all">
+              <ApertureLink to={`/cases?branche=${s.slug}`} className="ch-link">
+                Alle projecten in {s.shortName.toLowerCase()}
+              </ApertureLink>
+            </p>
           </div>
         </section>
       )}

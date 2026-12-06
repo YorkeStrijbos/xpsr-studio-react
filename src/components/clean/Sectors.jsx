@@ -4,16 +4,18 @@ import { Picture } from '../Media.jsx';
 import Head2 from './Head2.jsx';
 import Icon from './Icon.jsx';
 import { SECTORS as T } from '../../content/home.js';
-import { SECTORS_DATA as BRANCHES } from '../../data/sectors.ts';
+import { FEATURED_SECTORS as BRANCHES, countWord, countWordCap } from '../../data/sectors.ts';
 import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
-// Beeld alleen als er voor alle zes een still is; anders voor alle zes een lijnicoon (TODO XPSR: stills Zorg en Retail).
+// De zes uitgelichte branches (featured). Beeld alleen als er voor alle zes een still is; anders lijniconen.
+// TODO XPSR: stills voor Zorg en Retail.
 const ALL_STILLS = BRANCHES.every((b) => b.media.still);
 
 /*
- * Voor wie we werken: zes kolommen met haarlijnen ertussen (mobiel twee per rij). Per kolom beeld of icoon,
- * een genummerd label, één zin en een link naar de branchepagina. Crème.
+ * Voor wie we werken: de zes uitgelichte branches in kolommen met haarlijnen (mobiel twee per rij). Per kolom
+ * beeld of icoon, een genummerd label, één zin en een link naar de branchepagina. Daaronder de link naar alle
+ * branches. Crème.
  */
 export default function Sectors({ showHead = true }) {
   const root = useRef(null);
@@ -28,7 +30,7 @@ export default function Sectors({ showHead = true }) {
   return (
     <section ref={root} id="branches" className="ch-section ch-sectors-wrap on-cream" aria-labelledby={showHead ? 'se-title' : undefined} aria-label={showHead ? undefined : 'Sectoren'}>
       <div className="container">
-        {showHead && <Head2 id="se-title" lines={T.head} />}
+        {showHead && <Head2 id="se-title" lines={[T.head[0], T.head[1].replace('[AANTAL]', countWordCap())]} />}
         <ol className="ch-sectors">
           {BRANCHES.map((b, i) => (
             <li key={b.slug} className="ch-sector">
@@ -52,6 +54,11 @@ export default function Sectors({ showHead = true }) {
             </li>
           ))}
         </ol>
+        <p className="ch-sectors__all">
+          <ApertureLink to="/branches" className="ch-sector__go">
+            {T.all.replace('[aantal]', countWord())} ↗
+          </ApertureLink>
+        </p>
       </div>
     </section>
   );

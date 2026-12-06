@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ApertureLink } from '../Aperture.jsx';
 import FluidGlow from '../FluidGlow.jsx';
 import Icon from './Icon.jsx';
+import { countWord } from '../../data/sectors.ts';
 import { PROOF } from '../../content/home.js';
 import { filled } from '../../data/cases.ts';
 import { prefersReducedMotion } from '../../lib/motion.js';
@@ -108,7 +109,7 @@ export default function Proof() {
               <span className="usp__icon" aria-hidden="true">
                 <Icon name={u.icon} />
               </span>
-              {u.text}
+              {u.text.replace('[AANTAL]', countWord())}
             </li>
           ))}
         </ul>

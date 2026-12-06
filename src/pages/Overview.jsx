@@ -12,7 +12,7 @@ import WordReveal from '../components/blocks/WordReveal.jsx';
 import BrancheIndex from '../components/blocks/BrancheIndex.jsx';
 import CasesFilter from '../components/blocks/CasesFilter.jsx';
 import { CHAPTERS, MONTHLY_ROWS, SERVICES, SERVICES_FAQ, serviceHref } from '../data/services.ts';
-import { SECTORS_PAGE } from '../data/sectors.ts';
+import { SECTORS_PAGE, countWordCap } from '../data/sectors.ts';
 import { SECTORS as SECTOR_COPY, CLOSING } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { filled } from '../data/cases.ts';
@@ -129,7 +129,7 @@ export function DienstenPage() {
  */
 export function BranchesPage() {
   const root = useRef(null);
-  usePageTitle(null, 'Industrie, bouw, horeca, events, zorg en retail: XPSR maakt video, foto en content per sector. Vanuit Harderwijk, door heel Nederland.', {
+  usePageTitle(null, 'Van industrie en logistiek tot horeca, recreatie en zakelijke dienstverlening: XPSR maakt video, foto en content per sector. Vanuit Harderwijk, door heel Nederland.', {
     fullTitle: 'Branches: video en content per sector | XPSR',
   });
   useHeads(root);
@@ -141,7 +141,7 @@ export function BranchesPage() {
       <header className="ch-section ch-page-head">
         <div className="container">
           <p className="lbl ch-eyebrow">Branches</p>
-          <Head2 as="h1" lines={SECTOR_COPY.head} />
+          <Head2 as="h1" lines={[SECTOR_COPY.head[0], SECTOR_COPY.head[1].replace('[AANTAL]', countWordCap())]} />
         </div>
       </header>
 

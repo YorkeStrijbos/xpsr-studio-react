@@ -1,26 +1,32 @@
 import { ApertureLink } from '../Aperture.jsx';
 import { LoopVideo, Picture } from '../Media.jsx';
-import { filled } from '../../data/cases.ts';
+import TitleCard from './TitleCard.jsx';
+import { filled, hasMedia } from '../../data/cases.ts';
 
-/** Resultaat eerst. Ontbreekt het, dan de aanpak; ontbreken beide, dan de huidige regel. */
+/** Resultaat eerst. Ontbreekt het, dan de aanpak; dan wat we deden (title); anders de klantnaam. */
 export function caseLead(c) {
-  if (filled(c.resultaat)) return { big: c.resultaat, small: filled(c.aanpak) ? c.aanpak : null };
+  if (filled(c.resultaat)) return { big: c.resultaat, small: filled(c.regel) ? c.regel : null };
   if (filled(c.aanpak)) return { big: c.aanpak, small: null };
   return { big: filled(c.regel) ? c.regel : c.klant, small: null };
 }
 
-/** Casekaart: beeld (loop of still), resultaat eerst, deliverables als labels, onderaan klant · sector · periode. */
-export default function CaseCard({ c, as: Tag = 'h3' }) {
+/**
+ * Casekaart: beeld (loop of still) of een titelkaart, resultaat eerst, diensten als labels, onderaan
+ * klant · branche. size: 'big' (16:10 groot, video speelt met pauzeknop) of 'small' (16:10, kleiner).
+ */
+export default function CaseCard({ c, as: Tag = 'h3', size = 'big', style }) {
   const lead = caseLead(c);
-  const tags = c.deliverables.filter(filled);
+  const tags = c.services.filter(filled);
   const meta = [c.klant, c.sectorLabel, c.periode].filter(filled);
   return (
-    <li className="ch-case">
-      <ApertureLink to={`/cases/${c.slug}`} className="ch-case__media" aria-label={`Bekijk de case ${c.client}`} data-cursor={c.heroMotion ? 'kijk' : undefined}>
-        {c.heroMotion ? (
+    <li className={`ch-case ch-case--${size}`} style={style}>
+      <ApertureLink to={`/cases/${c.slug}`} className="ch-case__media" aria-label={`Bekijk de case ${c.client}`} data-cursor={c.heroMotion && size === 'big' ? 'kijk' : 'bekijk'}>
+        {!hasMedia(c) ? (
+          <TitleCard c={c} />
+        ) : c.heroMotion && size === 'big' ? (
           <LoopVideo name={c.heroMotion} className="ch-case__img" label={c.client} />
         ) : (
-          <Picture name={c.cover.name} alt={c.cover.alt} sizes="(min-width: 768px) 48vw, 100vw" imgClassName="ch-case__img" />
+          <Picture name={(c.cover ?? c.gallery[0]).name} alt={(c.cover ?? c.gallery[0]).alt} sizes={size === 'big' ? '(min-width: 768px) 48vw, 100vw' : '(min-width: 768px) 32vw, 100vw'} imgClassName="ch-case__img" />
         )}
       </ApertureLink>
       <Tag className="ch-case__lead">{lead.big}</Tag>

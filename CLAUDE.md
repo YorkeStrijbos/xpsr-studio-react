@@ -25,7 +25,8 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - `PROOF.facts` in `content/home.js`: waarde, achtervoegsel, label en link naar het bewijs. Ze lopen op (1,8 s, easeOutExpo, 150 ms per kolom) zodra de rij voor 40% in beeld is. De eindwaarde staat altijd in de HTML (visueel verborgen span); alleen een aria-hidden span telt. Een cijfer met [IN TE VULLEN] wordt niet getoond.
 
 ## Databestanden
-- `src/data/cases.ts`: cases met klant, sector, resultaat, aanpak, deliverables, periode, kanalen, media, quote. Kaart en casepagina tonen het resultaat eerst; zonder resultaat de aanpak, zonder beide de regel.
+- `src/data/cases.ts`: cases met slug, client, sector, title, services, media, result en placeholder. Beeld alleen als het echt bij die klant hoort; zonder beeld een titelkaart (`blocks/TitleCard.jsx`). placeholder: true = tijdelijk beeld of tekst: noindex, niet in de sitemap, achteraan gesorteerd.
+- Werk-sectie (`blocks/CasesFilter.jsx`, op /branches en /cases): chips met aantal (?branche=), vier groot, daarna drie kolommen, "Toon meer" na tien kaarten.
 - `src/data/prospects.ts`: persoonlijke pagina's /voor/:slug (noindex, niet in de sitemap). Het voorbeeld werkt alleen in development.
 - Showreel: geen pin; de kaart groeit mee met de scroll tot zijn volle maat, met zwarte randen rondom.
 - `src/config/reels.js`: chips (starttijden in de hoofdreel), Social-feed en "Ruw vs. XPSR"-paren; zonder data verborgen. Met ?demo=1 in development voorbeelddata.
@@ -66,7 +67,8 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 
 ## Diensten en branches (één bron)
 - `src/data/services.ts`: alle diensten (hoofdstuk, belofte, prijs, media, SEO, intro, wat je krijgt, in het kort, combineer met, afsluiter), de hoofdstukken, "Eén draaidag, uitgepakt", de tijdlijn en de vragen van /diensten.
-- `src/data/sectors.ts`: alle branches (hero-zin = H1 op de branchepagina én in de hero van de homepage, sub, stellingen, diensten in volgorde = de matrix, een regel per dienst, waarom wij, vragen, afsluiter).
+- `src/data/sectors.ts`: twaalf branches (shortName voor de index en de sector-keuze, featured = op de homepage, hero-zin max 46 tekens = H1 op de branchepagina én in de hero van de homepage, sub, stellingen, diensten in volgorde = de matrix, een regel per dienst, waarom wij, vragen, afsluiter, media met placeholder-vlag). Zinnen die het aantal noemen rekenen het uit (`countWord`).
+- Branche-index (`blocks/BrancheIndex.jsx`): het hover-effect (sluiter, rollende naam, groene pijl, "Bekijk") niet aanpassen; controleer met `node scripts/bi-styles.mjs`. Video's laden pas bij de eerste hover of focus; zonder beeld een verloop uit het lichtpalet.
 - Homepage-zin, homepage-kolommen, overzichtspagina's, detailpagina's, footer, sitemap en JSON-LD lezen hieruit.
 - Een bezoek aan /branches/:slug zet de sector (zelfde localStorage-key als de keuze in de hero); de knop daar draagt ?sector= mee en het formulier vult de branche in.
 - Blokken in `src/components/blocks/`: IndexList (indexrijen met cursor-preview), Unpacked, Process, WordReveal, CaseCard, CasesFilter, BrancheIndex, Closing.
@@ -85,5 +87,6 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - `node scripts/check-round.mjs`: verboden woorden, gedachtestreepjes, H1/title/description/canonical per pagina, JSON-LD, links en preview in "Wat we doen", doel-tabs.
 - `node scripts/check-manifest.mjs`: manifest per stelling (screenshots en contrast).
 - `node scripts/check-cijfers.mjs`: cijferrij onder de hero (voor, tijdens, na; vaste breedte; reduced motion).
+- `node scripts/check-branches12.mjs`: branche-index en werk-sectie (screenshots 1440/1280/390, naam en hero-zin op één regel, geen video voor de hover, filter en Toon meer).
 - `node scripts/check-pages.mjs`: dienst- en branchepagina's (screenshots, hover, H1, sector, reduced motion).
 - `node scripts/check-groen.mjs`: groen alleen op klikbaar, sectorlogica, showreel (demo), "Ik wil ...", cases, formulier, /voor/, verdwenen zinnen.

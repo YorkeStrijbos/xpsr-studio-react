@@ -552,3 +552,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.next-case__media {
+  position: relative;
+}

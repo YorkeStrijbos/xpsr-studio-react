@@ -16,13 +16,12 @@ import { SITE_URL } from '../src/config/site.js';
 
 const BASE = process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/';
 const PORT = 4791;
-const hasMedia = (c) => !!(c.cover || c.heroMotion);
 
 // De homepage als laatste: vite preview valt voor onbekende paden terug op dist/index.html, en die moet tot het
 // eind de kale shell blijven.
 const ROUTES = [
   '/cases',
-  ...CASES.filter(hasMedia).map((c) => `/cases/${c.slug}`),
+  ...CASES.map((c) => `/cases/${c.slug}`),
   '/over-ons',
   '/contact',
   '/diensten',
@@ -75,10 +74,12 @@ for (const route of ROUTES) {
 await browser.close();
 server.kill();
 
+// Cases met tijdelijk beeld of tekst (placeholder) staan op noindex en dus niet in de sitemap.
+const NOINDEX = new Set(CASES.filter((c) => c.placeholder).map((c) => `/cases/${c.slug}`));
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map((r) => `  <url><loc>${SITE_URL}${r === '/' ? '/' : r}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${ROUTES.filter((r) => !NOINDEX.has(r)).map((r) => `  <url><loc>${SITE_URL}${r === '/' ? '/' : r}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `;
 await writeFile('dist/sitemap.xml', sitemap);

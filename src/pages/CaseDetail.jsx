@@ -2,7 +2,8 @@ import { useParams } from 'react-router-dom';
 import { ApertureLink } from '../components/Aperture.jsx';
 import { LoopVideo, Picture } from '../components/Media.jsx';
 import NotFound from './NotFound.jsx';
-import { caseLead } from '../components/clean/Work.jsx';
+import { caseLead } from '../components/blocks/CaseCard.jsx';
+import TitleCard from '../components/blocks/TitleCard.jsx';
 import { filled, getCase, hasMedia, nextCase } from '../data/cases.ts';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import '../styles/pages.css';
@@ -37,8 +38,9 @@ function CaseMeta({ c, className = '' }) {
 export default function CaseDetail() {
   const { slug } = useParams();
   const c = getCase(slug);
-  usePageTitle(c && hasMedia(c) ? c.client : 'Niet gevonden', c && filled(c.line) ? `${c.client}: ${c.line} Gemaakt door XPSR.` : undefined);
-  if (!c || !hasMedia(c)) return <NotFound />;
+  // Elke case heeft een pagina; met tijdelijk beeld of tekst (placeholder) staat hij op noindex.
+  usePageTitle(c ? c.client : 'Niet gevonden', c && filled(c.line) ? `${c.client}: ${c.line} Gemaakt door XPSR.` : c ? `${c.client}: een project van XPSR.` : undefined, { noindex: !!c?.placeholder });
+  if (!c) return <NotFound />;
 
   const next = nextCase(c.slug);
   // Elk beeld maximaal één keer: zonder hero-video is de cover de hero en valt hij uit de galerij.
@@ -65,8 +67,10 @@ export default function CaseDetail() {
         <div className="case-detail__hero-media">
           {c.heroMotion ? (
             <LoopVideo name={c.heroMotion} className="case-detail__hero-el" eager label={`video ${c.client}`} />
-          ) : (
+          ) : c.cover ? (
             <Picture name={c.cover.name} alt={c.cover.alt} priority sizes="100vw" imgClassName="case-detail__hero-el" />
+          ) : (
+            <TitleCard c={c} />
           )}
         </div>
         <CaseMeta c={c} className="case-detail__meta" />
@@ -125,7 +129,7 @@ export default function CaseDetail() {
               <span className="display h2 next-case__title">{next.client}</span>
             </div>
             <div className="next-case__media">
-              <Picture name={(next.cover ?? next.gallery[0]).name} alt="" sizes="40vw" imgClassName="next-case__img" />
+              {hasMedia(next) ? <Picture name={(next.cover ?? next.gallery[0]).name} alt="" sizes="40vw" imgClassName="next-case__img" /> : <TitleCard c={next} />}
             </div>
           </div>
         </ApertureLink>

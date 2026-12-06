@@ -20,7 +20,7 @@ function setMeta(attr, key, value) {
  * title: korte titel ("Over ons" wordt "Over ons | XPSR Studio"); fullTitle: de titel precies zoals hij moet staan.
  * Zonder titel: de standaard van de homepage. image: pad onder public/ of een eigen URL.
  */
-export function usePageTitle(title, description = META.description, { fullTitle, image = OG_IMAGE } = {}) {
+export function usePageTitle(title, description = META.description, { fullTitle, image = OG_IMAGE, noindex = false } = {}) {
   const { pathname } = useLocation();
   useEffect(() => {
     const t = fullTitle ?? (title ? `${title} | ${BASE}` : META.title);
@@ -40,5 +40,16 @@ export function usePageTitle(title, description = META.description, { fullTitle,
     setMeta('property', 'og:url', url);
     setMeta('property', 'og:image', img);
     setMeta('name', 'twitter:card', 'summary_large_image');
-  }, [title, description, fullTitle, image, pathname]);
+    // noindex: bijvoorbeeld cases met tijdelijk beeld of tekst.
+    let robots = document.head.querySelector('meta[name="robots"][data-page]');
+    if (noindex) {
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.name = 'robots';
+        robots.dataset.page = '';
+        document.head.appendChild(robots);
+      }
+      robots.content = 'noindex, nofollow';
+    } else robots?.remove();
+  }, [title, description, fullTitle, image, pathname, noindex]);
 }

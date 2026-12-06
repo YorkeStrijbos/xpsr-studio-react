@@ -297,3 +297,11 @@ Uitgevoerd (5 december, `groen-op-maat`): alle dertien onderdelen. Controle: `sc
 - [x] /branches: branche-index met sluiter, statement, cases met filter, "Staat jouw branche er niet tussen?", vragen
 - [x] Branche-template: hero, herkenning, diensten, bewijs, waarom wij, vragen, andere branches, afsluiter
 - Controle: `scripts/check-pages.mjs`, curl na build en preview
+
+## Twaalf branches en meer projecten (6 december)
+- [x] sectors.ts van 6 naar 12 (shortName, featured, placeholder-media, verloop als fallback), hover-effect ongewijzigd
+- [x] Video's in de branche-index laden pas bij hover of focus
+- [x] Homepage: zes uitgelicht plus "Alle twaalf branches"; sector-keuze met alle twaalf; aantal in woorden
+- [x] cases.ts: 24 cases, titelkaarten zonder beeld, placeholders op noindex en buiten de sitemap
+- [x] Werk-sectie op /branches en /cases: chips met aantal, groot en klein, Toon meer, filter in de URL
+- Controle: `scripts/check-branches12.mjs`, `scripts/bi-styles.mjs` (voor en na identiek), curl na build

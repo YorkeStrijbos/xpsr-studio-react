@@ -9,7 +9,7 @@ import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
 // Standaardvolgorde op de homepage; cases uit de gekozen sector komen bovenaan.
-const ORDER = ['reym', 'de-zwarte-boer', 'boterlap', 'bij-rosa'];
+const ORDER = ['reym', 'de-zwarte-boer', 'boterlap', 'stelz'];
 const BASE = ORDER.map((slug) => PUBLISHED.find((c) => c.slug === slug)).filter(Boolean);
 
 export { caseLead };

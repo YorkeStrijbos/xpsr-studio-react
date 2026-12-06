@@ -3,8 +3,11 @@
  * sitemap en JSON-LD. Copy uit de brief van 6 december. Alles met [IN TE VULLEN] wordt nooit getoond.
  *
  * Velden:
- *   slug, name, icon (components/clean/Icon.jsx), card (één zin voor de homepage-kolom)
- *   media: { motion, still, alt } voor de hero en de branche-index (geen media = alleen het verloop)
+ *   slug, name (volledig, voor title en meta), shortName (op één regel in de branche-index en de sector-keuze),
+ *   featured (op de homepage), icon (components/clean/Icon.jsx), card (één zin voor de homepage-kolom)
+ *   media: { motion, still, alt, placeholder } voor de hero en de branche-index. placeholder: true = tijdelijk
+ *     beeld dat wel past maar nog vervangen wordt. Geen media = het verloop uit het lichtpalet met korrel.
+ *   h1: de hero-zin, maximaal 46 tekens (vaste hoogte in de branche-index).
  *   seo: { title, description }, h1 (de hero-zin, ook in de hero van de homepage), sub
  *   statements: drie stellingen (Herkenning), services: diensten uit data/services.ts in volgorde (de matrix),
  *   lines: per dienst één eigen regel voor deze branche (matrix; leeg of [IN TE VULLEN] = de belofte van de dienst)
@@ -16,9 +19,11 @@ export const SECTORS_DATA = [
   {
     slug: 'industrie',
     name: 'Industrie',
+    shortName: 'Industrie',
+    featured: true,
     icon: 'factory',
     card: 'Vakmensen vinden en laten zien wat je kunt. VCA Vol, dus ook op locaties waar anderen niet binnenkomen.',
-    media: { motion: 'loop-reym-juri', still: 'reym-locatie', alt: 'Luchtfoto van een REYM-locatie' },
+    media: { motion: 'loop-reym-juri', still: 'reym-locatie', alt: 'Luchtfoto van een REYM-locatie', placeholder: false },
     seo: {
       title: 'Video en content voor de industrie | XPSR',
       description: 'XPSR maakt video, foto en social content voor industriële bedrijven. Op de vloer, met je eigen mensen, VCA Vol en met een C2-drone.',
@@ -46,10 +51,12 @@ export const SECTORS_DATA = [
   {
     slug: 'bouw',
     name: 'Bouw',
+    shortName: 'Bouw',
+    featured: true,
     icon: 'build',
     card: 'Projecten die opdrachtgevers overtuigen en vakmensen aantrekken.',
     // Bestaand beeld: steiger met vakman (bestandsnaam one-love-cruise). TODO XPSR: bevestigen.
-    media: { motion: null, still: 'one-love-cruise', alt: 'Vakman op een steiger bij een bouwproject' },
+    media: { motion: null, still: 'one-love-cruise', alt: 'Vakman op een steiger bij een bouwproject', placeholder: true },
     seo: {
       title: 'Projectvideo, drone en werving voor de bouw | XPSR',
       description: 'XPSR maakt projectvideo’s, dronebeelden en wervingscontent voor bouwbedrijven. Van eerste paal tot oplevering, voor opdrachtgevers en vakmensen.',
@@ -68,11 +75,55 @@ export const SECTORS_DATA = [
     closing: 'Laat zien wat je bouwt.',
   },
   {
+    slug: 'logistiek',
+    name: 'Logistiek en transport',
+    shortName: 'Logistiek',
+    featured: false,
+    icon: 'plan',
+    card: 'Van loods tot landingsbaan, met je eigen mensen in beeld.',
+    media: { motion: null, still: null, alt: '' },
+    seo: {
+      title: 'Video en content voor logistiek en transport | XPSR',
+      description: 'XPSR maakt video, foto en social content voor logistieke bedrijven. Van loods tot landingsbaan, voor klanten en chauffeurs.',
+    },
+    h1: 'Je logistiek loopt beter dan je LinkedIn.',
+    sub: 'XPSR maakt video, foto en social content voor logistieke bedrijven. Van loods tot landingsbaan. Daarna zorgen we dat klanten en chauffeurs het zien.',
+    statements: ['Elke vervoerder belooft op tijd te zijn. Laat zien hoe.', 'Je planners en chauffeurs staan nergens op.', 'Een vrachtwagen op een foto is nog geen verhaal.'],
+    services: ['wervingsvideo', 'bedrijfsfilm', 'drone', 'social-media-uitbesteden', 'advertenties'],
+    lines: {},
+    why: [],
+    faq: [],
+    closing: 'Laat zien hoe het bij jullie loopt.',
+  },
+  {
+    slug: 'techniek',
+    name: 'Techniek en installatie',
+    shortName: 'Techniek',
+    featured: false,
+    icon: 'spark',
+    card: 'Ingewikkeld werk in één keer duidelijk.',
+    media: { motion: null, still: null, alt: '' },
+    seo: {
+      title: 'Video en content voor techniek en installatie | XPSR',
+      description: 'XPSR maakt video, foto en social content voor technische bedrijven en installateurs: ingewikkeld werk in één keer duidelijk.',
+    },
+    h1: 'Je techniek is slimmer dan je website.',
+    sub: 'XPSR maakt video, foto en social content voor technische bedrijven en installateurs. Ingewikkeld werk in één keer duidelijk, en zo neergezet dat klanten en monteurs het zien.',
+    statements: ['Je klant snapt niet precies wat je doet. Laat het zien.', 'Monteurs kiezen een werkgever, geen vacature.', 'Een productblad verkoopt geen vakmanschap.'],
+    services: ['bedrijfsfilm', 'wervingsvideo', 'fotografie', 'social-media-uitbesteden', 'advertenties'],
+    lines: {},
+    why: [],
+    faq: [],
+    closing: 'Laat zien wat je techniek kan.',
+  },
+  {
     slug: 'horeca',
     name: 'Horeca',
+    shortName: 'Horeca',
+    featured: true,
     icon: 'food',
     card: 'Gasten die je vinden, reserveren en terugkomen.',
-    media: { motion: 'reel-boterlap-tafel', still: 'rosel-de-lekkerste-broodjeszaak-van-amsterdam', alt: 'Gast van Rosèl met een broodje' },
+    media: { motion: 'reel-boterlap-tafel', still: 'rosel-de-lekkerste-broodjeszaak-van-amsterdam', alt: 'Gast van Rosèl met een broodje', placeholder: false },
     seo: {
       title: 'Foto, video en social media voor horeca | XPSR',
       description: 'XPSR maakt foto, video en social content voor restaurants en horeca: gerechten die je wilt bestellen en een kanaal dat elke week laat zien waarom je moet komen.',
@@ -89,9 +140,11 @@ export const SECTORS_DATA = [
   {
     slug: 'events',
     name: 'Events',
+    shortName: 'Events',
+    featured: true,
     icon: 'ticket',
     card: 'Kaartverkoop vóór het event, energie lang erna.',
-    media: { motion: null, still: 'bij-rosa', alt: 'Publiek op een event van Bij RoSa' },
+    media: { motion: null, still: 'bij-rosa', alt: 'Publiek op een event van Bij RoSa', placeholder: false },
     seo: {
       title: 'Eventvideo, aftermovie en social voor events | XPSR',
       description: 'XPSR maakt aftermovies, eventfoto’s en social content voor festivals en evenementen. Gemaakt tijdens dit jaar, voor de kaartverkoop van volgend jaar.',
@@ -106,8 +159,52 @@ export const SECTORS_DATA = [
     closing: 'Maak van dit jaar de reclame voor volgend jaar.',
   },
   {
+    slug: 'sport-en-wellness',
+    name: 'Sport en wellness',
+    shortName: 'Sport & wellness',
+    featured: false,
+    icon: 'target',
+    card: 'Beeld waar je zin van krijgt om te komen.',
+    media: { motion: null, still: null, alt: '' },
+    seo: {
+      title: 'Video en content voor sport en wellness | XPSR',
+      description: 'XPSR maakt video, foto en social content voor sportclubs, padelbanen, sportscholen en wellness, en ads die het bij nieuwe leden brengen.',
+    },
+    h1: 'Je energie is beter dan je feed.',
+    sub: 'XPSR maakt video, foto en social content voor sportclubs, padelbanen, sportscholen en wellness. Beeld waar je zin van krijgt om te komen, en ads die het bij nieuwe leden brengen.',
+    statements: ['Niemand wordt lid van een rooster.', 'Een foto van een lege zaal verkoopt geen abonnement.', 'Je leden zijn je beste reclame. Laat ze zien.'],
+    services: ['social-media-uitbesteden', 'fotografie', 'bedrijfsfilm', 'advertenties', 'eventvideo'],
+    lines: {},
+    why: [],
+    faq: [],
+    closing: 'Laat zien waarom mensen blijven komen.',
+  },
+  {
+    slug: 'recreatie',
+    name: 'Vakantieparken en recreatie',
+    shortName: 'Recreatie',
+    featured: false,
+    icon: 'drone',
+    card: 'Gasten die al op vakantie zijn voordat ze boeken.',
+    media: { motion: null, still: null, alt: '' },
+    seo: {
+      title: 'Video en content voor vakantieparken en recreatie | XPSR',
+      description: 'XPSR maakt video, dronebeelden en social content voor vakantieparken en recreatie: beeld waardoor gasten al op vakantie zijn voordat ze boeken.',
+    },
+    h1: 'Je park is mooier dan je boekingssite.',
+    sub: 'XPSR maakt video, dronebeelden en social content voor vakantieparken en recreatie. Beeld waardoor gasten al op vakantie zijn voordat ze boeken.',
+    statements: ['Gasten boeken een gevoel, geen accommodatie.', 'Je foto’s zijn ouder dan je nieuwste chalets.', 'Je seizoen is kort. Je content moet het hele jaar werken.'],
+    services: ['drone', 'bedrijfsfilm', 'fotografie', 'social-media-uitbesteden', 'advertenties'],
+    lines: {},
+    why: [],
+    faq: [],
+    closing: 'Laat gasten alvast aankomen.',
+  },
+  {
     slug: 'zorg',
     name: 'Zorg',
+    shortName: 'Zorg',
+    featured: true,
     icon: 'care',
     card: 'Collega’s die bij jullie passen, en families die vertrouwen krijgen.',
     media: { motion: null, still: null, alt: '' },
@@ -127,6 +224,8 @@ export const SECTORS_DATA = [
   {
     slug: 'retail',
     name: 'Retail',
+    shortName: 'Retail',
+    featured: true,
     icon: 'bag',
     card: 'Producten die online verkopen, winkels waar mensen naartoe willen.',
     media: { motion: null, still: null, alt: '' },
@@ -143,6 +242,48 @@ export const SECTORS_DATA = [
     faq: [],
     closing: 'Laat zien wat je verkoopt.',
   },
+  {
+    slug: 'vastgoed',
+    name: 'Vastgoed en projectontwikkeling',
+    shortName: 'Vastgoed',
+    featured: false,
+    icon: 'build',
+    card: 'Mensen kopen geen vierkante meters. Ze kopen hoe het voelt.',
+    media: { motion: null, still: null, alt: '' },
+    seo: {
+      title: 'Video en content voor vastgoed en projectontwikkeling | XPSR',
+      description: 'XPSR maakt projectvideo’s, dronebeelden en fotografie voor vastgoed en projectontwikkeling. Mensen kopen hoe het voelt.',
+    },
+    h1: 'Je project is mooier dan je plattegrond.',
+    sub: 'XPSR maakt projectvideo’s, dronebeelden en fotografie voor vastgoed en projectontwikkeling. Mensen kopen geen vierkante meters. Ze kopen hoe het voelt.',
+    statements: ['Een plattegrond laat geen ochtendlicht zien.', 'Kopers beslissen op de bank, op hun telefoon.', 'Je impressie is mooi. Laat nu de echte buurt zien.'],
+    services: ['drone', 'bedrijfsfilm', 'fotografie', 'advertenties', 'social-media-uitbesteden'],
+    lines: {},
+    why: [],
+    faq: [],
+    closing: 'Laat voelen hoe het is om er te wonen.',
+  },
+  {
+    slug: 'zakelijke-dienstverlening',
+    name: 'Zakelijke dienstverlening',
+    shortName: 'Dienstverlening',
+    featured: false,
+    icon: 'people',
+    card: 'Je verkoopt mensen, dus laat die mensen zien.',
+    media: { motion: null, still: 'block-corporate', alt: 'Teamportret in een witte studio', placeholder: true },
+    seo: {
+      title: 'Video en content voor zakelijke dienstverlening | XPSR',
+      description: 'XPSR maakt video, portretten en social content voor adviesbureaus, uitzenders en andere dienstverleners. Je verkoopt mensen, dus laat die mensen zien.',
+    },
+    h1: 'Je kantoor is beter dan je stockfoto’s.',
+    sub: 'XPSR maakt video, portretten en social content voor adviesbureaus, uitzenders en andere dienstverleners. Je verkoopt mensen, dus laat die mensen zien.',
+    statements: ['Iedereen zegt ‘persoonlijk’. Bijna niemand laat een gezicht zien.', 'Je LinkedIn is een persbericht met een logo.', 'Je beste verkoper is je eigen team.'],
+    services: ['fotografie', 'bedrijfsfilm', 'social-media-uitbesteden', 'wervingsvideo', 'advertenties'],
+    lines: {},
+    why: [],
+    faq: [],
+    closing: 'Laat zien wie er achter je bedrijf zitten.',
+  },
 ];
 
 // /branches: statement en de regel voor wie er niet tussen staat.
@@ -150,8 +291,14 @@ export const SECTORS_PAGE = {
   statement: 'Elke branche heeft zijn eigen taal. Die leren we voordat de camera aangaat.',
   missing: {
     head: 'Staat jouw branche er niet tussen?',
-    lines: [`We werken ook in logistiek en recreatie ${TBD}.`, 'Bel ons, dan zeggen we eerlijk of we de juiste zijn.'],
+    lines: ['Bel ons, dan zeggen we eerlijk of we de juiste zijn.'],
   },
 };
 
 export const getSector = (slug) => SECTORS_DATA.find((s) => s.slug === slug);
+export const FEATURED_SECTORS = SECTORS_DATA.filter((s) => s.featured);
+
+// Aantal in woorden ("twaalf"), voor zinnen die het aantal branches noemen.
+const WORDS = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf', 'dertien', 'veertien', 'vijftien', 'zestien', 'zeventien', 'achttien', 'negentien', 'twintig'];
+export const countWord = (n = SECTORS_DATA.length) => WORDS[n] ?? String(n);
+export const countWordCap = (n) => countWord(n).charAt(0).toUpperCase() + countWord(n).slice(1);

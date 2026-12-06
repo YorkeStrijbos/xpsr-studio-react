@@ -46,7 +46,7 @@ export const PROOF = {
     { icon: 'drone', text: 'Drone met C2-label, bevoegd voor A1, A2 en A3' },
     { icon: 'people', text: 'Geen accountmanagers. Je belt direct met de maker' },
     { icon: 'reel', text: 'Bedenken, filmen, editen en adverteren door dezelfde mensen' },
-    { icon: 'factory', text: 'Industrie, bouw, horeca, events, zorg en retail' },
+    { icon: 'factory', text: 'Van bouwplaats tot borrel, in [AANTAL] branches' }, // [AANTAL] = aantal in woorden uit data/sectors.ts
     { icon: 'target', text: 'Vanuit Harderwijk, door heel Nederland' },
   ],
 };
@@ -80,7 +80,9 @@ export const WHAT_WE_DO = {
 };
 
 export const SECTORS = {
-  head: ['Van bouwplaats tot borrel.', 'Zes sectoren, één manier van werken.'],
+  // De tweede regel noemt het aantal branches in woorden (zie Sectors.jsx en Overview.jsx).
+  head: ['Van bouwplaats tot borrel.', '[AANTAL] branches, één manier van werken.'],
+  all: 'Alle [aantal] branches',
   more: 'Bekijk',
 };
 
