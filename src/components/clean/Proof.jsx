@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ApertureLink } from '../Aperture.jsx';
 import FluidGlow from '../FluidGlow.jsx';
+import Icon from './Icon.jsx';
 import { PROOF } from '../../content/home.js';
 import { filled } from '../../data/cases.ts';
 import { prefersReducedMotion } from '../../lib/motion.js';
@@ -13,7 +14,8 @@ const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
 const format = (v, decimals = 0) => new Intl.NumberFormat('nl-NL', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(v);
 
 /*
- * Logo's en cijfers. De klanten als raster met haarlijnen; daaronder de cijfers, elk een link naar zijn bewijs.
+ * Logo's en cijfers. De klanten als raster met haarlijnen; daaronder de cijfers, elk een link naar zijn bewijs,
+ * en de USP's in een raster met haarlijnen (geen links, dus niet groen).
  * De cijfers lopen op van 0 naar hun waarde (1,8 s, easeOutExpo, 150 ms per kolom) zodra de rij voor 40% in beeld
  * is, één keer per bezoek. Tegelijk tekent een haarlijn onder elk getal. "+" en "%" ploppen aan het eind in beeld.
  * De eindwaarde staat altijd in de HTML (visueel verborgen); alleen een aparte span met aria-hidden telt op.
@@ -99,6 +101,16 @@ export default function Proof() {
               </li>
             );
           })}
+        </ul>
+        <ul className="usp">
+          {PROOF.usps.map((u) => (
+            <li key={u.text} className="usp__item">
+              <span className="usp__icon" aria-hidden="true">
+                <Icon name={u.icon} />
+              </span>
+              {u.text}
+            </li>
+          ))}
         </ul>
       </div>
     </section>

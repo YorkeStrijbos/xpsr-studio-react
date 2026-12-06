@@ -47,6 +47,15 @@ export const PROOF = {
     // Optioneel vijfde cijfer, alleen als het is ingevuld. TODO XPSR: aantal weergaven in miljoenen (bijv. 2,4).
     { value: '[IN TE VULLEN]', decimals: 1, suffix: ' mln', label: 'weergaven voor klanten in 2026. Gezien, niet alleen gemaakt.', href: '/#werk' },
   ],
+  // USP's onder de cijfers. icon: naam uit components/clean/Icon.jsx.
+  usps: [
+    { icon: 'shield', text: 'VCA Vol gecertificeerd' },
+    { icon: 'drone', text: 'Drone met C2-label, bevoegd voor A1, A2 en A3' },
+    { icon: 'people', text: 'Geen accountmanagers. Je belt direct met de maker' },
+    { icon: 'reel', text: 'Bedenken, filmen, editen en adverteren door dezelfde mensen' },
+    { icon: 'factory', text: 'Industrie, bouw, horeca, events, zorg en retail' },
+    { icon: 'target', text: 'Vanuit Harderwijk, door heel Nederland' },
+  ],
 };
 
 export const REEL = {

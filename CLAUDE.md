@@ -5,7 +5,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 
 ## Positionering
 - XPSR is een **content- en marketingbureau voor alle branches**: het bedenkt, maakt, verspreidt en meet (strategie, film, foto, social, advertenties).
-- Industrie, **VCA en drone** zijn troeven, maar horen op `/branche/industrie` en `/branche/bouw` (`src/content/branches.js`, veld `onSite`). Op de homepage staat VCA alleen bij Industrie, in FAQ 7 en in de regel onder Over XPSR.
+- Industrie, **VCA en drone** zijn troeven, maar horen op `/branche/industrie` en `/branche/bouw` (`src/content/branches.js`, veld `onSite`). Op de homepage staat VCA bij Industrie, in FAQ 7, in de regel onder Over XPSR en in de USP's onder de cijfers (op verzoek, 6 december).
 - "Draaidag" is geen knop of kop; op de homepage alleen in de rij Social content en in FAQ 6.
 
 ## Primaire CTA
