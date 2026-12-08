@@ -986,3 +986,21 @@
 .bp__all {
   margin: var(--space-4) 0 0;
 }
+
+/* Sterkste cijfer op een casekaart. */
+.ch-case__stat {
+  margin: 0;
+  color: var(--grey);
+  font-size: 0.9375rem;
+}
+
+.ch-case__stat strong {
+  color: var(--white);
+  font-weight: 500;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.on-cream .ch-case__stat strong {
+  color: var(--cream-ink);
+}

@@ -2165,3 +2165,9 @@
 .ch-page-top {
   height: calc(var(--nav-h) + var(--space-3));
 }
+
+/* Twee makers: portret bovenaan elke kolom (8 december). */
+.ab__maker .pt {
+  width: 100%;
+  margin-bottom: var(--space-1);
+}

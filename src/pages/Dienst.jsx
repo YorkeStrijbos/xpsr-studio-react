@@ -62,7 +62,7 @@ export function DienstPage({ d }) {
               <span className="head2__a">{d.seo.h1}</span>
             </h1>
             <p className="ch-body dn__intro">{intro.join(' ')}</p>
-            <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
+            <Btn to={d.local ? CTA_PRIMARY.href : `${CTA_PRIMARY.href}&dienst=${d.slug}`}>{CTA_PRIMARY.label}</Btn>
           </div>
           {short.length > 0 && (
             <dl className="dn__short" aria-label="In het kort">

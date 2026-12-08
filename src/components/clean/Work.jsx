@@ -3,8 +3,7 @@ import CaseCard, { caseLead } from '../blocks/CaseCard.jsx';
 import Btn from '../Btn.jsx';
 import Head2 from './Head2.jsx';
 import { WORK } from '../../content/home.js';
-import { PUBLISHED, bySector } from '../../data/cases.ts';
-import { useSector } from '../../lib/sector.jsx';
+import { PUBLISHED } from '../../data/cases.ts';
 import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
@@ -20,8 +19,7 @@ export { caseLead };
  */
 export default function Work() {
   const root = useRef(null);
-  const { sector } = useSector();
-  const items = bySector(BASE, sector);
+  const items = BASE;
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {

@@ -45,12 +45,13 @@ function PauseIcon() {
  * en heeft altijd een pauzeknop. Bij reduced motion start hij gepauzeerd op de poster.
  */
 export const LoopVideo = forwardRef(function LoopVideo(
-  { name, slot, className, eager = false, active = true, label = 'video', toggle = true },
+  { name, slot, sources, poster, className, eager = false, active = true, label = 'video', toggle = true },
   forwardedRef,
 ) {
   // slot: een media-slot uit data/media.js. Eerst het aangeleverde bestand, anders de fallback.
+  // sources + poster: eigen bronnen (bijvoorbeeld de herovideo uit config/media.ts).
   const s = slot ? SLOTS[slot] : null;
-  const m = getMotion(s ? s.fallback : name);
+  const m = sources ? { poster } : getMotion(s ? s.fallback : name);
   const reduced = useReducedMotion();
   const ownRef = useRef(null);
   const ref = forwardedRef ?? ownRef;
@@ -113,8 +114,9 @@ export const LoopVideo = forwardRef(function LoopVideo(
         aria-hidden="true"
         tabIndex={-1}
       >
+        {near && sources?.map((x) => <source key={x.src} src={x.src} type={x.type} />)}
         {near && s && <source src={s.file} type="video/mp4" />}
-        {near && <source src={m.mp4} type="video/mp4" />}
+        {near && m.mp4 && <source src={m.mp4} type="video/mp4" />}
         {near && m.webm && <source src={m.webm} type="video/webm" />}
       </video>
       {!reduced && toggle && (

@@ -1,29 +1,25 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useAperture } from '../Aperture.jsx';
 import { LoopVideo } from '../Media.jsx';
 import Btn from '../Btn.jsx';
 import Picker from '../Picker.jsx';
 import { HERO } from '../../content/home.js';
-import { CTA_PRIMARY } from '../../config/cta.js';
 import { SECTORS, useSector } from '../../lib/sector.jsx';
 import { getSector } from '../../data/sectors.ts';
+import { CTA_PRIMARY } from '../../config/cta.js';
+import { HERO_VIDEO, heroSources } from '../../config/media.ts';
 import { DUR, EASE, gsap, prefersReducedMotion } from '../../lib/motion.js';
-import { getMotion } from '../../lib/media.js';
-import { SLOTS } from '../../data/media.js';
-
-// Poster van de hero-video: als eerste beeld geladen (fetchpriority high).
-const POSTER = getMotion(SLOTS.heroReel.fallback).poster;
 
 /*
- * Hero als één beeld in een afgeronde kaart. Linksonder het label met een keuzemenu voor de sector
- * ("Content- en marketingbureau voor [Alle sectoren ▾]"), de H1 voor die sector, de tekst en de primaire knop.
- * Een andere sector wisselt de H1 met een korte overgang (400 ms) en, als er een passende clip is, ook de video.
+ * Hero als één beeld in een afgeronde kaart. Linksonder het label met de sector-keuze ("Content- en marketingbureau
+ * voor [Alle sectoren ▾]"), de H1 voor die sector, de tekst en de primaire knop.
+ * Video uit config/media.ts; de mobiele bron wordt gekozen op schermbreedte.
  */
 export default function Hero() {
   const root = useRef(null);
   const { ready } = useAperture();
   const { sector, setSector } = useSector();
-  const clip = HERO.clips[sector];
+  const [sources] = useState(() => heroSources(typeof window === 'undefined' ? 1440 : window.innerWidth));
 
   // Intro na de preloader: label, kop, tekst en knop.
   useLayoutEffect(() => {
@@ -36,23 +32,20 @@ export default function Hero() {
 
   return (
     <section ref={root} className="ch-hero" aria-labelledby="hero-title">
-      <link rel="preload" as="image" href={POSTER} fetchPriority="high" />
+      <link rel="preload" as="image" href={HERO_VIDEO.poster} fetchPriority="high" />
       <div className="ch-hero__card">
-        {clip ? (
-          <LoopVideo key={clip} name={clip} className="ch-hero__video" eager label="hero-video" />
-        ) : (
-          <LoopVideo key="reel" slot="heroReel" className="ch-hero__video" eager label="hero-video" />
-        )}
+        <LoopVideo sources={sources} poster={HERO_VIDEO.poster} className="ch-hero__video" eager label="hero-video" />
         <div className="ch-hero__shade" aria-hidden="true" />
 
         <div className="ch-hero__text">
+          {/* Keuze in de hero blijft voorlopig staan (Yorke, 8 december); hier gaan we later wat mee doen. */}
           <p className="lbl ch-hero__label">
             {HERO.labelBefore}{' '}
             <Picker value={sector} options={SECTORS} onChange={setSector} label="Kies je sector" />
           </p>
           <h1 id="hero-title" className="ch-hero__head">
             <span key={sector} className="ch-hero__swap">
-              {getSector(sector)?.h1 ?? HERO.heads.alle}
+              {getSector(sector)?.h1 ?? HERO.head}
             </span>
           </h1>
           <p className="ch-hero__sub">{HERO.sub}</p>

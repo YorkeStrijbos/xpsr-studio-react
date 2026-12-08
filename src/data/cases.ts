@@ -10,6 +10,7 @@
  * Voor de rest van de site zijn er aliassen (klant, regel, resultaat, deliverables, sectorLabel, cover, ...).
  */
 import { SECTORS_DATA } from './sectors.ts';
+import { STORIES } from './case-stories.ts';
 
 const TBD = '[IN TE VULLEN]';
 
@@ -237,8 +238,9 @@ const RAW = [
     media: {
       cover: { name: 'rosel-de-lekkerste-broodjeszaak-van-amsterdam', alt: 'Gast van Rosèl met een broodje' },
       motion: null,
-      gallery: [{ name: 'rosel-bts', alt: 'Achter de schermen bij Rosèl' }],
+      gallery: [],
     },
+    bts: [{ name: 'rosel-bts', alt: 'Achter de schermen bij Rosèl' }],
     result: TBD,
     placeholder: true,
   },
@@ -282,6 +284,8 @@ const sectorName = (key) => SECTORS_DATA.find((s) => s.slug === key)?.shortName 
 // Aliassen voor de rest van de site.
 export const CASES = RAW.map((c) => ({
   ...c,
+  // Verhaal voor de casepagina (src/data/case-stories.ts): outcome, intro, year, question, steps, made, results, quote.
+  ...STORIES[c.slug],
   klant: c.client,
   regel: c.title,
   resultaat: c.result,
@@ -297,8 +301,13 @@ export const CASES = RAW.map((c) => ({
   cover: c.media?.cover ?? null,
   heroMotion: c.media?.motion ?? null,
   gallery: c.media?.gallery ?? [],
+  // Achter de schermen: stills van de set, alleen als die er zijn.
+  bts: c.bts ?? [],
   industry: c.sector === 'industrie',
-  quote: c.quote ?? null,
+  quote: STORIES[c.slug]?.quote ?? c.quote ?? null,
+  results: STORIES[c.slug]?.results ?? [],
+  // "Wat we maakten" (de alias made hierboven is de dienstenregel voor kaarten).
+  delivered: STORIES[c.slug]?.made ?? null,
 }));
 
 /** Heeft echt beeld van deze klant. */

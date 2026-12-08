@@ -1,125 +1,192 @@
 import { useParams } from 'react-router-dom';
 import { ApertureLink } from '../components/Aperture.jsx';
 import { LoopVideo, Picture } from '../components/Media.jsx';
+import Flag, { Voorbeeld } from '../components/Flag.jsx';
+import { CountUpNumber, useCountUp } from '../components/CountUp.jsx';
+import Closing from '../components/blocks/Closing.jsx';
 import NotFound from './NotFound.jsx';
 import { caseLead } from '../components/blocks/CaseCard.jsx';
 import TitleCard from '../components/blocks/TitleCard.jsx';
 import { filled, getCase, hasMedia, nextCase } from '../data/cases.ts';
+import { flagOf, txt } from '../data/flags.ts';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import '../styles/pages.css';
+import '../styles/case.css';
 
-/** Alleen ingevulde velden: een placeholder is nooit zichtbaar. */
-function CaseMeta({ c, className = '' }) {
-  const rows = [
-    ['Klant', c.client],
-    ['Branche', c.branch],
-    ['Gemaakt', c.made],
-    ['Jaar', c.year],
-    ['Resultaat', c.result],
-  ].filter(([, v]) => filled(v));
-  return (
-    <dl className={`case-meta ${className}`}>
-      {rows.map(([k, v]) => (
-        <div key={k}>
-          <dt className="mono">{k}</dt>
-          <dd className={k === 'Resultaat' ? 'case-meta__result' : undefined}>{v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
+const has = (v) => filled(txt(v));
 
 /*
- * Casepagina: werk laten zien en daarna de stap naar een aanvraag.
- * Opbouw: kop (resultaat eerst als dat bekend is), hero-beeld, meta, Uitdaging · Wat we deden · Resultaat (alleen
- * ingevulde blokken), quote van de klant (als die er is), Beeld, credits en de volgende case. Daarna de slot-CTA.
- * Cases zonder beeld zijn niet gepubliceerd en geven de 404.
+ * Casepagina (8 december). Opbouw: 1 hero (klant als label, H1 = de uitkomst, metarij, hoofdbeeld over de volle
+ * breedte), 2 De vraag (crème), 3 Wat we deden (stappen), 4 Wat we maakten (lijst en galerij; zonder beeld de
+ * titelkaart), 5 Wat het opleverde (drie cijfers die oplopen), 6 quote, 7 Achter de schermen (alleen met stills),
+ * 8 "Dit ook voor jullie?" en de volgende case. Lege blokken vallen weg. Tijdelijke inhoud: src/data/flags.ts.
  */
 export default function CaseDetail() {
   const { slug } = useParams();
   const c = getCase(slug);
-  // Elke case heeft een pagina; met tijdelijk beeld of tekst (placeholder) staat hij op noindex.
-  usePageTitle(c ? c.client : 'Niet gevonden', c && filled(c.line) ? `${c.client}: ${c.line} Gemaakt door XPSR.` : c ? `${c.client}: een project van XPSR.` : undefined, { noindex: !!c?.placeholder });
+  const results = useCountUp();
+  const title = c && has(c.outcome) ? txt(c.outcome) : c ? caseLead(c).big : null;
+  // Met tijdelijk beeld of tekst (placeholder) staat de pagina op noindex.
+  usePageTitle(c ? c.client : 'Niet gevonden', c ? `${c.client}: ${title} Gemaakt door XPSR.` : undefined, { noindex: !!c?.placeholder });
   if (!c) return <NotFound />;
 
   const next = nextCase(c.slug);
-  // Elk beeld maximaal één keer: zonder hero-video is de cover de hero en valt hij uit de galerij.
-  const gallery = c.heroMotion || !c.cover ? c.gallery : c.gallery.filter((g) => g.name !== c.cover.name);
-  // Zelfde opbouw als de kaart op de homepage: Uitdaging · Wat we deden · Resultaat · Beeld.
-  const done = [c.aanpak, c.deliverables?.filter(filled).join(' · ')].filter(filled).join(' ');
-  const story = [
-    ['Uitdaging', c.uitdaging],
-    ['Wat we deden', done],
-    ['Resultaat', c.resultaat],
-  ].filter(([, t]) => filled(t));
-  const quote = c.quote && filled(c.quote.text) ? c.quote : null;
-  const credits = (c.credits ?? []).filter(filled);
+  const meta = [
+    ['Klant', c.client],
+    ['Branche', c.branch],
+    ['Diensten', c.services.filter(filled).join(', ')],
+    ['Jaar', c.year],
+  ].filter(([, v]) => filled(v));
+  // Galerij: elk beeld van deze klant één keer, het hoofdbeeld niet nog eens.
+  const shots = [...(c.heroMotion && c.cover ? [c.cover] : []), ...c.gallery.filter((g) => g.name !== c.cover?.name || c.heroMotion)].slice(0, 6);
+  const steps = (c.steps ?? []).filter((s) => has(s.text));
+  const made = c.delivered && Array.isArray(c.delivered.text) ? c.delivered : null;
+  const stats = (c.results ?? []).filter((r) => typeof r.value === 'number');
+  const quote = c.quote && has(c.quote) ? c.quote : null;
 
   return (
-    <article className="case-detail">
-      <header className="page-head container">
-        <span className="mono label--red">Case</span>
-        <h1 className="display h1">{c.client}</h1>
-        <p className="lead">{caseLead(c).big}</p>
+    <article className="cs">
+      <header className="container cs__hero">
+        <p className="lbl cs__eyebrow">{c.client}</p>
+        <Flag as="h1" v={has(c.outcome) ? c.outcome : title} className="cs__h1" />
+        {has(c.intro) && <Flag as="p" v={c.intro} className="cs__intro" />}
+        {meta.length > 0 && (
+          <dl className="cs__meta">
+            {meta.map(([k, v]) => (
+              <div key={k}>
+                <dt className="lbl">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </header>
 
-      <div className="case-detail__hero container">
-        <div className="case-detail__hero-media">
-          {c.heroMotion ? (
-            <LoopVideo name={c.heroMotion} className="case-detail__hero-el" eager label={`video ${c.client}`} />
-          ) : c.cover ? (
-            <Picture name={c.cover.name} alt={c.cover.alt} priority sizes="100vw" imgClassName="case-detail__hero-el" />
-          ) : (
-            <TitleCard c={c} />
-          )}
-        </div>
-        <CaseMeta c={c} className="case-detail__meta" />
+      <div className="cs__media" data-cursor={c.heroMotion ? 'kijk' : undefined}>
+        {c.heroMotion ? (
+          <LoopVideo name={c.heroMotion} className="cs__media-el" eager label={`video ${c.client}`} />
+        ) : c.cover ? (
+          <Picture name={c.cover.name} alt={c.cover.alt} priority sizes="100vw" imgClassName="cs__media-el" />
+        ) : (
+          <TitleCard c={c} />
+        )}
       </div>
 
-      {story.length > 0 && (
-        <section className="section container case-detail__story" aria-label="Over deze case">
-          {story.map(([title, text]) => (
-            <div key={title} className="case-detail__block">
-              <h2 className="mono label--red">{title}</h2>
-              <p className="lead">{text}</p>
+      {has(c.question) && (
+        <section className="ch-section on-cream cs__question" aria-labelledby="cs-q">
+          <div className="container cs__split">
+            <h2 id="cs-q" className="lbl">
+              De vraag
+            </h2>
+            <Flag as="p" v={c.question} className="cs__big" />
+          </div>
+        </section>
+      )}
+
+      {steps.length > 0 && (
+        <section className="ch-section" aria-labelledby="cs-did">
+          <div className="container cs__split">
+            <h2 id="cs-did" className="lbl">
+              Wat we deden
+            </h2>
+            <ol className="cs__steps">
+              {steps.map((s, i) => (
+                <li key={s.title}>
+                  <span className="lbl">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="cs__step-t">{s.title}</h3>
+                  <Flag as="p" v={s.text} className="cs__step-p" />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {(made || shots.length > 0) && (
+        <section className="ch-section cs__made" aria-labelledby="cs-made">
+          <div className="container cs__split">
+            <h2 id="cs-made" className="lbl">
+              Wat we maakten
+            </h2>
+            {made && (
+              <ul className="cs__list" data-mark={flagOf(made) ?? undefined}>
+                {made.text.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {/* Galerij met de overige beelden van deze klant. Zonder extra beeld staat de titelkaart al in de hero. */}
+          {shots.length > 0 && (
+            <div className="container">
+              <div className={`cs__gallery cs__gallery--${Math.min(shots.length, 3)}`}>
+                {shots.map((g) => (
+                  <figure key={g.name} className="cs__shot">
+                    <Picture name={g.name} alt={g.alt} sizes="(min-width: 768px) 50vw, 100vw" />
+                  </figure>
+                ))}
+              </div>
             </div>
-          ))}
+          )}
+        </section>
+      )}
+
+      {stats.length > 0 && (
+        <section className="ch-section cs__results" aria-labelledby="cs-res">
+          <div className="container">
+            <h2 id="cs-res" className="lbl">
+              Wat het opleverde
+            </h2>
+            <ul ref={results} className="cs__stats">
+              {stats.map((r) => (
+                <li key={r.label} data-mark={r.dummy ? 'dummy' : r.check ? 'check' : undefined}>
+                  <CountUpNumber r={r} className="cs__num" />
+                  <p className="cs__num-l">
+                    {r.label}
+                    {r.dummy && <Voorbeeld />}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
       {quote && (
-        <figure className="container case-quote">
-          <blockquote className="display case-quote__text">{quote.text}</blockquote>
-          <figcaption className="case-quote__by">
-            {quote.name}
-            {filled(quote.role) && <span>, {quote.role}</span>}
-          </figcaption>
-        </figure>
-      )}
-
-      {gallery.length > 0 && (
-        <section className="container case-detail__gallery" aria-labelledby="case-beeld">
-          <h2 id="case-beeld" className="mono label--red case-detail__gallery-h">
-            Beeld
-          </h2>
-          {gallery.map((g) => (
-            <figure key={g.name} className="case-detail__shot">
-              <Picture name={g.name} alt={g.alt} sizes="(min-width: 768px) 50vw, 100vw" />
-            </figure>
-          ))}
+        <section className="ch-section on-cream" aria-label="Quote">
+          <figure className="container cs__quote" data-mark={flagOf(quote) ?? undefined}>
+            <blockquote className="cs__quote-t">{txt(quote)}</blockquote>
+            <figcaption className="cs__quote-by">
+              {quote.by}
+              {quote.dummy && (
+                <>
+                  <br />
+                  <Voorbeeld />
+                </>
+              )}
+            </figcaption>
+          </figure>
         </section>
       )}
 
-      {credits.length > 0 && (
-        <section className="container case-credits" aria-label="Credits">
-          <h2 className="mono label--red">Credits</h2>
-          <ul>
-            {credits.map((cr) => (
-              <li key={cr}>{cr}</li>
-            ))}
-          </ul>
+      {c.bts.length > 0 && (
+        <section className="ch-section" aria-labelledby="cs-bts">
+          <div className="container">
+            <h2 id="cs-bts" className="lbl">
+              Achter de schermen
+            </h2>
+            <div className={`cs__gallery cs__gallery--${Math.min(c.bts.length, 3)}`}>
+              {c.bts.slice(0, 3).map((g) => (
+                <figure key={g.name} className="cs__shot">
+                  <Picture name={g.name} alt={g.alt} sizes="(min-width: 768px) 33vw, 100vw" />
+                </figure>
+              ))}
+            </div>
+          </div>
         </section>
       )}
+
+      <Closing head="Dit ook voor jullie?" />
 
       {next && next.slug !== c.slug && (
         <ApertureLink to={`/cases/${next.slug}`} className="next-case" data-cursor="volgende">

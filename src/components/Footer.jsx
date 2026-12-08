@@ -9,6 +9,7 @@ import { SECTORS_DATA } from '../data/sectors.ts';
 import { PAGES } from '../data/services.ts';
 import { filled } from '../data/cases.ts';
 import FluidGlow from './FluidGlow.jsx';
+import { PortraitPair } from './Portrait.jsx';
 import '../styles/footer.css';
 
 const SOCIAL_ICONS = {
@@ -35,9 +36,9 @@ function Clock() {
 }
 
 export default function Footer() {
-  // Op /contact staat het formulier al: daar geen slot-CTA.
+  // Op /contact staat het formulier al, en een casepagina heeft zijn eigen afsluiter: daar geen slot-CTA.
   const { pathname } = useLocation();
-  const showClosing = pathname !== '/contact';
+  const showClosing = pathname !== '/contact' && !pathname.startsWith('/cases/');
   const legal = FOOTER.legal.filter((l) => filled(l.to));
 
   return (
@@ -66,8 +67,10 @@ export default function Footer() {
                 </Btn>
               )}
             </div>
-            {/* TODO XPSR: twee kleine ronde portretten (40px) naast deze regel zodra de portretten er zijn. */}
-            <p className="ft__team">{CLOSING.team}</p>
+            <p className="ft__team">
+              <PortraitPair />
+              {CLOSING.team}
+            </p>
           </div>
         </div>
       )}

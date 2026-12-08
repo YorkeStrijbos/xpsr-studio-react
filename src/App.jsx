@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { ApertureProvider } from './components/Aperture.jsx';
 import { ReelProvider } from './components/Reel.jsx';
 import Nav from './components/Nav.jsx';
@@ -20,6 +20,19 @@ import VideoCursor from './components/VideoCursor.jsx';
 
 export default function App() {
   useEffect(() => initSmoothScroll(), []);
+  const { pathname } = useLocation();
+  // /contact is een full-screen flow zonder menu en footer.
+  const bare = pathname === '/contact';
+
+  // Vorige pagina voor het contactformulier (gaat mee in de aanvraag).
+  useEffect(() => {
+    if (bare) return;
+    try {
+      sessionStorage.setItem('xpsr-from', pathname);
+    } catch {
+      /* geen opslag */
+    }
+  }, [pathname, bare]);
 
   return (
     <ApertureProvider>
@@ -28,7 +41,7 @@ export default function App() {
         <a href="#main" className="skip-link">
           Naar de inhoud
         </a>
-        <Nav />
+        {!bare && <Nav />}
         <main id="main" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -46,7 +59,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        <Footer />
+        {!bare && <Footer />}
         <VideoCursor />
       </ReelProvider>
       </SectorProvider>

@@ -15,13 +15,11 @@ export const META = {
   description: 'XPSR maakt bedrijven zichtbaar: video, fotografie, social media en advertenties, zelf gemaakt en gemeten. Vanuit Harderwijk, voor heel Nederland.',
 };
 
-// Hero. Het label is een keuzemenu ("... voor [sector ▾]"); de H1 volgt de gekozen sector (lib/sector.jsx).
-// clip: een passende clip uit src/assets/media voor die sector; zonder clip de standaard hero-video.
+// Hero. Het label is een keuzemenu ("... voor [sector ▾]"); de H1 volgt de gekozen sector (h1 in src/data/sectors.ts).
+// De keuze blijft voorlopig (8 december). Video: src/config/media.ts.
 export const HERO = {
   labelBefore: 'Content- en marketingbureau voor',
-  // De H1 per sector staat in src/data/sectors.ts (h1); dit is de standaard.
-  heads: { alle: 'Je bent beter dan je eruitziet.' },
-  clips: { horeca: 'reel-boterlap-tafel', industrie: 'loop-reym-juri' },
+  head: 'Je bent beter dan je eruitziet.',
   sub: 'Zonde. XPSR is het content- en marketingbureau dat laat zien wat je echt in huis hebt. We bedenken het, maken het zelf en zorgen dat de juiste mensen het zien.',
 };
 
@@ -122,11 +120,7 @@ export const ABOUT = {
   body: 'Je praat altijd met de mensen die het maken. Yorke doet strategie, klanten en fotografie. Liam doet film, productie en techniek. Waar een reclamebureau het beeld inkoopt, maken wij het zelf. Vanuit Harderwijk, door heel Nederland.',
   link: 'Over ons en hoe we werken',
   trust: 'VCA Vol · Drone A1/A2/A3 · Eigen klantportaal voor feedback en oplevering',
-  // Portretten (4:5) volgen; tot dan zonder beeld. TODO XPSR: portretten en Liams contact.
-  makers: [
-    { name: 'Yorke', role: 'Strategie, klanten en fotografie', portrait: '[IN TE VULLEN]', call: { label: 'Bel Yorke', href: 'tel:+31655188054' } },
-    { name: 'Liam', role: 'Film, productie en techniek', portrait: '[IN TE VULLEN]', call: { label: 'Contact Liam', href: '[IN TE VULLEN]' } },
-  ],
+  // De makers (naam, rol, portret, bellen) staan in src/data/team.ts.
 };
 
 // Alleen echte quotes, door XPSR aangeleverd: { text, name, role, company }. Leeg = sectie verborgen.

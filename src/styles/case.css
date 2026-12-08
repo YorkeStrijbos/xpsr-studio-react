@@ -1,0 +1,281 @@
+/* ---------- Casepagina (8 december) ---------- */
+.cs__hero {
+  padding-top: calc(var(--nav-h) + clamp(48px, 8vw, 120px));
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+
+.cs__eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--grey);
+}
+
+.cs__h1 {
+  display: block;
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(40px, 1.6rem + 3.6vw, 88px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.cs__intro {
+  display: block;
+  max-width: 56ch;
+  margin: var(--space-3) 0 0;
+  color: var(--grey);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.cs__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) clamp(24px, 4vw, 64px);
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.cs__meta div {
+  display: grid;
+  gap: 6px;
+}
+
+.cs__meta dt {
+  color: var(--grey);
+}
+
+.cs__meta dd {
+  margin: 0;
+}
+
+/* Hoofdbeeld over de volle breedte (8px van de rand, zoals de hero). */
+.cs__media {
+  position: relative;
+  margin: 0 var(--inset, 8px);
+  aspect-ratio: 16 / 9;
+  max-height: 88svh;
+  overflow: hidden;
+  border-radius: var(--radius, 20px);
+  background: #1A0508;
+}
+
+.cs__media-el,
+.cs__media picture,
+.cs__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs__media .tc__name {
+  font-size: clamp(3rem, 2rem + 5vw, 8rem);
+}
+
+.cs__split {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr);
+  gap: var(--space-3) var(--col-gap, 32px);
+  align-items: start;
+}
+
+.cs__split > .lbl {
+  margin: 0;
+  padding-top: 0.6em;
+  color: var(--grey);
+}
+
+.on-cream .cs__split > .lbl {
+  color: var(--muted);
+}
+
+.cs__big {
+  display: block;
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.cs__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4) var(--col-gap, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs__steps li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.cs__steps .lbl {
+  color: var(--grey);
+}
+
+.cs__step-t {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.cs__step-p {
+  display: block;
+  margin: 0;
+  color: var(--grey);
+  line-height: 1.5;
+}
+
+.cs__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs__list li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+}
+
+.cs__list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.cs__gallery {
+  display: grid;
+  gap: 12px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.cs__gallery--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.cs__gallery--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cs__shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+}
+
+.cs__gallery--1 .cs__shot {
+  aspect-ratio: 16 / 9;
+}
+
+.cs__shot picture,
+.cs__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Wat het opleverde: drie grote cijfers. */
+.cs__results .lbl {
+  color: var(--grey);
+}
+
+.cs__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) var(--col-gap, 32px);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs__stats li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.cs__num {
+  font-size: clamp(3rem, 2rem + 3.6vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cu {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.cu__digits {
+  display: inline-grid;
+}
+
+.cu__ghost,
+.cu__count {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.cu__ghost {
+  visibility: hidden;
+}
+
+.cs__num-l {
+  margin: 0;
+  color: var(--grey);
+}
+
+/* Quote. */
+.cs__quote {
+  margin-block: 0;
+}
+
+.cs__quote-t {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.cs__quote-t::before {
+  content: '“';
+}
+
+.cs__quote-t::after {
+  content: '”';
+}
+
+.cs__quote-by {
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+@media (max-width: 767px) {
+  .cs__split {
+    grid-template-columns: 1fr;
+  }
+  .cs__stats,
+  .cs__gallery--3 {
+    grid-template-columns: 1fr;
+  }
+  .cs__media {
+    aspect-ratio: 4 / 5;
+  }
+}

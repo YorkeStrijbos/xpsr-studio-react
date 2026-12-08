@@ -211,3 +211,9 @@
     row-gap: var(--space-4);
   }
 }
+
+.ft__team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

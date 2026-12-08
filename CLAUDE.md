@@ -8,6 +8,12 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Industrie, **VCA en drone** zijn troeven, maar horen op `/branches/industrie` en `/branches/bouw` (`src/data/sectors.ts`, veld `why`). Op de homepage staat VCA bij Industrie, in FAQ 7, in de regel onder Over XPSR en in de USP's onder de cijfers (op verzoek, 6 december).
 - "Draaidag" is geen knop of kop; op de homepage alleen in de rij Social content en in FAQ 6.
 
+## Tijdelijke inhoud (8 december)
+- `src/data/flags.ts`: gewone string = echt; `C('...')` = controleren (Yorke bevestigt); `D('...')` of `dummy: true` = verzonnen (resultaatcijfers, quotes). Dummy toont het mono-label "voorbeeld" (`components/Flag.jsx`). Dummy-quotes alleen met functie en bedrijf, nooit een naam.
+- `?markeer=1` zet een stippellijn om alle check- en dummy-items (blijft aan in de sessie, `?markeer=0` zet hem uit).
+- `npm run check:content`: alle check-, dummy- en [IN TE VULLEN]-items per pagina. `VITE_SITE=production npm run build` faalt zolang er dummy-items zijn. Elke andere build (preview) krijgt sitewide `<meta name="robots" content="noindex">`.
+- Portretten: `public/team/yorke.jpg` en `liam.jpg` (tijdelijk silhouet, 4:5, 1200x1500), data in `src/data/team.ts`, component `components/Portrait.jsx`. Echte foto = bestand vervangen en `check` op false.
+
 ## Primaire CTA
 - Eén bron: `src/config/cta.js` (`CTA_PRIMARY`: label "Plan een gratis contentscan", labelKort "Gratis contentscan", href `/contact?onderwerp=contentscan`, microcopy). Elke primaire knop leest daaruit. "Plan een draaidag" bestaat niet meer als knop of kop.
 
@@ -17,16 +23,18 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Rood (#CA2B39 en de verloopkleuren) alleen nog in de verlopen: manifest, doelpanelen, garantiekaart en footergloed. Geen rode knoppen.
 - Boven video's (`data-cursor="kijk"`) een klein groen pilletje "▶ Kijk" (`components/VideoCursor.jsx`).
 
-## Sector (de site past zich aan)
-- `lib/sector.jsx`: sector uit ?sector=, een bezoek aan /branche/:slug, of localStorage; anders "alle". De geprerenderde HTML is altijd "alle".
-- De sector bepaalt het label en de H1 in de hero (`HERO.heads` in `content/home.js`, clip via `HERO.clips`), de actieve reel-chip (`REEL_FOR_SECTOR` in `config/reels.js`), de volgorde van de doelen (`ORDER` in `config/goals.js`) en de volgorde van de cases (`bySector` in `data/cases.ts`).
+## Sector
+- `lib/sector.jsx`: sector uit ?sector=, een bezoek aan /branches/:slug, of localStorage; anders "alle". De geprerenderde HTML is altijd "alle".
+- Sinds 8 december stuurt de sector alleen nog de keuze en H1 in de hero (blijft voorlopig, op verzoek van Yorke) en het vooraf invullen van de branche in het contactformulier. Doelen, reel-chip en cases op de homepage staan vast.
+- Herovideo: bronnen in `src/config/media.ts` (desktop mp4/webm, mobiel mp4, poster); de mobiele bron gaat op schermbreedte.
 
 ## Cijfers onder de hero
 - `PROOF.facts` in `content/home.js`: waarde, achtervoegsel, label en link naar het bewijs. Ze lopen op (1,8 s, easeOutExpo, 150 ms per kolom) zodra de rij voor 40% in beeld is. De eindwaarde staat altijd in de HTML (visueel verborgen span); alleen een aria-hidden span telt. Een cijfer met [IN TE VULLEN] wordt niet getoond.
 
 ## Databestanden
 - `src/data/cases.ts`: cases met slug, client, sector, title, services, media, result en placeholder. Beeld alleen als het echt bij die klant hoort; zonder beeld een titelkaart (`blocks/TitleCard.jsx`). placeholder: true = tijdelijk beeld of tekst: noindex, niet in de sitemap, achteraan gesorteerd.
-- Werk: de zwevende wall (`components/CasesWall.jsx`, op /cases en /branches) toont alle cases als tegels op drie dieptes (scroll-parallax, muis), beeld of titelkaart, filter op branche (?branche=) laat de match oplichten. Hoogte groeit mee met het aantal cases. Op /cases kan ook "Lijst" (`blocks/CasesFilter.jsx`: vier groot, drie kolommen, Toon meer).
+- Werk: de zwevende wall (`components/CasesWall.jsx`, op /cases en /branches) toont alleen cases met echt beeld, in drie banen die elkaar niet raken (per baan één diepte en maat, dus geen overlap), met onder elke tegel klant en sterkste cijfer. Filter op branche (?branche=). Titelkaarten alleen in de lijst.
+- Casepagina (`pages/CaseDetail.jsx`, verhaal in `src/data/case-stories.ts`): hero met uitkomst als H1 en metarij, hoofdbeeld, De vraag, Wat we deden, Wat we maakten, Wat het opleverde (count-up, `components/CountUp.jsx`), quote, Achter de schermen, "Dit ook voor jullie?" en de volgende case. Geen slot-CTA in de footer op casepagina's. Op /cases kan ook "Lijst" (`blocks/CasesFilter.jsx`: vier groot, drie kolommen, Toon meer).
 - `src/data/prospects.ts`: persoonlijke pagina's /voor/:slug (noindex, niet in de sitemap). Het voorbeeld werkt alleen in development.
 - Showreel: geen pin; de kaart groeit mee met de scroll tot zijn volle maat, met zwarte randen rondom.
 - `src/config/reels.js`: chips (starttijden in de hoofdreel), Social-feed en "Ruw vs. XPSR"-paren; zonder data verborgen. Met ?demo=1 in development voorbeelddata.
@@ -60,6 +68,10 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Geen em dashes of en dashes als gedachtestreepje. "Eén/één" met accenten als het 1 betekent.
 - Geen verzonnen cijfers, resultaten, quotes of prijzen. `[IN TE VULLEN]` en andere `[...]`-velden worden nooit getoond (`filled()` in `src/data/cases.js`).
 - Ontbreekt beeld: geen leeg kader; element verbergen.
+
+## Contact
+- /contact (`pages/Contact.jsx`, copy `content/contact.js`): full-screen in drie stappen, zonder menu en footer. Vooraf ingevuld via ?sector= (of opgeslagen sector), ?doel=, ?dienst=, ?pack=, ?onderwerp=contentscan. Voortgang in sessionStorage.
+- Versturen: POST als JSON naar `CONTACT_ENDPOINT` in `src/config/contact.ts` ([IN TE VULLEN]). Honeypot en minimaal 3 s. Geen endpoint of fout: foutscherm met mail, telefoon en "Kopieer je bericht". Nooit mailto.
 
 ## Menu en routes
 - Elke link in het menu is een eigen pagina: /diensten en /branches (`pages/Overview.jsx`), /cases, /over-ons, /contact. Geen ankers naar de homepage.

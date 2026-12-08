@@ -5,7 +5,6 @@ import Picker from '../Picker.jsx';
 import { GOALS as T } from '../../content/home.js';
 import { goalsFor } from '../../config/goals.js';
 import { CTA_PRIMARY } from '../../config/cta.js';
-import { useSector } from '../../lib/sector.jsx';
 import { gsap, prefersReducedMotion } from '../../lib/motion.js';
 import { riseIn } from '../../motion/clean.js';
 
@@ -16,21 +15,16 @@ const GoalTitle = ({ as: Tag, ...rest }) => <Tag {...rest} />;
  * Kies je doel. De kop is een zin met een keuzemenu: "Ik wil [meer sollicitaties ▾]." (listbox, toetsenbord,
  * op mobiel een sheet). Tot de eerste interactie wisselt het doel elke 2,5 s, niet bij reduced motion.
  * Het paneel: clip of alleen het verloop, stelling, alinea, "Dit zit erin", "Past bij", de primaire knop met
- * ?doel=..., en knoppen voor vorige en volgende. De volgorde van de doelen hangt af van de gekozen sector.
+ * ?doel=..., en knoppen voor vorige en volgende. De volgorde van de doelen is vast.
  */
 export default function Goals({ intro }) {
   const root = useRef(null);
-  const { sector } = useSector();
-  const goals = goalsFor(sector);
+  // Vaste volgorde: de opgeslagen sector stuurt de pagina's niet meer (8 december).
+  const goals = goalsFor('alle');
   const [id, setId] = useState(goals[0].id);
   const [touched, setTouched] = useState(false);
   const i = Math.max(0, goals.findIndex((g) => g.id === id));
   const g = goals[i];
-
-  // Andere sector: begin bij het eerste doel van die sector.
-  useEffect(() => {
-    if (!touched) setId(goalsFor(sector)[0].id);
-  }, [sector, touched]);
 
   // Automatisch wisselen tot de eerste interactie, alleen als de sectie in beeld is.
   useEffect(() => {

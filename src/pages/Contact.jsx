@@ -1,188 +1,413 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { CONTACT } from '../data/site.js';
-import { CONTACT_PAGE as T } from '../content/contact.js';
-import { SERVICES } from '../content/home.js';
-import { SECTORS_DATA as BRANCHES } from '../data/sectors.ts';
-import { usePageTitle } from '../lib/usePageTitle.js';
-import { CTA_PRIMARY } from '../config/cta.js';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Btn from '../components/Btn.jsx';
-import ScanForm from '../components/ScanForm.jsx';
-import '../styles/pages.css';
+import { PortraitPair } from '../components/Portrait.jsx';
+import { CONTACT } from '../data/site.js';
+import { CONTACT_FLOW as T } from '../content/contact.js';
+import { SECTORS_DATA } from '../data/sectors.ts';
+import { SERVICES } from '../data/services.ts';
+import { filled } from '../data/cases.ts';
+import { CONTACT_ENDPOINT, MIN_FILL_MS } from '../config/contact.ts';
+import { useSector } from '../lib/sector.jsx';
+import { usePageTitle } from '../lib/usePageTitle.js';
+import '../styles/contact.css';
+
+const KEY = 'xpsr-contact';
+const STEPS = 3;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const BRANCHES = [...SECTORS_DATA.map((s) => ({ id: s.slug, label: s.shortName })), { id: 'anders', label: 'Anders' }];
+const NEEDS = [...SERVICES.map((s) => ({ id: s.slug, label: s.name })), ...T.packs];
+
+const EMPTY = { name: '', company: '', email: '', phone: '', branche: '', goals: [], needs: [], when: '', budget: '', via: '', message: '', scan: false };
+
+function load() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
+    if (s && typeof s === 'object') return s;
+  } catch {
+    /* geen opslag */
+  }
+  return null;
+}
+
+/** Keuzes als pills: outline, gekozen = gevuld groen met zwarte tekst. multi: meerdere keuzes. */
+function Pills({ name, options, value, onChange, multi = false, label }) {
+  const on = (id) => (multi ? value.includes(id) : value === id);
+  const toggle = (id) => onChange(multi ? (value.includes(id) ? value.filter((x) => x !== id) : [...value, id]) : value === id ? '' : id);
+  return (
+    <fieldset className="cx__field">
+      <legend className="lbl cx__label">{label}</legend>
+      <div className="cx__pills" role="group" aria-label={label}>
+        {options.map((o) => {
+          const id = typeof o === 'string' ? o : o.id;
+          return (
+            <button key={id} type="button" name={name} className={`cx__pill ${on(id) ? 'is-on' : ''}`} aria-pressed={on(id)} onClick={() => toggle(id)}>
+              {typeof o === 'string' ? o : o.label}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Tekstveld zonder kader: mono-label, onderlijn (dikker bij focus), fout in amber eronder. */
+function Field({ id, label, error, multiline = false, ...rest }) {
+  const Tag = multiline ? 'textarea' : 'input';
+  return (
+    <div className="cx__field">
+      <label htmlFor={`cx-${id}`} className="lbl cx__label">
+        {label}
+      </label>
+      <Tag id={`cx-${id}`} className="cx__input" aria-invalid={error ? true : undefined} aria-describedby={error ? `cx-${id}-err` : undefined} rows={multiline ? 3 : undefined} {...rest} />
+      {error && (
+        <p id={`cx-${id}-err`} className="cx__error" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 /*
- * Contact: een kort aanvraagformulier en wat er daarna gebeurt. Bij ?onderwerp=contentscan de aanvraag in drie
- * stappen (components/ScanForm.jsx).
- * Versturen opent het mailprogramma met een kant-en-klare mail naar XPSR (mailto): geen externe dienst,
- * geen opslag. TODO XPSR: later eventueel een formulierdienst kiezen; dan alleen handleSubmit aanpassen.
+ * /contact: full-screen aanvraag in drie stappen, zonder menu en footer (zie App.jsx). Eén vraag per scherm,
+ * voortgangslijn, Terug en Volgende (Enter = volgende), achtergrond zwart met korrel en een gloed die per stap warmer
+ * wordt. Voortgang in sessionStorage. Vooraf ingevuld via ?sector= (of de opgeslagen sector), ?doel=, ?dienst=,
+ * ?pack= en ?onderwerp=contentscan. Versturen: POST als JSON naar CONTACT_ENDPOINT (config/contact.ts), met
+ * honeypot en een minimumtijd van 3 s. Mislukt het, of is er nog geen endpoint: foutscherm met mail, telefoon en
+ * "Kopieer je bericht". Nooit een mailprogramma.
  */
 export default function Contact() {
-  usePageTitle('Contact', 'Plan een gratis contentscan met XPSR Studio, content- en marketingbureau uit Harderwijk.');
-  const [sent, setSent] = useState(false);
-  // ?onderwerp=contentscan (de primaire CTA) selecteert het onderwerp voor.
+  usePageTitle('Contact', 'Plan een gratis contentscan met XPSR, content- en marketingbureau uit Harderwijk. Drie korte stappen, je krijgt ons zelf aan de lijn.');
+  const navigate = useNavigate();
   const [params] = useSearchParams();
-  const topicParam = params.get('onderwerp');
-  const initialTopic = T.form.topics.some((t) => t.value === topicParam) ? topicParam : '';
-  const scan = initialTopic === 'contentscan';
-  // ?doel=... uit "Kies je doel" gaat mee in de mail.
-  const goal = params.get('doel');
+  const { sector } = useSector();
+  const saved = useRef(load());
+  const [step, setStep] = useState(saved.current?.step ?? 0); // 0..2, 'done' of 'error'
+  const [data, setData] = useState(() => ({ ...EMPTY, ...(saved.current?.data ?? {}) }));
+  const [errors, setErrors] = useState({});
+  const [sending, setSending] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const opened = useRef(Date.now());
+  const body = useRef(null);
+  const honey = useRef(null);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const what = f.getAll('what');
-    const topic = T.form.topics.find((t) => t.value === f.get('topic'));
-    const body = [
-      `Onderwerp: ${topic?.label ?? '-'}`,
-      ...(goal ? [`Doel: ${goal}`] : []),
-      `Wat: ${what.length ? what.join(', ') : '-'}`,
-      `Branche: ${f.get('branche') || '-'}`,
-      `Wanneer: ${f.get('when') || '-'}`,
-      '',
-      f.get('message') || '',
-      '',
-      `${f.get('name')}${f.get('company') ? `, ${f.get('company')}` : ''}`,
-      f.get('email'),
-      f.get('phone') || '',
-    ].join('\n');
-    const subject = `${topic?.label ?? T.form.subject}: ${f.get('company') || f.get('name')}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+  // Vooraf invullen vanuit de URL en de opgeslagen sector (alleen lege velden, behalve expliciete parameters).
+  const prefill = useRef(null);
+  useEffect(() => {
+    const p = {};
+    const sec = params.get('sector') ?? (sector !== 'alle' ? sector : null);
+    if (BRANCHES.some((b) => b.id === sec)) p.branche = sec;
+    const doel = params.get('doel');
+    if (doel) p.goals = [T.goals.some((g) => g.id === doel) ? doel : 'anders'];
+    const needs = [params.get('dienst'), params.get('pack')].filter((x) => NEEDS.some((n) => n.id === x));
+    if (needs.length) p.needs = needs;
+    if (params.get('onderwerp') === 'contentscan') p.scan = true;
+    prefill.current = p;
+    setData((d) => ({ ...d, ...p, branche: params.get('sector') || !d.branche ? (p.branche ?? d.branche) : d.branche }));
+  }, [params, sector]);
+
+  // Voortgang bewaren (refresh gooit niets weg).
+  useEffect(() => {
+    if (step === 'done') return;
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify({ step: typeof step === 'number' ? step : 2, data }));
+    } catch {
+      /* geen opslag */
+    }
+  }, [step, data]);
+
+  // Autofocus op het eerste veld van elke stap.
+  useEffect(() => {
+    const el = body.current?.querySelector('input, textarea, button.cx__pill, a, button');
+    el?.focus({ preventScroll: true });
+  }, [step]);
+
+  // Mobiel: de knoppenbalk blijft boven het toetsenbord.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const set = () => document.documentElement.style.setProperty('--kb', `${Math.max(0, window.innerHeight - vv.height - vv.offsetTop)}px`);
+    vv.addEventListener('resize', set);
+    vv.addEventListener('scroll', set);
+    return () => {
+      vv.removeEventListener('resize', set);
+      vv.removeEventListener('scroll', set);
+      document.documentElement.style.removeProperty('--kb');
+    };
+  }, []);
+
+  const set = (k) => (v) => {
+    setData((d) => ({ ...d, [k]: v?.target ? v.target.value : v }));
+    if (errors[k]) setErrors((e) => ({ ...e, [k]: null }));
   };
 
+  const validate = () => {
+    if (step !== 0) return true;
+    const e = {};
+    if (!data.name.trim()) e.name = T.errors.name;
+    if (!data.company.trim()) e.company = T.errors.company;
+    if (!EMAIL.test(data.email.trim())) e.email = T.errors.email;
+    setErrors(e);
+    const first = Object.keys(e)[0];
+    if (first) document.getElementById(`cx-${first}`)?.focus();
+    return !first;
+  };
+
+  const close = () => {
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate('/');
+  };
+
+  const label = (list, id) => list.find((x) => x.id === id)?.label ?? id;
+  const message = () =>
+    [
+      `${data.name}, ${data.company}`,
+      data.email,
+      data.phone,
+      '',
+      `Branche: ${data.branche ? label(BRANCHES, data.branche) : '-'}`,
+      `Doel: ${data.goals.map((g) => label(T.goals, g)).join(', ') || '-'}`,
+      `Nodig: ${data.needs.map((n) => label(NEEDS, n)).join(', ') || '-'}`,
+      `Wanneer: ${data.when || '-'}`,
+      `Budget: ${data.budget || '-'}`,
+      `Contact via: ${data.via || '-'}`,
+      `Contentscan: ${data.scan ? 'ja' : 'nee'}`,
+      '',
+      data.message,
+    ]
+      .filter((l) => l !== undefined)
+      .join('\n');
+
+  const submit = async () => {
+    // Spam: honeypot ingevuld of sneller dan 3 s na openen. Niets versturen.
+    if (honey.current?.value || Date.now() - opened.current < MIN_FILL_MS) return setStep('done');
+    if (!filled(CONTACT_ENDPOINT)) return setStep('error');
+    setSending(true);
+    const qs = new URLSearchParams(window.location.search);
+    const utm = Object.fromEntries([...qs].filter(([k]) => k.startsWith('utm_')));
+    let from = document.referrer;
+    try {
+      from = sessionStorage.getItem('xpsr-from') ?? from;
+    } catch {
+      /* geen opslag */
+    }
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          branche: data.branche ? label(BRANCHES, data.branche) : '',
+          goals: data.goals.map((g) => label(T.goals, g)),
+          needs: data.needs.map((n) => label(NEEDS, n)),
+          from,
+          utm,
+          prefill: prefill.current,
+          sentAt: new Date().toISOString(),
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      try {
+        sessionStorage.removeItem(KEY);
+      } catch {
+        /* geen opslag */
+      }
+      setStep('done');
+    } catch {
+      setStep('error');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    if (typeof step !== 'number' || sending) return;
+    if (!validate()) return;
+    if (step < STEPS - 1) setStep(step + 1);
+    else submit();
+  };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(message());
+      setCopied(true);
+    } catch {
+      /* geen klembord */
+    }
+  };
+
+  const isStep = typeof step === 'number';
+  const tone = isStep ? step : 3;
+  const progress = isStep ? (step + 1) / STEPS : 1;
+  const done = T.done;
+  const privacy = filled(T.privacyLink.to);
+
   return (
-    <>
-      <header className="page-head container">
-        <span className="mono label--red">{T.label}</span>
-        <h1 className="display h1">{scan ? CTA_PRIMARY.label : T.label}</h1>
-        <p className="lead">{scan ? CTA_PRIMARY.microcopy : T.lead}</p>
+    <div className="cx" data-tone={tone}>
+      <div className="cx__bg" aria-hidden="true">
+        {[0, 1, 2, 3].map((t) => (
+          <span key={t} className={`cx__glow cx__glow--${t} ${t === tone ? 'is-on' : ''}`} />
+        ))}
+        <span className="fx-grain" />
+      </div>
+
+      <header className="cx__top">
+        <Link to="/" className="cx__brand">
+          XPSR
+        </Link>
+        <div className="cx__top-r">
+          {isStep && (
+            <span className="cx__count" aria-label={`Stap ${step + 1} van ${STEPS}`}>
+              {step + 1} / {STEPS}
+            </span>
+          )}
+          <button type="button" className="cx__close" onClick={close} aria-label={T.close}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 3l10 10M13 3L3 13" />
+            </svg>
+          </button>
+        </div>
       </header>
+      <div className="cx__progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${progress})` }} />
+      </div>
 
-      <section className="section container contact" aria-label={T.form.title}>
-        {scan ? (
-          <ScanForm />
-        ) : (
-          <form className="contact__form" onSubmit={handleSubmit}>
-            <label className="contact__field">
-              <span className="label">{T.form.topic}</span>
-              <select key={initialTopic} name="topic" defaultValue={initialTopic}>
-                <option value="" disabled>
-                  Kies
-                </option>
-                {T.form.topics.map((t) => (
-                  <option key={t.value} value={t.value}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+      <div className="cx__layout">
+        <div ref={body} key={String(step)} className="cx__body">
+          {isStep && (
+            <form id="cx-form" className="cx__form" onSubmit={onSubmit} noValidate>
+              <h1 className="cx__head">{T.steps[step].head}</h1>
+              {/* Honeypot: onzichtbaar voor mensen. */}
+              <input ref={honey} type="text" name="website" tabIndex={-1} autoComplete="off" className="cx__hp" aria-hidden="true" />
 
-            <fieldset className="contact__field">
-              <legend className="label">{T.form.what}</legend>
-              <div className="contact__chips">
-                {SERVICES.map((s) => (
-                  <label key={s.code} className="contact__chip">
-                    <input type="checkbox" name="what" value={s.title} />
-                    <span>{s.title}</span>
-                  </label>
+              {step === 0 && (
+                <div className="cx__fields">
+                  <Field id="name" label={T.fields.name} autoComplete="name" value={data.name} onChange={set('name')} error={errors.name} required />
+                  <Field id="company" label={T.fields.company} autoComplete="organization" value={data.company} onChange={set('company')} error={errors.company} required />
+                  <Field id="email" label={T.fields.email} type="email" inputMode="email" autoComplete="email" value={data.email} onChange={set('email')} error={errors.email} required />
+                  <Field id="phone" label={T.fields.phone} type="tel" inputMode="tel" autoComplete="tel" value={data.phone} onChange={set('phone')} />
+                </div>
+              )}
+
+              {step === 1 && (
+                <div className="cx__fields">
+                  <Pills name="branche" label={T.fields.branche} options={BRANCHES} value={data.branche} onChange={set('branche')} />
+                  <Pills name="goals" label={T.fields.goals} options={T.goals} value={data.goals} onChange={set('goals')} multi />
+                  <details className="cx__more" open={data.needs.length > 0 || undefined}>
+                    <summary className="cx__more-sum">
+                      {T.fields.need}
+                      <span className="ch-plus" aria-hidden="true" />
+                    </summary>
+                    <Pills name="needs" label={T.fields.need} options={NEEDS} value={data.needs} onChange={set('needs')} multi />
+                  </details>
+                </div>
+              )}
+
+              {step === 2 && (
+                <div className="cx__fields">
+                  <Pills name="when" label={T.fields.when} options={T.when} value={data.when} onChange={set('when')} />
+                  <Pills name="budget" label={T.fields.budget} options={T.budget} value={data.budget} onChange={set('budget')} />
+                  <Pills name="via" label={T.fields.via} options={T.via} value={data.via} onChange={set('via')} />
+                  <Field id="message" label={T.fields.message} multiline value={data.message} onChange={set('message')} />
+                  <button type="button" role="switch" aria-checked={data.scan} className={`cx__switch ${data.scan ? 'is-on' : ''}`} onClick={() => set('scan')(!data.scan)}>
+                    <span className="cx__switch-track" aria-hidden="true">
+                      <span />
+                    </span>
+                    {T.fields.scan}
+                  </button>
+                  <p className="cx__privacy">
+                    {T.privacy}
+                    {privacy && (
+                      <>
+                        {' '}
+                        <Link to={T.privacyLink.to} className="ch-link">
+                          {T.privacyLink.label}
+                        </Link>
+                      </>
+                    )}
+                  </p>
+                </div>
+              )}
+            </form>
+          )}
+
+          {step === 'done' && (
+            <div className="cx__done" role="status">
+              <h1 className="cx__head">{filled(done.head) ? done.head : done.headFallback}</h1>
+              <p className="lbl cx__label">{done.label}</p>
+              <ol className="cx__next">
+                {done.steps.map((s, i) => (
+                  <li key={s}>
+                    <span className="lbl">{String(i + 1).padStart(2, '0')}</span>
+                    <span>{s}</span>
+                  </li>
                 ))}
+              </ol>
+              <div className="cx__done-team">
+                <PortraitPair className="cx__pair" />
+                <Btn href={CONTACT.phoneHref}>{done.call}</Btn>
               </div>
-            </fieldset>
-
-            <div className="contact__row">
-              <label className="contact__field">
-                <span className="label">{T.form.branche}</span>
-                <select name="branche" defaultValue="">
-                  <option value="" disabled>
-                    Kies een branche
-                  </option>
-                  {BRANCHES.map((b) => (
-                    <option key={b.slug}>{b.name}</option>
-                  ))}
-                  <option>Anders</option>
-                </select>
-              </label>
-              <label className="contact__field">
-                <span className="label">{T.form.when}</span>
-                <select name="when" defaultValue="">
-                  <option value="" disabled>
-                    Kies
-                  </option>
-                  {T.form.whenOptions.map((o) => (
-                    <option key={o}>{o}</option>
-                  ))}
-                </select>
-              </label>
+              <Link to="/" className="ch-link cx__home">
+                {done.home}
+              </Link>
             </div>
+          )}
 
-            <label className="contact__field">
-              <span className="label">{T.form.message}</span>
-              <textarea name="message" rows={4} />
-            </label>
-
-            <div className="contact__row">
-              <label className="contact__field">
-                <span className="label">{T.form.name}</span>
-                <input name="name" autoComplete="name" required />
-              </label>
-              <label className="contact__field">
-                <span className="label">{T.form.company}</span>
-                <input name="company" autoComplete="organization" />
-              </label>
-            </div>
-            <div className="contact__row">
-              <label className="contact__field">
-                <span className="label">{T.form.email}</span>
-                <input name="email" type="email" autoComplete="email" required />
-              </label>
-              <label className="contact__field">
-                <span className="label">{T.form.phone}</span>
-                <input name="phone" type="tel" autoComplete="tel" />
-              </label>
-            </div>
-
-            <div className="contact__submit">
-              <Btn type="submit">{T.form.submit}</Btn>
-              <p className="contact__note" role="status">
-                {sent ? T.form.sent : T.form.note}
-              </p>
-            </div>
-          </form>
-        )}
-
-        <aside className="contact__side">
-          <div>
-            <h2 className="label">{T.steps.title}</h2>
-            <ol className="contact__steps">
-              {T.steps.items.map((s) => (
-                <li key={s.no}>
-                  <span className="mono contact__no">{s.no}</span>
-                  <span className="display contact__step">{s.title}</span>
-                  <span className="contact__line">{s.line}</span>
+          {step === 'error' && (
+            <div className="cx__done" role="alert">
+              <h1 className="cx__head">{T.error.head}</h1>
+              <ul className="cx__direct">
+                <li>
+                  <a href={`mailto:${CONTACT.email}`} className="ch-link">
+                    {CONTACT.email}
+                  </a>
                 </li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h2 className="label">{T.direct}</h2>
-            <p>
-              <a href={`mailto:${CONTACT.email}`} className="link-arrow">
-                {CONTACT.email}
-              </a>
-            </p>
-            <p>
-              <a href={CONTACT.phoneHref} className="link-arrow">
-                {CONTACT.phone}
-              </a>
-            </p>
-            <address className="contact__address">
-              {CONTACT.street}
-              <br />
-              {CONTACT.city}
-            </address>
-          </div>
+                <li>
+                  <a href={CONTACT.phoneHref} className="ch-link">
+                    {CONTACT.phone}
+                  </a>
+                </li>
+              </ul>
+              <div className="cx__done-team">
+                <Btn onClick={copy} variant="secondary">
+                  {copied ? T.error.copied : T.error.copy}
+                </Btn>
+                <button type="button" className="cx__text-btn" onClick={() => setStep(2)}>
+                  {T.back}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <aside className="cx__side" aria-label="Direct contact">
+          <PortraitPair className="cx__pair" />
+          <p>{T.side}</p>
+          <Btn href={CONTACT.phoneHref} variant="secondary">
+            Bel Yorke
+          </Btn>
+          <a href={`mailto:${CONTACT.email}`} className="ch-link">
+            {CONTACT.email}
+          </a>
         </aside>
-      </section>
-    </>
+      </div>
+
+      {isStep && (
+        <div className="cx__bar">
+          {step > 0 ? (
+            <button type="button" className="cx__text-btn" onClick={() => setStep(step - 1)}>
+              {T.back}
+            </button>
+          ) : (
+            <span />
+          )}
+          <Btn type="submit" form="cx-form" disabled={sending}>
+            {step < STEPS - 1 ? T.next : T.submit}
+          </Btn>
+        </div>
+      )}
+    </div>
   );
 }

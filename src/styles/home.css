@@ -3268,3 +3268,60 @@
     flex: none;
   }
 }
+
+/* Wall zonder overlap (8 december): vaste beeldverhouding per tegel, onderschrift met klant en cijfer. */
+.cloud {
+  height: calc(var(--rows, 2) * 70svh + var(--cloud-gap));
+}
+
+.cloud__item .cloud__frame,
+.cloud__item:nth-child(3n) .cloud__frame {
+  aspect-ratio: 4 / 5;
+}
+
+.cloud__item--d02 {
+  filter: none;
+  opacity: 0.85;
+}
+
+.cloud__cap {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.cloud__client {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.cloud__stat {
+  color: var(--grey);
+}
+
+.cloud__stat strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .cloud {
+    height: calc(var(--rows, 2) * 48svh + var(--cloud-gap));
+  }
+  /* Op mobiel nauwelijks groter dan de baan toelaat: de banen mogen elkaar niet raken. */
+  .cloud__item {
+    width: calc(var(--w) * 1.08%);
+  }
+  .cloud__cap {
+    font-size: 0.75rem;
+  }
+  .cloud__stat {
+    display: none;
+  }
+}
+
+.cloud__chip.is-on .cloud__count {
+  color: rgb(11 11 11 / 0.6);
+}

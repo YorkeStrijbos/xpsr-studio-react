@@ -5,8 +5,7 @@ import Btn from '../Btn.jsx';
 import Head2 from './Head2.jsx';
 import JsonLd from '../JsonLd.jsx';
 import { REEL as T } from '../../content/home.js';
-import { COMPARE, DEMO, REELS, REEL_FOR_SECTOR, SOCIAL } from '../../config/reels.js';
-import { useSector } from '../../lib/sector.jsx';
+import { COMPARE, DEMO, REELS, SOCIAL } from '../../config/reels.js';
 import { filled } from '../../data/cases.ts';
 import { getMotion } from '../../lib/media.js';
 import { video } from '../../lib/schema.js';
@@ -96,20 +95,19 @@ function Compare({ pair }) {
  * Showreel: kop en tekst, daarna de reelkaart die tijdens het scrollen meegroeit tot zijn volle maat, zonder pin en
  * met zwarte randen rondom (clip-path, gekoppeld aan de scroll). Daarna verschijnen de chips. Een chip springt naar het hoofdstuk van die
  * sector; Social toont een telefoonframe. Onder de speler "Ruw vs. XPSR". Chips zonder bron of starttijd en
- * blokken zonder data zijn verborgen. De gekozen sector zet de bijpassende chip actief.
+ * blokken zonder data zijn verborgen. Een pagina kan via chip een chip vastzetten.
  */
 export default function Statement({ chip: forced }) {
   const root = useRef(null);
   const vid = useRef(null);
   const openReel = useOpenReel();
-  const { sector } = useSector();
   const [chip, setChip] = useState('alles');
 
-  // Sector kiest de chip (als die zichtbaar is).
+  // Een pagina kan een chip vastzetten (forced). De opgeslagen sector stuurt de homepage niet meer (8 december).
   useEffect(() => {
-    const want = forced ?? REEL_FOR_SECTOR[sector] ?? 'alles';
+    const want = forced ?? 'alles';
     if (CHIPS.some((c) => c.id === want)) setChip(want);
-  }, [sector, forced]);
+  }, [forced]);
 
   // Chip: naar de starttijd in de hoofdreel.
   useEffect(() => {

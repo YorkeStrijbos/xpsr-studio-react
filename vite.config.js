@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
+import { execSync } from 'node:child_process'
 
 // vite preview: /pad zonder slash serveert dist/pad/index.html (geprerenderd), zoals een statische host dat doet.
 const prerendered = () => ({
@@ -19,9 +20,22 @@ const prerendered = () => ({
   },
 })
 
+// Tijdelijke inhoud (src/data/flags.ts): de preview krijgt sitewide noindex, en een productiebuild
+// (VITE_SITE=production) faalt zolang er dummy-items zijn (verzonnen cijfers en quotes).
+const production = process.env.VITE_SITE === 'production'
+const contentGate = () => ({
+  name: 'content-gate',
+  buildStart() {
+    if (production) execSync('node scripts/check-content.mjs --strict', { stdio: 'inherit' })
+  },
+  transformIndexHtml(html) {
+    return production ? html : html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />')
+  },
+})
+
 // https://vite.dev/config/
 // Op GitHub Pages draait de site onder /xpsr-studio-react/ (zie scripts/deploy.sh).
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/',
-  plugins: [react(), prerendered()],
+  plugins: [react(), prerendered(), contentGate()],
 })

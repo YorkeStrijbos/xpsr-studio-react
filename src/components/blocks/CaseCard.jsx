@@ -2,6 +2,8 @@ import { ApertureLink } from '../Aperture.jsx';
 import { LoopVideo, Picture } from '../Media.jsx';
 import TitleCard from './TitleCard.jsx';
 import { filled, hasMedia } from '../../data/cases.ts';
+import { Voorbeeld } from '../Flag.jsx';
+import { statText } from '../CountUp.jsx';
 
 /** Resultaat eerst. Ontbreekt het, dan de aanpak; dan wat we deden (title); anders de klantnaam. */
 export function caseLead(c) {
@@ -31,6 +33,13 @@ export default function CaseCard({ c, as: Tag = 'h3', size = 'big', style }) {
       </ApertureLink>
       <Tag className="ch-case__lead">{lead.big}</Tag>
       {lead.small && <p className="ch-case__line">{lead.small}</p>}
+      {/* Het sterkste cijfer van de case (het eerste), met "voorbeeld" als het verzonnen is. */}
+      {c.results?.[0] && (
+        <p className="ch-case__stat" data-mark={c.results[0].dummy ? 'dummy' : c.results[0].check ? 'check' : undefined}>
+          <strong>{statText(c.results[0])}</strong> {c.results[0].label}
+          {c.results[0].dummy && <Voorbeeld />}
+        </p>
+      )}
       {tags.length > 0 && (
         <p className="ch-case__tags">
           {tags.map((t) => (
