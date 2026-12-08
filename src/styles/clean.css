@@ -104,13 +104,8 @@
 }
 
 /* ---------- 1 Hero ---------- */
-.ch-hero {
-  padding: var(--nav-h) var(--inset) 0;
-}
-
 .ch-hero__card {
   position: relative;
-  height: calc(100svh - var(--nav-h) - var(--inset));
   min-height: 560px;
   overflow: hidden;
   border-radius: var(--radius);
@@ -126,50 +121,43 @@
   object-fit: cover;
 }
 
-/* Rode lichtlaag (8 december): verloop van onder naar boven, nachtrood 92% → karmijn 55% op 40% → transparant
-   vanaf 75%. Plus een zacht donker vlak links achter de tekst, zodat de subtekst op elk frame minstens 4.5:1 haalt. */
+/* Zacht donker verloop links en onder: kop en tekst blijven op elk frame leesbaar. */
 .ch-hero__shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, rgb(26 5 8 / 0.92) 0%, rgb(94 11 20 / 0.55) 40%, rgb(94 11 20 / 0) 75%),
-    linear-gradient(90deg, rgb(11 11 11 / 0.45) 0%, rgb(11 11 11 / 0.2) 40%, rgb(11 11 11 / 0) 65%),
-    linear-gradient(180deg, rgb(11 11 11 / 0.4) 0%, rgb(11 11 11 / 0) 25%);
+    linear-gradient(90deg, rgb(11 11 11 / 0.78) 0%, rgb(11 11 11 / 0.45) 38%, rgb(11 11 11 / 0) 65%),
+    linear-gradient(0deg, rgb(11 11 11 / 0.7) 0%, rgb(11 11 11 / 0) 45%),
+    linear-gradient(180deg, rgb(11 11 11 / 0.45) 0%, rgb(11 11 11 / 0) 30%);
   pointer-events: none;
 }
 
-/* Twee gloeden met screen: XPSR-rood linksonder achter de tekst, een kleinere warme rechtsonder.
-   Ze drijven heel traag (±3% in 12 s); bij reduced motion staan ze stil. */
-.ch-hero__glow {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  mix-blend-mode: screen;
-  pointer-events: none;
+/* Brede zwarte rand om de kaart; daarin de rode gloed van het blok eronder, die heel traag beweegt
+   (±3% in 12 s, stil bij reduced motion) en doorloopt naar de cijfers. */
+.ch-hero {
+  --hero-edge: clamp(16px, 3vw, 44px);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: var(--nav-h) var(--hero-edge) var(--hero-edge);
 }
 
-.ch-hero__glow span {
+.ch-hero__card {
+  z-index: 1;
+  height: calc(100svh - var(--nav-h) - var(--hero-edge));
+}
+
+.ch-hero__leak {
   position: absolute;
-  border-radius: 50%;
-  will-change: transform;
+  z-index: 0;
+  inset: 30% 0 -35svh;
+  background:
+    radial-gradient(45% 45% at 25% 70%, rgb(202 43 57 / 0.55), transparent 70%),
+    radial-gradient(30% 35% at 85% 75%, rgb(228 87 46 / 0.3), transparent 70%),
+    radial-gradient(70% 55% at 50% 72%, rgb(94 11 20 / 0.9), rgb(26 5 8 / 0.5) 55%, transparent 100%);
+  filter: blur(40px);
+  pointer-events: none;
   animation: hero-glow 12s ease-in-out infinite;
-}
-
-.ch-hero__glow-a {
-  left: -15%;
-  bottom: -35%;
-  width: 75%;
-  height: 90%;
-  background: radial-gradient(closest-side, rgb(202 43 57 / 0.45), rgb(202 43 57 / 0.15) 55%, transparent);
-}
-
-.ch-hero__glow-b {
-  right: -8%;
-  bottom: -25%;
-  width: 40%;
-  height: 55%;
-  background: radial-gradient(closest-side, rgb(228 87 46 / 0.25), transparent);
-  animation-delay: -6s !important;
 }
 
 @keyframes hero-glow {
@@ -178,32 +166,8 @@
   66% { transform: translate3d(-2%, 3%, 0); }
 }
 
-.ch-hero__grain {
-  z-index: 0;
-}
-
-/* Onder de kaart lekt de gloed uit in de zwarte pagina en loopt over in de gloed van de cijfers. */
-.ch-hero {
-  position: relative;
-}
-
-.ch-hero__leak {
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  top: calc(100% - 18svh);
-  height: 50svh;
-  background: radial-gradient(50% 50% at 50% 40%, rgb(94 11 20 / 0.7), rgb(94 11 20 / 0.25) 50%, transparent 100%);
-  filter: blur(30px);
-  pointer-events: none;
-}
-
-.ch-hero__card {
-  z-index: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ch-hero__glow span {
+  .ch-hero__leak {
     animation: none;
   }
 }
@@ -253,15 +217,10 @@
   .ch-hero__card {
     min-height: 620px;
   }
-  /* Mobiel staat de tekst hoger in beeld: het verloop loopt verder door. */
   .ch-hero__shade {
     background:
-      linear-gradient(0deg, rgb(26 5 8 / 0.92) 0%, rgb(94 11 20 / 0.7) 40%, rgb(94 11 20 / 0.3) 60%, rgb(94 11 20 / 0) 80%),
-      linear-gradient(180deg, rgb(11 11 11 / 0.55) 0%, rgb(11 11 11 / 0) 30%);
-  }
-  .ch-hero__leak {
-    left: 0;
-    right: 0;
+      linear-gradient(0deg, rgb(11 11 11 / 0.85) 0%, rgb(11 11 11 / 0.2) 60%),
+      linear-gradient(180deg, rgb(11 11 11 / 0.7) 0%, rgb(11 11 11 / 0) 45%);
   }
 }
 

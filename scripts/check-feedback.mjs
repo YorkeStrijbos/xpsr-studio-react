@@ -102,7 +102,7 @@ for (const [name, viewport] of [['1440', { width: 1440, height: 900 }], ['390', 
   await page.evaluate(() => document.querySelector('.ch-hero video')?.play());
 
   // Net na de hero: de knoppen zijn er.
-  const heroEnd = await page.evaluate(() => document.querySelector('.ch-hero__card').getBoundingClientRect().bottom + scrollY);
+  const heroEnd = await page.evaluate(() => document.querySelector('.ch-hero').getBoundingClientRect().bottom + scrollY);
   await scrollTo(page, heroEnd - 40);
   await wait(700);
   // Scrollen naar beneden verbergt de nav; even omhoog haalt hem terug.
@@ -176,7 +176,7 @@ for (const [name, viewport] of [['1440', { width: 1440, height: 900 }], ['390', 
   const page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await wait(1000);
-  const glow = await page.evaluate(() => getComputedStyle(document.querySelector('.ch-hero__glow span')).animationName);
+  const glow = await page.evaluate(() => getComputedStyle(document.querySelector('.ch-hero__leak')).animationName);
   await page.evaluate(() => document.querySelector('.mf__item--turn').scrollIntoView({ block: 'center' }));
   await wait(150);
   const turn = await page.evaluate(() => [...document.querySelectorAll('.mf__t')].map((t) => getComputedStyle(t).visibility + '/' + getComputedStyle(t).opacity));
