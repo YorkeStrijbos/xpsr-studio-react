@@ -144,7 +144,8 @@ export function BranchePage({ s }) {
             <h2 id="bp-faq" className="head2">
               <span className="head2__a">Vragen</span>
             </h2>
-            <div className="ch-faq__list">
+            {/* Branchevragen zijn nog niet definitief (check): we maken ze later per branche af. */}
+            <div className="ch-faq__list" data-mark="check">
               {faq.map((f) => (
                 <details key={f.q} className="ch-faq__item">
                   <summary>

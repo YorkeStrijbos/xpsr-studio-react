@@ -126,15 +126,86 @@
   object-fit: cover;
 }
 
-/* Zacht donker verloop links en onder: kop en tekst blijven op elk frame leesbaar. */
+/* Rode lichtlaag (8 december): verloop van onder naar boven, nachtrood 92% → karmijn 55% op 40% → transparant
+   vanaf 75%. Plus een zacht donker vlak links achter de tekst, zodat de subtekst op elk frame minstens 4.5:1 haalt. */
 .ch-hero__shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(11 11 11 / 0.78) 0%, rgb(11 11 11 / 0.45) 38%, rgb(11 11 11 / 0) 65%),
-    linear-gradient(0deg, rgb(11 11 11 / 0.7) 0%, rgb(11 11 11 / 0) 45%),
-    linear-gradient(180deg, rgb(11 11 11 / 0.45) 0%, rgb(11 11 11 / 0) 30%);
+    linear-gradient(0deg, rgb(26 5 8 / 0.92) 0%, rgb(94 11 20 / 0.55) 40%, rgb(94 11 20 / 0) 75%),
+    linear-gradient(90deg, rgb(11 11 11 / 0.45) 0%, rgb(11 11 11 / 0.2) 40%, rgb(11 11 11 / 0) 65%),
+    linear-gradient(180deg, rgb(11 11 11 / 0.4) 0%, rgb(11 11 11 / 0) 25%);
   pointer-events: none;
+}
+
+/* Twee gloeden met screen: XPSR-rood linksonder achter de tekst, een kleinere warme rechtsonder.
+   Ze drijven heel traag (±3% in 12 s); bij reduced motion staan ze stil. */
+.ch-hero__glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.ch-hero__glow span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: hero-glow 12s ease-in-out infinite;
+}
+
+.ch-hero__glow-a {
+  left: -15%;
+  bottom: -35%;
+  width: 75%;
+  height: 90%;
+  background: radial-gradient(closest-side, rgb(202 43 57 / 0.45), rgb(202 43 57 / 0.15) 55%, transparent);
+}
+
+.ch-hero__glow-b {
+  right: -8%;
+  bottom: -25%;
+  width: 40%;
+  height: 55%;
+  background: radial-gradient(closest-side, rgb(228 87 46 / 0.25), transparent);
+  animation-delay: -6s !important;
+}
+
+@keyframes hero-glow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(3%, -2%, 0); }
+  66% { transform: translate3d(-2%, 3%, 0); }
+}
+
+.ch-hero__grain {
+  z-index: 0;
+}
+
+/* Onder de kaart lekt de gloed uit in de zwarte pagina en loopt over in de gloed van de cijfers. */
+.ch-hero {
+  position: relative;
+}
+
+.ch-hero__leak {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: calc(100% - 18svh);
+  height: 50svh;
+  background: radial-gradient(50% 50% at 50% 40%, rgb(94 11 20 / 0.7), rgb(94 11 20 / 0.25) 50%, transparent 100%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.ch-hero__card {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-hero__glow span {
+    animation: none;
+  }
 }
 
 .ch-hero__text {
@@ -182,10 +253,15 @@
   .ch-hero__card {
     min-height: 620px;
   }
+  /* Mobiel staat de tekst hoger in beeld: het verloop loopt verder door. */
   .ch-hero__shade {
     background:
-      linear-gradient(0deg, rgb(11 11 11 / 0.85) 0%, rgb(11 11 11 / 0.2) 60%),
-      linear-gradient(180deg, rgb(11 11 11 / 0.7) 0%, rgb(11 11 11 / 0) 45%);
+      linear-gradient(0deg, rgb(26 5 8 / 0.92) 0%, rgb(94 11 20 / 0.7) 40%, rgb(94 11 20 / 0.3) 60%, rgb(94 11 20 / 0) 80%),
+      linear-gradient(180deg, rgb(11 11 11 / 0.55) 0%, rgb(11 11 11 / 0) 30%);
+  }
+  .ch-hero__leak {
+    left: 0;
+    right: 0;
   }
 }
 
@@ -965,8 +1041,21 @@
 }
 
 .mf__item--turn {
-  max-width: 14ch;
+  max-width: none;
   font-size: clamp(3.5rem, 1.6rem + 6vw, 8rem);
+  color: var(--cream-ink);
+}
+
+/* Na "Actie." de zwarte REC-stip uit de knoppen, die zacht pulseert. */
+.mf__rec {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.05em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.12em;
+  animation: btn-pulse 1.6s ease-in-out infinite;
 }
 
 @media (max-width: 767px) {
@@ -1002,6 +1091,7 @@
     min-height: 60svh;
     display: flex;
     align-items: center;
+    font-size: clamp(3rem, 1rem + 9vw, 4.5rem);
   }
 }
 
@@ -1034,9 +1124,9 @@
   }
   .mf__item[data-step='1'] { background: radial-gradient(60% 70% at 10% 100%, #5E0B14, transparent 70%); }
   .mf__item[data-step='2'] { background: radial-gradient(50% 70% at 15% 100%, #CA2B39, #5E0B14 45%, transparent 80%), radial-gradient(40% 50% at 90% 0, #5E0B14, transparent 70%); }
-  .mf__item[data-step='3'] { background: radial-gradient(90% 60% at 50% 120%, #F2A65A, #E4572E 30%, #5E0B14 60%, transparent 85%); }
-  .mf__item[data-step='4'] { background: radial-gradient(100% 70% at 50% 125%, #F2A65A, #E4572E 30%, #CA2B39 50%, #1A0508 80%); }
-  .mf__item[data-step='5'] { background: #F6E7D2; color: var(--cream-ink); }
+  .mf__item[data-step='3'] { background: radial-gradient(100% 70% at 50% 125%, #F2A65A, #E4572E 30%, #CA2B39 50%, #1A0508 80%); }
+  .mf__item[data-step='4'] { background: #F6E7D2; color: var(--cream-ink); }
+  .mf__rec { animation: none; }
 }
 
 /* ---------- 5 Wat we doen ---------- */
@@ -1451,6 +1541,86 @@
   }
 }
 
+/* In de hero is alleen de primaire knop groen: de sector-keuze staat hier in off-white. */
+.ch-hero .pick__btn {
+  color: var(--white);
+}
+
+/* Eén duidelijke CTA: grote knop, eronder de mono-regel, ernaast een tekstlink naar het werk. */
+.ch-hero__text {
+  z-index: 2;
+}
+
+.ch-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-1);
+}
+
+.ch-hero__main {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.btn--lg {
+  min-height: 56px;
+  padding-inline: 28px;
+  font-size: 1.125rem;
+}
+
+.ch-hero__under {
+  margin: 0;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+@media (min-width: 768px) {
+  .ch-hero__under {
+    white-space: nowrap;
+  }
+}
+
+.ch-hero__work {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  color: var(--white);
+  font-size: 1.0625rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.ch-hero__work:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 767px) {
+  .ch-hero__text {
+    justify-items: stretch;
+  }
+  .ch-hero__text > :not(.ch-hero__cta) {
+    justify-self: start;
+  }
+  .ch-hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .ch-hero__main {
+    justify-items: stretch;
+  }
+  .ch-hero__main .btn--lg {
+    width: 100%;
+  }
+  .ch-hero__work {
+    min-height: 44px;
+  }
+}
+
 /* De H1 per sector is een hele zin: iets kleiner, zodat hij in hooguit drie regels past. */
 .ch-hero__head {
   font-size: clamp(2.75rem, 1.2rem + 4.6vw, 6.25rem);
@@ -1752,59 +1922,6 @@
 
 @media (max-width: 900px) {
   .ch-guarantee {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Over XPSR: twee makers ---------- */
-.ab__makers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: clamp(48px, 6vw, 88px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ab__maker {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: var(--space-1);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
-}
-
-.ab__portrait {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 16px;
-  margin-bottom: var(--space-1);
-}
-
-.ab__portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.ab__name {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-
-.ab__maker .btn {
-  margin-top: var(--space-1);
-}
-
-@media (max-width: 600px) {
-  .ab__makers {
     grid-template-columns: 1fr;
   }
 }
@@ -2166,8 +2283,49 @@
   height: calc(var(--nav-h) + var(--space-3));
 }
 
-/* Twee makers: portret bovenaan elke kolom (8 december). */
-.ab__maker .pt {
-  width: 100%;
-  margin-bottom: var(--space-1);
+/* ---------- Samenwerken: "naadloos" in twee helften ---------- */
+.seam {
+  position: relative;
+  display: inline-block;
+}
+
+/* De basis geeft maat en is wat een schermlezer leest; zichtbaar zijn alleen de twee helften. */
+.seam__base {
+  color: transparent;
+}
+
+.seam__half {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
+.seam__half--top {
+  clip-path: inset(0 0 50% 0);
+}
+
+.seam__half--bot {
+  clip-path: inset(50% 0 0 0);
+}
+
+/* Zonder JS of bij reduced motion staan ze recht; met JS zet GSAP ze eerst 10px uit elkaar. */
+
+/* ---------- Werk: CTA-regel onder de cases ---------- */
+.wk__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.wk__cta-t {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }

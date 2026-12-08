@@ -29,7 +29,9 @@ for (const p of PAGES) {
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
   const r = await page.evaluate((forbidden) => {
     const text = document.body.innerText;
-    const low = text.toLowerCase();
+    // Letterlijk uit de brief van 8 december, op verzoek van XPSR: daar mogen "passie" en "op maat" staan.
+    const ALLOW = ['met passie en liefde voor wat je doet', 'drie vormen, altijd op maat', 'we werken op maat en sluiten naadloos aan'];
+    const low = ALLOW.reduce((t, a) => t.split(a).join(''), text.toLowerCase());
     const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => {
       try {
         const d = JSON.parse(s.textContent);

@@ -15,12 +15,12 @@ import '../styles/clean.css';
 import '../styles/about.css';
 
 /*
- * Over ons (8 december): hero met de kop en de twee portretten groot, ons verhaal (crème), wie doet wat (twee
- * kolommen), zo werken we (twee rijen van vier stappen: Maken en Laten zien) en de klanten.
+ * Over ons (8 december): hero met kop en subtekst, ons verhaal (crème), wie je spreekt (portret, naam, rol en tekst
+ * per persoon uit src/data/team.ts), zo werken we (twee rijen van vier stappen: Maken en Laten zien) en de klanten.
  * TODO: het blok "Ons klantportaal" en verder; de brief brak daar af.
  */
 export default function About() {
-  usePageTitle('Over ons', 'Over XPSR: Yorke en Liam maken het beeld zelf, van strategie tot film. Een content- en marketingbureau uit Harderwijk, voor heel Nederland.');
+  usePageTitle('Over ons', 'Over XPSR: een content- en marketingbureau uit Harderwijk dat zich aanpast aan hoe jij je bedrijf runt. Van strategie tot film, voor heel Nederland.');
   const root = useRef(null);
   // Anker vanuit de cijfers op de homepage (/over-ons#zo-maken-we-het).
   const { hash } = useLocation();
@@ -41,22 +41,10 @@ export default function About() {
   return (
     <div ref={root}>
       <section className="ch-section ch-page-head ao__hero" aria-labelledby="about-title">
-        <div className="container ao__hero-grid">
-          <div>
-            <p className="lbl ch-eyebrow">Over ons</p>
-            <Head2 as="h1" id="about-title" lines={T.head} />
-          </div>
-          <div className="ao__portraits">
-            {TEAM.map((p) => (
-              <figure key={p.slug}>
-                <Portrait who={p} eager />
-                <figcaption>
-                  <span className="ao__name">{p.name}</span>
-                  <span className="ch-muted">{p.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+        <div className="container">
+          <p className="lbl ch-eyebrow">Over ons</p>
+          <Head2 as="h1" id="about-title" lines={T.head} />
+          <p className="ch-body ao__sub">{T.sub}</p>
         </div>
       </section>
 
@@ -69,15 +57,18 @@ export default function About() {
         </div>
       </section>
 
+      {/* Wie je spreekt: één kaart per persoon uit src/data/team.ts. Iemand erbij = een regel in TEAM. */}
       <section className="ch-section" aria-labelledby="ao-who">
-        <div className="container ao__split">
-          <h2 id="ao-who" className="lbl">
-            {T.whoLabel}
+        <div className="container">
+          <h2 id="ao-who" className="head2">
+            <span className="head2__a">{T.whoLabel}</span>
           </h2>
           <ul className="ao__who">
             {TEAM.map((p) => (
               <li key={p.slug}>
+                <Portrait who={p} />
                 <h3 className="ao__who-name">{p.name}</h3>
+                <p className="ao__who-role">{p.role}</p>
                 <p>{p.about}</p>
                 {p.call && (
                   <Btn href={p.call.href} variant="secondary">

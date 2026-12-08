@@ -1,5 +1,5 @@
 /*
- * De twee makers. De portretten zijn tijdelijk (donkere duotone met een silhouet, geen echte persoon):
+ * Het team (Over ons, contactformulier, slot-CTA). Iemand erbij: een regel in TEAM. De portretten zijn tijdelijk (donkere duotone met een silhouet, geen echte persoon):
  * vervang alleen het bestand in public/team/ (4:5, 1200x1500) en zet check op false.
  */
 const BASE = import.meta.env?.BASE_URL ?? '/';

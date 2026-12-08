@@ -4,6 +4,7 @@ import Btn from '../Btn.jsx';
 import Head2 from './Head2.jsx';
 import { WORK } from '../../content/home.js';
 import { PUBLISHED } from '../../data/cases.ts';
+import { CTA_PRIMARY } from '../../config/cta.js';
 import { gsap } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
@@ -15,7 +16,8 @@ export { caseLead };
 
 /*
  * Cases op zwart: afgeronde kaarten met een muted loop of poster. Daaronder resultaat eerst (groot), één zin aanpak,
- * deliverables als labels en onderaan klein: klant · sector · periode.
+ * deliverables als labels en onderaan klein: klant · sector · periode. Onder de cases de regel "Dit ook voor jullie?"
+ * met de primaire knop.
  */
 export default function Work() {
   const root = useRef(null);
@@ -43,6 +45,10 @@ export default function Work() {
             <CaseCard key={c.slug} c={c} />
           ))}
         </ul>
+        <div className="wk__cta">
+          <p className="wk__cta-t">{WORK.cta}</p>
+          <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
+        </div>
       </div>
     </section>
   );

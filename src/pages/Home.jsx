@@ -11,8 +11,6 @@ import JsonLd from '../components/JsonLd.jsx';
 import { organization } from '../lib/schema.js';
 import Work from '../components/clean/Work.jsx';
 import Together from '../components/clean/Together.jsx';
-import AboutXpsr from '../components/clean/AboutXpsr.jsx';
-import Faq from '../components/clean/Faq.jsx';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { scrollToElement } from '../lib/scroll.js';
 import '../styles/clean.css';
@@ -41,8 +39,6 @@ export default function Home() {
       <Goals />
       <Work />
       <Together />
-      <AboutXpsr />
-      <Faq />
     </>
   );
 }

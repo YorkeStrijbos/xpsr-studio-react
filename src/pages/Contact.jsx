@@ -78,7 +78,7 @@ function Field({ id, label, error, multiline = false, ...rest }) {
  * "Kopieer je bericht". Nooit een mailprogramma.
  */
 export default function Contact() {
-  usePageTitle('Contact', 'Plan een gratis contentscan met XPSR, content- en marketingbureau uit Harderwijk. Drie korte stappen, je krijgt ons zelf aan de lijn.');
+  usePageTitle('Contact', 'Plan je gratis contentscan met XPSR, content- en marketingbureau uit Harderwijk. Drie korte stappen, één vast aanspreekpunt.');
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { sector } = useSector();

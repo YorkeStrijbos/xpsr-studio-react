@@ -5,7 +5,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 
 ## Positionering
 - XPSR is een **content- en marketingbureau voor alle branches**: het bedenkt, maakt, verspreidt en meet (strategie, film, foto, social, advertenties).
-- Industrie, **VCA en drone** zijn troeven, maar horen op `/branches/industrie` en `/branches/bouw` (`src/data/sectors.ts`, veld `why`). Op de homepage staat VCA bij Industrie, in FAQ 7, in de regel onder Over XPSR en in de USP's onder de cijfers (op verzoek, 6 december).
+- Industrie, **VCA en drone** zijn troeven, maar horen op `/branches/industrie` en `/branches/bouw` (`src/data/sectors.ts`, veld `why`). Op de homepage staat VCA in de USP's onder de cijfers (op verzoek, 6 december).
 - "Draaidag" is geen knop of kop; op de homepage alleen in de rij Social content en in FAQ 6.
 
 ## Tijdelijke inhoud (8 december)
@@ -15,7 +15,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Portretten: `public/team/yorke.jpg` en `liam.jpg` (tijdelijk silhouet, 4:5, 1200x1500), data in `src/data/team.ts`, component `components/Portrait.jsx`. Echte foto = bestand vervangen en `check` op false.
 
 ## Primaire CTA
-- Eén bron: `src/config/cta.js` (`CTA_PRIMARY`: label "Plan een gratis contentscan", labelKort "Gratis contentscan", href `/contact?onderwerp=contentscan`, microcopy). Elke primaire knop leest daaruit. "Plan een draaidag" bestaat niet meer als knop of kop.
+- Eén bron: `src/config/cta.js` (`CTA_PRIMARY`: label "Plan je gratis contentscan" (overal), labelKort "Gratis contentscan" (nav), `under` (mono-regel onder de knop in de hero), href `/contact?onderwerp=contentscan`, microcopy). Elke primaire knop leest daaruit. "Plan een draaidag" bestaat niet meer als knop of kop.
 
 ## Groen = klikbaar
 - XPSR-groen #B3E7B0 (`--green`) staat alleen op klikbare dingen: knoppen, links bij hover, actieve keuzes, focusringen (2px, 3px afstand) en voortgangsbalken. Verder nergens groen.
@@ -50,7 +50,11 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - **Knoppen:** zie Groen = klikbaar.
 - **Beweging:** rustig. Koppen per regel van grijs naar hun kleur (`motion/clean.js`). Geen eigen cursor, geen marquees, geen HUD of camera-overlay, geen video in letters, geen grote REC-knop.
 - Homepage-componenten: `src/components/clean/`, stijlen `src/styles/clean.css`.
-- Hero: alleen de video (`public/media/hero-reel.mp4`, uit eigen videoclips), label, grote kop linksonder, direct daaronder de tekst en de knop.
+- Hero: video, rode lichtlaag (verloop nachtrood/karmijn, twee trage gloeden met screen, korrel; stil bij reduced motion), label met sector-keuze (off-white), grote kop linksonder, tekst, één grote primaire knop (56px) met de mono-regel eronder en de tekstlink "Bekijk ons werk ↓". Precies één groen element in de hero. Onder de kaart lekt de gloed uit naar de cijfers.
+- Nav: "Reel" en de primaire knop rechtsboven pas als de eerste sectie van de pagina onder de nav door is (300 ms fade); de menuknop op mobiel altijd.
+- Manifest: precies drie stellingen, slot "Licht. Camera. Actie." als harde cuts (350 ms) zodra het 60% in beeld is; de bloei naar crème valt op "Licht.", daarna de REC-stip. Desktop hooguit vier schermen.
+- Samenwerken: eyebrow, "Jouw bedrijf, jouw manier. / Wij sluiten naadloos aan." ("naadloos" in twee helften die samenschuiven), drie vormen. Letterlijke brieftekst met "passie" en "op maat" mag hier en in de subtekst van Over ons (uitzondering in `check-round.mjs`).
+- Geen FAQ en geen "Twee makers"-sectie op de homepage (8 december). Nergens het aantal mensen of "accountmanager" noemen; wel "Eén vast aanspreekpunt". Mensen staan in `src/data/team.ts` en op Over ons onder "Wie je spreekt".
 
 ## Toon
 - Kort, eigenwijs, met een mening. Spreek de lezer aan met "je"; "jullie" alleen voor het bedrijf van de lezer als geheel.
@@ -98,6 +102,7 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - `node scripts/check-brief.mjs`: verboden onderdelen, rood, hoofdletters, hero-inhoud en -frames, CTA's, `[...]`, lege kaders.
 - `node scripts/check-round.mjs`: verboden woorden, gedachtestreepjes, H1/title/description/canonical per pagina, JSON-LD, links en preview in "Wat we doen", doel-tabs.
 - `node scripts/check-manifest.mjs`: manifest per stelling (screenshots en contrast).
+- `node scripts/check-feedback.mjs`: ronde van 8 december: screenshots hero, na de hero, showreel, manifest, samenwerken, slot-CTA en Over ons; groen in de hero, navknoppen, contrast subtekst, lengte manifest, FAQ en reduced motion.
 - `node scripts/check-cijfers.mjs`: cijferrij onder de hero (voor, tijdens, na; vaste breedte; reduced motion).
 - `node scripts/check-branches12.mjs`: branche-index en werk-sectie (screenshots 1440/1280/390, naam en hero-zin op één regel, geen video voor de hover, filter en Toon meer).
 - `node scripts/check-pages.mjs`: dienst- en branchepagina's (screenshots, hover, H1, sector, reduced motion).

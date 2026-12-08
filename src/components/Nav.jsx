@@ -17,6 +17,15 @@ const LINKS = [
   { to: '/over-ons', label: 'Over ons' },
   { to: '/contact', label: 'Contact' },
 ];
+// De eerste sectie van de pagina: eerste element in <main> dat geen script is; een omhullende div wordt doorlopen.
+const SKIP = ['SCRIPT', 'LINK', 'STYLE', 'META'];
+const firstChild = (el) => [...el.children].find((c) => !SKIP.includes(c.tagName));
+function firstSection() {
+  let el = document.getElementById('main') && firstChild(document.getElementById('main'));
+  while (el && !['SECTION', 'HEADER'].includes(el.tagName) && firstChild(el)) el = firstChild(el);
+  return el;
+}
+
 // Actief op de pagina zelf en op de onderliggende pagina's (/diensten/..., /branches/...).
 const isActive = (to, pathname) => pathname.startsWith(to);
 
@@ -54,6 +63,33 @@ export default function Nav() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Reel en de primaire knop rechtsboven pas na de eerste sectie van de pagina (de hero): zolang die onder de nav
+  // doorloopt zijn ze onzichtbaar. De menuknop op mobiel blijft altijd staan.
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const first = firstSection();
+      const nav = document.querySelector('.nav__inner');
+      if (!first || !nav) return setPast(true);
+      // Onderkant van de nav in rust (offset, dus los van het verbergen bij omlaag scrollen).
+      setPast(first.getBoundingClientRect().bottom <= nav.offsetTop + nav.offsetHeight);
+    };
+    const onScroll = () => raf || (raf = requestAnimationFrame(check));
+    check();
+    // Na een paginawissel staat de nieuwe pagina er pas na de overgang.
+    const late = setTimeout(check, 400);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      clearTimeout(late);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [pathname]);
 
   // Menu sluit bij navigatie.
   useEffect(() => setMenuOpen(false), [pathname]);
@@ -110,11 +146,11 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="nav__actions">
-          <button type="button" className="btn btn--secondary nav__reel" onClick={openReel}>
+        <div className={`nav__actions ${past || menuOpen ? 'is-past' : ''}`}>
+          <button type="button" className="btn btn--secondary nav__reel nav__late" onClick={openReel} tabIndex={past ? undefined : -1}>
             Reel
           </button>
-          <Btn to={CTA_PRIMARY.href} className="nav__cta">
+          <Btn to={CTA_PRIMARY.href} className="nav__cta nav__late" tabIndex={past ? undefined : -1}>
             {CTA_PRIMARY.labelKort}
           </Btn>
           <button

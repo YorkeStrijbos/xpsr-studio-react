@@ -91,6 +91,32 @@
   gap: var(--space-1);
 }
 
+/* Reel en de primaire knop: onzichtbaar zolang de eerste sectie (hero) onder de nav doorloopt, daarna in 300 ms. */
+.nav__late {
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 -6px;
+  transition:
+    opacity 0.3s var(--ease-reveal),
+    translate 0.3s var(--ease-reveal),
+    background-color var(--dur-fast) var(--ease-reveal),
+    color var(--dur-fast) var(--ease-reveal),
+    border-color var(--dur-fast) var(--ease-reveal),
+    box-shadow var(--dur-base) var(--ease-reveal);
+}
+
+.nav__actions.is-past .nav__late {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__late {
+    translate: 0 0;
+  }
+}
+
 .nav__toggle {
   display: none;
   position: relative;

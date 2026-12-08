@@ -1,16 +1,31 @@
 import { useLayoutEffect, useRef } from 'react';
 import Btn from '../Btn.jsx';
-import Head2 from './Head2.jsx';
 import FluidGlow from '../FluidGlow.jsx';
 import { TOGETHER as T } from '../../content/home.js';
 import { CTA_PRIMARY } from '../../config/cta.js';
 import { filled } from '../../data/cases.ts';
-import { gsap } from '../../lib/motion.js';
+import { gsap, prefersReducedMotion } from '../../lib/motion.js';
 import { revealHeads, riseIn } from '../../motion/clean.js';
 
+/** "naadloos" in twee lagen (boven- en onderhelft, clip-path), 10px uit elkaar; ze schuiven samen tot de naad weg is. */
+function Seam({ word }) {
+  return (
+    <span className="seam">
+      <span className="seam__base">{word}</span>
+      <span className="seam__half seam__half--top" aria-hidden="true">
+        {word}
+      </span>
+      <span className="seam__half seam__half--bot" aria-hidden="true">
+        {word}
+      </span>
+    </span>
+  );
+}
+
 /*
- * Samenwerken op zwart: kop en tekst, maandelijks als drie kolommen met haarlijnen (prijzen pas als XPSR ze
- * invult), de primaire knop, één grijze projectregel en de garantiekaart met de rode gloed.
+ * Samenwerken op zwart: eyebrow, kop ("Wij sluiten naadloos aan." met het naad-effect) en tekst, de drie vormen als
+ * kolommen met haarlijnen (prijzen pas als XPSR ze invult), de primaire knop, één grijze regel met losse packs en de
+ * garantiekaart met de rode gloed. Reduced motion: de helften staan meteen recht.
  */
 export default function Together() {
   const root = useRef(null);
@@ -19,6 +34,11 @@ export default function Together() {
       revealHeads(root.current);
       riseIn('.ch-col', '.ch-cols');
       riseIn('.ch-guarantee', '.ch-guarantee');
+      if (prefersReducedMotion()) return;
+      // Zodra de kop in beeld komt (en de grijze regel er staat) schuiven de helften in 900 ms naar elkaar toe.
+      const seam = { duration: 0.9, delay: 0.5, ease: 'power3.inOut', scrollTrigger: { trigger: '#tg-title', start: 'top 75%', once: true } };
+      gsap.fromTo('.seam__half--top', { x: -5 }, { x: 0, ...seam });
+      gsap.fromTo('.seam__half--bot', { x: 5 }, { x: 0, ...seam });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -27,7 +47,17 @@ export default function Together() {
     <section ref={root} id="samenwerken" className="ch-section" aria-labelledby="tg-title">
       <div className="container">
         <div className="ch-split tg__head">
-          <Head2 id="tg-title" lines={T.head} />
+          <div>
+            <p className="lbl ch-eyebrow">{T.label}</p>
+            <h2 id="tg-title" className="head2">
+              <span className="head2__a">{T.head[0]}</span>
+              <span className="head2__b">
+                {T.head[1].split(T.seam)[0]}
+                <Seam word={T.seam} />
+                {T.head[1].split(T.seam)[1]}
+              </span>
+            </h2>
+          </div>
           <p className="ch-body">{T.body}</p>
         </div>
         <p className="lbl ch-group__label">{T.monthlyLabel}</p>

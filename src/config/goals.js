@@ -98,7 +98,7 @@ export const GOALS = [
 ];
 
 export const ORDER = {
-  alle: ['sollicitaties', 'klanten', 'event', 'product', 'project', 'lancering', 'merk', 'kennis', 'opdrachtgever'],
+  alle: ['klanten', 'merk', 'sollicitaties', 'lancering', 'event', 'product', 'project', 'kennis', 'opdrachtgever'],
   industrie: ['sollicitaties', 'opdrachtgever', 'kennis', 'project', 'merk'],
   bouw: ['sollicitaties', 'project', 'opdrachtgever', 'merk'],
   horeca: ['klanten', 'lancering', 'event', 'sollicitaties', 'merk'],

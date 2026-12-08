@@ -14,7 +14,7 @@ export default function Portrait({ who, size = 'large', className = '', eager = 
   );
 }
 
-/** Twee kleine ronde portretten naast elkaar. */
+/** De kleine ronde portretten van het team naast elkaar. */
 export function PortraitPair({ className = '' }) {
   return (
     <span className={`pt-pair ${className}`}>

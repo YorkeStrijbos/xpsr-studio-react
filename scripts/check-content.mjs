@@ -47,11 +47,15 @@ function walk(v, path, out) {
 // Alleen de eigen velden van een case (niet de aliassen, die zouden alles dubbel tellen).
 const CASE_KEYS = ['client', 'sector', 'title', 'services', 'result', 'outcome', 'intro', 'year', 'question', 'steps', 'made', 'results', 'quote'];
 const pages = [
-  ['/ (homepage)', walk({ HERO: HOME.HERO, PROOF: HOME.PROOF, TOGETHER: HOME.TOGETHER, ABOUT: HOME.ABOUT, FAQ: HOME.FAQ, CLOSING: HOME.CLOSING, FOOTER: HOME.FOOTER }, '', [])],
+  ['/ (homepage)', walk({ HERO: HOME.HERO, PROOF: HOME.PROOF, TOGETHER: HOME.TOGETHER, CLOSING: HOME.CLOSING, FOOTER: HOME.FOOTER }, '', [])],
   ['Portretten (homepage, over ons, contact, slot-CTA)', walk(TEAM, 'team', [])],
   ['/over-ons', walk(ABOUT_PAGE, '', [])],
   ['/contact', walk({ CONTACT_FLOW, CONTACT_ENDPOINT }, '', [])],
-  ...SECTORS_DATA.map((s) => [`/branches/${s.slug}`, walk(s, '', [])]),
+  // Branchevragen (eigen of de algemene) staan live maar zijn nog niet definitief: check.
+  ...SECTORS_DATA.map((s) => [
+    `/branches/${s.slug}`,
+    [...walk(s, '', []), ...(s.faq.length ? s.faq : HOME.FAQ.items).filter((f) => !/\[IN TE VULLEN/.test(f.a)).map((f, i) => ({ kind: 'check', path: `faq[${i}]`, text: short(f.q) }))],
+  ]),
   ...SERVICES.map((s) => [`/diensten/${s.slug}`, walk(s, '', [])]),
   ...CASES.map((c) => [`/cases/${c.slug}${c.placeholder ? ' (placeholder, noindex)' : ''}`, walk(Object.fromEntries(CASE_KEYS.map((k) => [k, c[k]])), '', [])]),
 ];

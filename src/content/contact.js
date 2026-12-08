@@ -57,7 +57,7 @@ export const CONTACT_FLOW = {
   privacy: 'We gebruiken je gegevens alleen om contact met je op te nemen.',
   // TODO XPSR: privacyverklaring; zodra de pagina er is, verschijnt de link naast de zin hierboven.
   privacyLink: { label: 'Privacyverklaring', to: '[IN TE VULLEN]' },
-  side: 'Je krijgt ons zelf aan de lijn.',
+  side: 'Eén vast aanspreekpunt, vanaf het eerste gesprek.',
   done: {
     // TODO XPSR: reactietermijn ("één werkdag"?). Zolang [IN TE VULLEN]: de korte kop.
     head: 'Staat. We nemen binnen [IN TE VULLEN] contact op.',

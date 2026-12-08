@@ -20,6 +20,7 @@ export const META = {
 export const HERO = {
   labelBefore: 'Content- en marketingbureau voor',
   head: 'Je bent beter dan je eruitziet.',
+  work: 'Bekijk ons werk ↓',
   sub: 'Zonde. XPSR is het content- en marketingbureau dat laat zien wat je echt in huis hebt. We bedenken het, maken het zelf en zorgen dat de juiste mensen het zien.',
 };
 
@@ -42,7 +43,7 @@ export const PROOF = {
   usps: [
     { icon: 'shield', text: 'VCA Vol gecertificeerd' },
     { icon: 'drone', text: 'Drone met C2-label, bevoegd voor A1, A2 en A3' },
-    { icon: 'people', text: 'Geen accountmanagers. Je belt direct met de maker' },
+    { icon: 'people', text: 'Eén vast aanspreekpunt dat je bedrijf kent' },
     { icon: 'reel', text: 'Bedenken, filmen, editen en adverteren door dezelfde mensen' },
     { icon: 'factory', text: 'Van bouwplaats tot borrel, in [AANTAL] branches' }, // [AANTAL] = aantal in woorden uit data/sectors.ts
     { icon: 'target', text: 'Vanuit Harderwijk, door heel Nederland' },
@@ -51,21 +52,21 @@ export const PROOF = {
 
 export const REEL = {
   label: 'Showreel',
-  head: ['Niemand kijkt je bedrijfsfilm.', 'Behalve als hij gemaakt is om gezien te worden.'],
-  body: 'Daarom maken we geen films voor op de plank. Elke video krijgt eerst een plan: voor wie hij is, waar hij komt te staan en wat hij moet opleveren. Dan pas gaat de camera aan.',
+  head: ['Elk shot heeft een doel.', 'Daarom blijft het hangen.'],
+  body: 'Elke productie krijgt eerst een plan: voor wie het is, waar het komt te staan en wat het moet opleveren. Pas dan gaat de camera aan.',
   button: 'Bekijk de reel',
 };
 
-// Manifest: vier stellingen, één tegelijk, dan het slot. Het verloop hoort bij deze sectie (zie Manifest.jsx).
+// Manifest: precies drie stellingen, één tegelijk, dan het slot in drie harde cuts (zie Manifest.jsx).
+// "Niemand solliciteert op een opsomming." staat op /diensten/wervingsvideo.
 export const MANIFEST = {
   label: 'Wat we vinden · Je mag het oneens zijn',
   lines: [
-    ['Likes betalen geen salarissen.', 'We sturen op sollicitaties, aanvragen en gasten. Hartjes zijn bijzaak.'],
-    ['Stockbeelden zijn leugens met een licentie.', 'We filmen jouw mensen, jouw vloer en jouw keuken. Nooit die van een ander.'],
-    ['Niemand solliciteert op een opsomming.', 'Mensen solliciteren op mensen. Dus laten we die zien.'],
+    ['Likes betalen geen rekeningen.', 'We sturen op aanvragen, klanten en gasten. Hartjes zijn bijzaak.'],
+    ['Stockbeelden zijn leugens met een licentie.', 'We laten jouw mensen, jouw plek en jouw product zien. Nooit die van een ander.'],
     ['Saai is het duurste wat je kunt posten.', 'Een post die niemand ziet, heb je voor niks betaald.'],
   ],
-  turn: 'Laat er licht zijn.',
+  turn: ['Licht.', 'Camera.', 'Actie.'],
 };
 
 // Wat we doen: één grote zin. {sleutel} verwijst naar een dienst in src/config/services.js (link en preview).
@@ -97,30 +98,27 @@ export const GOALS = {
 export const WORK = {
   head: ['Werk dat gezien is.', 'Echte mensen, echte vloeren. Geen stock.'],
   all: 'Al het werk',
+  cta: 'Dit ook voor jullie?',
 };
 
+// Samenwerken (8 december, letterlijk uit de brief; "passie" en "op maat" staan er bewust in, op verzoek van XPSR).
+// head[1] bevat "naadloos": dat woord krijgt het naad-effect (zie Together.jsx).
 export const TOGETHER = {
-  head: ['Een marketingafdeling.', 'Zonder vacature.'],
-  body: 'Wij maken, posten en adverteren voor je alsof we bij je in dienst zijn. Zonder sollicitatieronde.',
-  monthlyLabel: 'Maandelijks',
+  label: 'Samenwerken',
+  head: ['Jouw bedrijf, jouw manier.', 'Wij sluiten naadloos aan.'],
+  seam: 'naadloos',
+  body: 'Je runt je bedrijf op jouw manier, met passie en liefde voor wat je doet. Dan wil je geen bureau dat een standaardpakket over je heen gooit, maar een partner die precies op jou aansluit. Wij leren hoe jullie werken, praten jullie taal en passen ons aan jullie planning aan. Zo voelt het niet als uitbesteden, maar alsof we er altijd al bij hoorden.',
+  monthlyLabel: 'Drie vormen, altijd op maat',
   monthly: [
     { name: 'Werving', line: 'Een vacaturecampagne die blijft lopen. Video, vacature-ads en elke maand een rapport over sollicitaties.', price: '[IN TE VULLEN]' },
-    { name: 'Merk', line: 'Elke maand nieuwe content en een social kanaal dat loopt. Jullie hoeven niet zelf achter de camera of de planning.', price: '[IN TE VULLEN]' },
-    { name: 'Partner', line: 'Strategie, content, social beheer en advertenties, door dezelfde mensen. Elke maand bijsturen op wat werkt.', price: '[IN TE VULLEN]' },
+    { name: 'Merk', line: 'Elke maand nieuwe content en een social kanaal dat loopt, in jouw stijl. Zonder dat je zelf achter de camera of de planning hoeft.', price: '[IN TE VULLEN]' },
+    { name: 'Partner', line: 'Strategie, content, social beheer en advertenties, naadloos afgestemd op jouw team. Elke maand bijsturen op wat werkt.', price: '[IN TE VULLEN]' },
   ],
   project: 'Liever eerst één klus? Bedrijfsvideo · Ads Pack · Werving Pack · Launch Pack · Event Pack · Fotografie',
   guarantee: {
     head: ['Geen groei?', 'Dan is de volgende maand op ons.'],
     text: 'Geldt voor maandpartners. We vergelijken je bereik in Meta Insights met de drie maanden voordat we begonnen. Zo zeker zijn we van ons werk.',
   },
-};
-
-export const ABOUT = {
-  head: ['Twee makers.', 'Geen accountmanagers.'],
-  body: 'Je praat altijd met de mensen die het maken. Yorke doet strategie, klanten en fotografie. Liam doet film, productie en techniek. Waar een reclamebureau het beeld inkoopt, maken wij het zelf. Vanuit Harderwijk, door heel Nederland.',
-  link: 'Over ons en hoe we werken',
-  trust: 'VCA Vol · Drone A1/A2/A3 · Eigen klantportaal voor feedback en oplevering',
-  // De makers (naam, rol, portret, bellen) staan in src/data/team.ts.
 };
 
 // Alleen echte quotes, door XPSR aangeleverd: { text, name, role, company }. Leeg = sectie verborgen.
@@ -164,7 +162,7 @@ export const FAQ = {
 
 export const CLOSING = {
   label: 'Volgende stap',
-  team: 'Je krijgt ons zelf aan de lijn.',
+  team: 'Eén vast aanspreekpunt, vanaf het eerste gesprek.',
   whatsapp: { label: 'App ons', href: '[IN TE VULLEN]' }, // TODO XPSR: WhatsApp-link
   head: ['Genoeg gelezen.', 'Tijd om gezien te worden.'],
   call: { label: 'Bel Yorke', href: 'tel:+31655188054' },
