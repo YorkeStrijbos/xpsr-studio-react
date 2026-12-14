@@ -1,0 +1,143 @@
+/*
+ * Thema "licht" (14 december): witte achtergrond, rood en zwart als accent, geen groen.
+ * Alleen actief met <html data-theme="light"> (VITE_THEME=light; in development ?thema=licht).
+ * Het standaardontwerp (xpsr_Dark, git-tag xpsr_Dark) blijft ongewijzigd.
+ *
+ * Opbouw: de tokens draaien om (--black = paginagrond wit, --white = tekst inkt). Klikbaar wordt rood in plaats van
+ * groen. Blokken op beeld of op een verloop (hero, reel, manifest, doelen, garantie, footer, menu) blijven donker:
+ * daar zetten we de donkere tokens terug.
+ */
+:root[data-theme='light'] {
+  --black-rgb: 255 255 255;
+  --white-rgb: 20 20 20;
+  --surface: #F4F2EF;
+  --surface-2: #E9E6E1;
+  --grey: #6B665F; /* 5,6:1 op wit */
+  --grey-2: #3F3B37;
+  --green: #CA2B39; /* "klikbaar" is in dit thema rood: 5,2:1 op wit */
+  --green-rgb: 202 43 57;
+  --cream: #F6F3EE;
+  color-scheme: light;
+}
+
+/* Donkere blokken: de oorspronkelijke tokens terug (klikbaar blijft rood). */
+:root[data-theme='light'] :is(.ch-hero__card, .bp__hero, .dn__hero, .rl__stage, .mf, .gl__stage, .ch-guarantee, .ft, .cl__card, .menu, .cx, .ch-case__media, .vcur) {
+  --black-rgb: 11 11 11;
+  --white-rgb: 237 232 223;
+  --surface: #141414;
+  --surface-2: #1E1E1E;
+  --grey: #8B857E;
+  --grey-2: #B5AFA7;
+  /* Afgeleide tokens opnieuw, anders erven ze de waarde van :root (wit/inkt). */
+  --black: rgb(var(--black-rgb));
+  --white: rgb(var(--white-rgb));
+  --line: rgb(237 232 223 / 0.1);
+  color: var(--white);
+  color-scheme: dark;
+}
+
+/* De rode gloed onder de hero mengt op wit tot roze: in dit thema alleen de gloed achter de herokaart. */
+:root[data-theme='light'] .ch-proof__glow {
+  display: none;
+}
+
+:root[data-theme='light'] .ch-hero__leak {
+  bottom: -8svh;
+  opacity: 0.6;
+}
+
+/* Knoppen: primair rood met witte tekst en witte REC-stip; secundair zwart omlijnd (rood op donker). */
+:root[data-theme='light'] .btn--primary {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] .btn--primary:hover {
+  background: #B02231;
+  box-shadow: 0 8px 30px rgb(var(--red-rgb) / 0.3);
+}
+
+:root[data-theme='light'] .btn__dot svg {
+  stroke: var(--red);
+}
+
+:root[data-theme='light'] .on-cream .btn--primary {
+  background: #141414;
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] .on-cream .btn--primary .btn__dot svg {
+  stroke: #141414;
+}
+
+:root[data-theme='light'] .btn:not(.btn--primary) {
+  border-color: #141414;
+  color: #141414;
+}
+
+:root[data-theme='light'] .btn:not(.btn--primary):hover {
+  background: rgb(20 20 20 / 0.06);
+}
+
+:root[data-theme='light'] :is(.ch-hero__card, .rl__stage, .mf, .gl__stage, .ch-guarantee, .ft, .cl__card, .menu, .cx) .btn:not(.btn--primary) {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+:root[data-theme='light'] .vcur {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] :focus-visible {
+  outline-color: var(--red);
+}
+
+/* Nav: bovenaan op wit; na scrollen een witte balk met haarlijn. Links in inkt, actief en hover rood. */
+:root[data-theme='light'] .nav__inner {
+  color: #141414;
+}
+
+:root[data-theme='light'] .nav__link.is-active,
+:root[data-theme='light'] .nav__link:hover {
+  color: var(--red);
+}
+
+:root[data-theme='light'] .nav.is-solid .nav__inner {
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 1px rgb(20 20 20 / 0.08);
+}
+
+:root[data-theme='light'] .nav.is-menu .nav__inner {
+  background: #141414;
+  color: #EDE8DF;
+}
+
+:root[data-theme='light'] .nav__toggle {
+  background: #141414;
+}
+
+:root[data-theme='light'] .nav__toggle span {
+  background: #EDE8DF;
+}
+
+/* Markering tijdelijke inhoud: zichtbaar op wit. */
+:root[data-theme='light'] .is-markeer [data-mark] {
+  outline-color: #E4572E;
+}
+
+:root[data-theme='light'] .is-markeer [data-mark='dummy'] {
+  outline-color: #141414;
+}
+
+/* Branchepagina: de nav staat bovenaan over de video, dus daar in off-white tot hij een balk wordt. */
+:root[data-theme='light']:has(.bp__hero) .nav:not(.is-solid, .is-menu) {
+  --white-rgb: 237 232 223;
+  --white: rgb(var(--white-rgb));
+  --grey: #8B857E;
+  --grey-2: #B5AFA7;
+}
+
+:root[data-theme='light']:has(.bp__hero) .nav:not(.is-solid, .is-menu) .nav__inner {
+  color: #EDE8DF;
+}

@@ -28,6 +28,10 @@ Plan en voortgang: `docs/redesign-plan.md`. Dit bestand is leidend voor het desi
 - Sinds 8 december stuurt de sector alleen nog de keuze en H1 in de hero (blijft voorlopig, op verzoek van Yorke) en het vooraf invullen van de branche in het contactformulier. Doelen, reel-chip en cases op de homepage staan vast.
 - Herovideo: bronnen in `src/config/media.ts` (desktop mp4/webm, mobiel mp4, poster); de mobiele bron gaat op schermbreedte.
 
+## Thema's (14 december)
+- **xpsr_Dark** (git-tag `xpsr_Dark`, branch `xpsr-dark`): het standaardontwerp, zwart met groene knoppen en rode gloed. Live op de root.
+- **Licht**: witte achtergrond, rood en zwart als accent, geen groen. `src/styles/theme-light.css`, aan met `VITE_THEME=light` (in development `?thema=licht`, terug met `?thema=donker`). Blokken op beeld of verloop (hero, reel, manifest, doelen, garantie, footer, contactflow) blijven donker. Live onder `/licht/`. Screenshots: `node scripts/shots-licht.mjs [pad ...]`.
+
 ## Cijfers onder de hero
 - `PROOF.facts` in `content/home.js`: waarde, achtervoegsel, label en link naar het bewijs. Ze lopen op (1,8 s, easeOutExpo, 150 ms per kolom) zodra de rij voor 40% in beeld is. De eindwaarde staat altijd in de HTML (visueel verborgen span); alleen een aria-hidden span telt. Een cijfer met [IN TE VULLEN] wordt niet getoond.
 

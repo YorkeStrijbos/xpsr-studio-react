@@ -34,8 +34,9 @@ const contentGate = () => ({
 })
 
 // https://vite.dev/config/
-// Op GitHub Pages draait de site onder /xpsr-studio-react/ (zie scripts/deploy.sh).
+// Op GitHub Pages draait de site onder /xpsr-studio-react/ (zie scripts/deploy.sh); de lichte versie onder .../licht/
+// (BASE_PATH). Thema: VITE_THEME=light (zie src/main.jsx en src/styles/theme-light.css).
 export default defineConfig({
-  base: process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/',
+  base: process.env.BASE_PATH ?? (process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/'),
   plugins: [react(), prerendered(), contentGate()],
 })

@@ -14,7 +14,7 @@ import { SECTORS_DATA } from '../src/data/sectors.ts';
 import { PAGES, HARDERWIJK } from '../src/data/services.ts';
 import { SITE_URL } from '../src/config/site.js';
 
-const BASE = process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/';
+const BASE = process.env.BASE_PATH ?? (process.env.GITHUB_PAGES ? '/xpsr-studio-react/' : '/');
 const PORT = 4791;
 
 // De homepage als laatste: vite preview valt voor onbekende paden terug op dist/index.html, en die moet tot het
