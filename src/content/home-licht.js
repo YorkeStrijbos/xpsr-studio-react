@@ -7,11 +7,7 @@
 export const LX_HERO = {
   labelBefore: 'Content- en marketingbureau voor',
   sound: 'Speel de showreel af met geluid',
-  chips: [
-    { icon: 'Clock', text: '30 minuten' },
-    { icon: 'ListChecks', text: '3 verbeterpunten' },
-    { icon: 'BadgeCheck', text: 'Geen verplichtingen' },
-  ],
+  full: 'Bekijk de volledige showreel',
 };
 
 export const LX_REEL = { head: 'Elk shot heeft een doel.', play: 'Bekijk met geluid' };

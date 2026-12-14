@@ -45,11 +45,14 @@ function useClips() {
 }
 
 /*
- * De showreel als achtergrond: eerst het posterframe (de LCP), de Vimeo-speler pas als de pagina geladen is, en
- * zichtbaar zodra hij speelt. Schaalt als object-fit: cover (16:9). Reduced motion: alleen het posterframe.
+ * De showreel als achtergrond: eerst het posterframe (de LCP), de Vimeo-speler pas als de pagina geladen is. Hij
+ * loopt van 5 s tot het einde min 5 s (SHOWREEL_VIMEO.trim), via de postMessage-API van Vimeo: bij elke timeupdate
+ * voorbij het eind terug naar het begin. Zichtbaar zodra hij voorbij het begin speelt. Schaalt als object-fit: cover.
+ * Reduced motion: alleen het posterframe.
  */
 function VimeoBackground() {
   const reduced = useReducedMotion();
+  const frame = useRef(null);
   const [mount, setMount] = useState(false);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -62,17 +65,44 @@ function VimeoBackground() {
     window.addEventListener('load', go, { once: true });
     return () => window.removeEventListener('load', go);
   }, [reduced]);
+
+  useEffect(() => {
+    if (!mount) return;
+    const { trim } = SHOWREEL_VIMEO;
+    const send = (method, value) => frame.current?.contentWindow?.postMessage(JSON.stringify(value === undefined ? { method } : { method, value }), 'https://player.vimeo.com');
+    const onMessage = (e) => {
+      if (e.origin !== 'https://player.vimeo.com' || e.source !== frame.current?.contentWindow) return;
+      let msg;
+      try {
+        msg = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (msg.event === 'ready') {
+        send('addEventListener', 'timeupdate');
+        send('setCurrentTime', trim);
+      }
+      if (msg.event === 'timeupdate') {
+        const { seconds, duration } = msg.data ?? {};
+        if (seconds < trim - 0.5 || (duration && seconds >= duration - trim)) send('setCurrentTime', trim);
+        else if (seconds >= trim) setShown(true);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [mount]);
+
   return (
     <div className="lx-vimeo" aria-hidden="true">
       <img src={SHOWREEL_VIMEO.poster} alt="" className="lx-media" fetchPriority="high" />
       {mount && (
         <iframe
+          ref={frame}
           className={`lx-vimeo__frame ${shown ? 'is-on' : ''}`}
           src={SHOWREEL_VIMEO.background(SHOWREEL_VIMEO.id)}
           title={SHOWREEL_VIMEO.title}
           allow="autoplay; fullscreen; picture-in-picture"
           tabIndex={-1}
-          onLoad={() => setTimeout(() => setShown(true), 600)}
         />
       )}
     </div>
@@ -98,13 +128,9 @@ function Hero() {
           </h1>
           <div className="lx-hero__cta">
             <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
-            <ul className="lx-chips" aria-label="Wat je krijgt">
-              {LX_HERO.chips.map((c) => (
-                <li key={c.text}>
-                  <Chip icon={c.icon}>{c.text}</Chip>
-                </li>
-              ))}
-            </ul>
+            <Btn variant="secondary" onClick={openReel} className="lx-hero__reel">
+              {LX_HERO.full}
+            </Btn>
           </div>
         </div>
       </div>

@@ -732,3 +732,18 @@ picture.lx-media,
 .lx-hero__cta .lx-chips {
   justify-content: center;
 }
+
+/* Tweede knop in de hero: witte omlijning op de video. */
+.lx-hero .lx-hero__reel {
+  min-height: 56px;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.lx-hero .lx-hero__reel:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+@media (max-width: 600px) {
+  .lx-hero .lx-hero__cta { width: 100%; flex-direction: column; align-items: stretch; }
+}

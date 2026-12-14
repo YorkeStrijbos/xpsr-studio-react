@@ -32,7 +32,9 @@ export function heroSources(width: number) {
 export const SHOWREEL_VIMEO = {
   id: '1127917436',
   title: 'XPSR Studio Showreel',
+  // Achtergrond in de hero: de eerste en laatste 5 s overslaan (loop van 5 s tot het einde min 5 s).
+  trim: 5,
   poster: 'https://i.vimeocdn.com/video/2070777331-55fef6dcd44d12937452410aa53031e4d0c9fd9318057a091e4507efbbcccbd9-d_1920x1080',
-  background: (id: string) => `https://player.vimeo.com/video/${id}?background=1&dnt=1`,
+  background: (id: string) => `https://player.vimeo.com/video/${id}?background=1&dnt=1#t=5s`,
   withSound: (id: string) => `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`,
 };
