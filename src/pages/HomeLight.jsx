@@ -7,7 +7,7 @@ import Btn from '../components/Btn.jsx';
 import Picker from '../components/Picker.jsx';
 import JsonLd from '../components/JsonLd.jsx';
 import Clip from '../components/lx/Clip.jsx';
-import Icon, { Chip } from '../components/lx/Icon.jsx';
+import Icon from '../components/lx/Icon.jsx';
 import { LX_GOALS, LX_HERO, LX_PROOF, LX_SECTOR_ICONS, LX_SECTORS, LX_SERVICES, LX_TOGETHER, LX_WORK } from '../content/home-licht.js';
 import { HERO } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
@@ -46,8 +46,8 @@ function useClips() {
 
 /*
  * De showreel als achtergrond: eerst het posterframe (de LCP), de Vimeo-speler pas als de pagina geladen is. Hij
- * loopt van 5 s tot het einde min 5 s (SHOWREEL_VIMEO.trim), via de postMessage-API van Vimeo: bij elke timeupdate
- * voorbij het eind terug naar het begin. Zichtbaar zodra hij voorbij het begin speelt. Schaalt als object-fit: cover.
+ * loopt van 5 s tot het einde min 5 s (SHOWREEL_VIMEO.trim), via de postMessage-API van Vimeo: bij elke voortgang
+ * (playProgress) voorbij het eind terug naar het begin. Zichtbaar zodra hij voorbij het begin speelt. Schaalt als object-fit: cover.
  * Reduced motion: alleen het posterframe.
  */
 function VimeoBackground() {
@@ -69,7 +69,14 @@ function VimeoBackground() {
   useEffect(() => {
     if (!mount) return;
     const { trim } = SHOWREEL_VIMEO;
+    let subscribed = false;
     const send = (method, value) => frame.current?.contentWindow?.postMessage(JSON.stringify(value === undefined ? { method } : { method, value }), 'https://player.vimeo.com');
+    // Het "ready"-bericht kan al voorbij zijn: aanmelden tot de eerste voortgang binnenkomt.
+    const subscribe = () => {
+      send('addEventListener', 'playProgress');
+      send('setCurrentTime', trim);
+    };
+    const retry = setInterval(() => (subscribed ? clearInterval(retry) : subscribe()), 500);
     const onMessage = (e) => {
       if (e.origin !== 'https://player.vimeo.com' || e.source !== frame.current?.contentWindow) return;
       let msg;
@@ -78,18 +85,20 @@ function VimeoBackground() {
       } catch {
         return;
       }
-      if (msg.event === 'ready') {
-        send('addEventListener', 'timeupdate');
-        send('setCurrentTime', trim);
-      }
-      if (msg.event === 'timeupdate') {
+      if (msg.event === 'ready') subscribe();
+      // Vimeo meldt de voortgang als "playProgress" (de nieuwere naam is "timeupdate").
+      if (msg.event === 'playProgress' || msg.event === 'timeupdate') {
+        subscribed = true;
         const { seconds, duration } = msg.data ?? {};
         if (seconds < trim - 0.5 || (duration && seconds >= duration - trim)) send('setCurrentTime', trim);
-        else if (seconds >= trim) setShown(true);
+        else setShown(true);
       }
     };
     window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
+    return () => {
+      clearInterval(retry);
+      window.removeEventListener('message', onMessage);
+    };
   }, [mount]);
 
   return (

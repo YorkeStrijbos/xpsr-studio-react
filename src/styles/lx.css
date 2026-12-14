@@ -734,13 +734,13 @@ picture.lx-media,
 }
 
 /* Tweede knop in de hero: witte omlijning op de video. */
-.lx-hero .lx-hero__reel {
+:root[data-theme='light'] .lx-hero .btn.lx-hero__reel {
   min-height: 56px;
   border-color: #FFFFFF;
   color: #FFFFFF;
 }
 
-.lx-hero .lx-hero__reel:hover {
+:root[data-theme='light'] .lx-hero .btn.lx-hero__reel:hover {
   background: rgb(255 255 255 / 0.12);
 }
 
