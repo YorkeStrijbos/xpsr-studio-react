@@ -7,7 +7,36 @@
  * groen. Blokken op beeld of op een verloop (hero, reel, manifest, doelen, garantie, footer, menu) blijven donker:
  * daar zetten we de donkere tokens terug.
  */
+/* ---------- Design tokens van het lichte thema (één bron; zie ook src/styles/lx.css) ---------- */
 :root[data-theme='light'] {
+  /* Radii: alleen deze drie, plus 50% voor ronde dots en avatars. Genest: binnenradius = buiten min padding. */
+  --r-lg: 20px; /* media-kaarten en grote blokken */
+  --r-md: 12px; /* kleine kaarten, previews, icoontegels */
+  --r-pill: 999px; /* knoppen en pills */
+  /* Eén marge voor alles: hero, reel, kaarten, nav en de tekstrand. */
+  --edge: clamp(16px, 2.5vw, 40px);
+  --section-pad: clamp(56px, 6vw, 96px);
+  /* Typeschaal: verder niets. Gewichten alleen 400 en 500. */
+  --t-display: clamp(56px, 7.5vw, 112px);
+  --t-h2: clamp(40px, 5vw, 72px);
+  --t-h3: 28px;
+  --t-body-l: 19px;
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-label: 12px;
+  /* Bestaande tokens volgen de schaal en de radii. */
+  --fs-label: var(--t-label);
+  --fs-small: var(--t-small);
+  --fs-body: var(--t-body);
+  --radius: var(--r-lg);
+  --radius-sm: var(--r-md);
+  --radius-btn: var(--r-md);
+  --radius-pill: var(--r-pill);
+  --radius-input: var(--r-md);
+  --inset: var(--edge);
+  --gutter: var(--edge);
+  --max: none;
+
   --black-rgb: 255 255 255;
   --white-rgb: 20 20 20;
   --surface: #F4F2EF;
@@ -87,6 +116,12 @@
 :root[data-theme='light'] .vcur {
   background: var(--red);
   color: #FFFFFF;
+  font-size: var(--t-label);
+  border-radius: var(--r-pill);
+}
+
+:root[data-theme='light'] :is(.skip-link, strong, b) {
+  font-weight: 500;
 }
 
 :root[data-theme='light'] :focus-visible {
@@ -140,4 +175,173 @@
 
 :root[data-theme='light']:has(.bp__hero) .nav:not(.is-solid, .is-menu) .nav__inner {
   color: #EDE8DF;
+}
+
+/* ---------- Typeschaal en radii buiten de homepage-secties (nav, knoppen) ---------- */
+:root[data-theme='light'] .btn {
+  min-height: 48px;
+  font-size: var(--t-body);
+  border-radius: var(--r-pill);
+}
+
+:root[data-theme='light'] .btn__dot {
+  border-radius: 50%;
+}
+
+/* Nav: dezelfde marge als de kaarten, ook als balk. Het logo staat bovenaan op de tekstrand. */
+:root[data-theme='light'] .nav {
+  padding: 8px var(--edge);
+}
+
+:root[data-theme='light'] .nav__inner {
+  max-width: none;
+  margin: 0;
+  padding-inline: 0;
+  border-radius: var(--r-lg);
+  transition: padding var(--dur-fast) var(--ease-reveal);
+}
+
+:root[data-theme='light'] .nav.is-solid .nav__inner {
+  padding-inline: 16px;
+}
+
+:root[data-theme='light'] .nav__link {
+  font-size: var(--t-small);
+}
+
+:root[data-theme='light'] .wordmark {
+  font-size: var(--t-body-l);
+  font-weight: 500;
+}
+
+:root[data-theme='light'] .nav__toggle,
+:root[data-theme='light'] .media-toggle {
+  border-radius: 50%;
+}
+
+:root[data-theme='light'] .pick__list {
+  border-radius: var(--r-md);
+}
+
+/* ---------- Footer (Footer.jsx, FooterLight) ---------- */
+.lf {
+  padding: var(--section-pad) var(--edge) var(--edge);
+}
+
+.lf__closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: var(--section-pad);
+}
+
+.lf__head {
+  max-width: 14ch;
+  margin: 0;
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.lf__muted {
+  color: var(--grey);
+}
+
+.lf__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 48px 32px;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(60% 80% at 100% 100%, rgb(202 43 57 / 0.55), rgb(94 11 20 / 0.35) 45%, transparent 75%),
+    #141414;
+  color: #EDE8DF;
+  font-size: var(--t-small);
+}
+
+.lf__logo {
+  width: clamp(120px, 14vw, 200px);
+  height: auto;
+}
+
+.lf__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.lf__cols ul,
+.lf__socials {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lf__cols a:hover,
+.lf__socials a:hover {
+  color: var(--red);
+}
+
+.lf__lbl {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8B857E;
+}
+
+.lf__contact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lf__contact address {
+  font-style: normal;
+}
+
+.lf__base {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(237 232 223 / 0.12);
+}
+
+.lf__socials {
+  grid-auto-flow: column;
+}
+
+.lf__socials a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: rgb(237 232 223 / 0.08);
+}
+
+.lf__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  color: #8B857E;
+}
+
+@media (max-width: 900px) {
+  .lf__card,
+  .lf__cols {
+    grid-template-columns: 1fr;
+  }
 }

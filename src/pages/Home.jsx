@@ -12,11 +12,18 @@ import { organization } from '../lib/schema.js';
 import Work from '../components/clean/Work.jsx';
 import Together from '../components/clean/Together.jsx';
 import { usePageTitle } from '../lib/usePageTitle.js';
+import { isLight } from '../lib/theme.js';
+import HomeLight from './HomeLight.jsx';
 import { scrollToElement } from '../lib/scroll.js';
 import '../styles/clean.css';
 
-/* Homepage, rustig en clean (opbouw naar identia). Volgorde en achtergronden: docs/redesign-plan.md. */
+/* Homepage, rustig en clean (opbouw naar identia). Volgorde en achtergronden: docs/redesign-plan.md.
+   Het lichte thema heeft een eigen, kortere opbouw (pages/HomeLight.jsx); xpsr_Dark blijft deze. */
 export default function Home() {
+  return isLight() ? <HomeLight /> : <HomeDark />;
+}
+
+function HomeDark() {
   usePageTitle(null);
   const { hash } = useLocation();
 
