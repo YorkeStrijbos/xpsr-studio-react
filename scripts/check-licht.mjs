@@ -27,7 +27,7 @@ for (const w of [1512, 1280, 390]) {
     localStorage.setItem('xpsr-sector', 'recreatie');
   });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
   await wait(1200);
   const H0 = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < H0; y += 400) {

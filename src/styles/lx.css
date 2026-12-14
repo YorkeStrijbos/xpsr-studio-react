@@ -78,9 +78,40 @@
   color: #FFFFFF;
 }
 
-.lx-hero__video {
+/* De showreel (Vimeo) als achtergrond: 16:9 geschaald als object-fit: cover. */
+.lx-vimeo {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+}
+
+.lx-vimeo__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  border: 0;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.lx-vimeo__frame.is-on {
+  opacity: 1;
+}
+
+/* Klikvlak over het hele beeld, onder de tekst en knoppen. */
+.lx-hero__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 /* Alleen onderaan: zwart van 0 naar 60%, voor de leesbaarheid. */
@@ -94,13 +125,18 @@
 
 .lx-hero__text {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   left: var(--edge);
   right: var(--edge);
   bottom: var(--edge);
   display: grid;
   justify-items: start;
   gap: 16px;
+  pointer-events: none;
+}
+
+.lx-hero__text > * {
+  pointer-events: auto;
 }
 
 .lx-hero__for .pick__btn {
@@ -147,36 +183,10 @@
   scale: 1.06;
 }
 
-/* ---------- 2 Showreel en 3 Werk: zwart ---------- */
+/* ---------- 2 Werk: zwart ---------- */
 .lx-dark {
   background: #0B0B0B;
   color: #FFFFFF;
-}
-
-.lx-reel__stage {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  background: #0B0B0B;
-  cursor: pointer;
-}
-
-.lx-reel__stage > * {
-  position: absolute;
-  inset: 0;
-}
-
-.lx-reel__bar,
-.lx-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px var(--edge);
 }
 
 .lx-icon-btn {
@@ -337,4 +347,57 @@
 @media (max-width: 600px) {
   .lx-cta__line { flex-direction: column; }
   .lx-cta__line .lx-sep::before { content: none; }
+}
+
+/* ---------- Laat er licht zijn (components/lx/Licht.jsx) ---------- */
+.lx-licht {
+  background: #0B0B0B;
+  color: #FFFFFF;
+}
+
+.lx-licht__pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Het licht: een witte cirkel vanuit het midden die het hele scherm vult. */
+.lx-licht__bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260vmax;
+  height: 260vmax;
+  margin: -130vmax 0 0 -130vmax;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform: scale(0);
+}
+
+.lx-licht__list {
+  position: absolute;
+  inset: 0 var(--edge);
+  display: grid;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lx-licht__item {
+  grid-area: 1 / 1;
+  max-width: 18ch;
+}
+
+.lx-licht__item--turn {
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-licht__pin { height: auto; }
+  .lx-licht__bloom { display: none; }
+  .lx-licht__list { position: static; display: grid; gap: var(--section-pad); padding: var(--section-pad) var(--edge) 0; }
+  .lx-licht__item { grid-area: auto; }
+  .lx-licht__item--turn { margin: 0 calc(-1 * var(--edge)); padding: var(--section-pad) var(--edge); background: #FFFFFF; color: #0B0B0B; }
 }

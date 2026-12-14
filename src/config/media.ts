@@ -23,3 +23,16 @@ export function heroSources(width: number) {
     { src: HERO_VIDEO.desktop.mp4, type: 'video/mp4' },
   ];
 }
+
+/*
+ * Showreel op Vimeo (lichte homepage, 14 december): de hero speelt hem muted als achtergrond (background=1, zonder
+ * bediening); een klik opent hem met geluid (Reel.jsx). dnt=1: geen tracking-cookies van Vimeo.
+ * poster: het Vimeo-thumbnail in 1920x1080, voor de eerste indruk (LCP) en bij reduced motion.
+ */
+export const SHOWREEL_VIMEO = {
+  id: '1127917436',
+  title: 'XPSR Studio Showreel',
+  poster: 'https://i.vimeocdn.com/video/2070777331-55fef6dcd44d12937452410aa53031e4d0c9fd9318057a091e4507efbbcccbd9-d_1920x1080',
+  background: (id: string) => `https://player.vimeo.com/video/${id}?background=1&dnt=1`,
+  withSound: (id: string) => `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`,
+};

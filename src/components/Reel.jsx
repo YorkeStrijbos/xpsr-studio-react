@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { getMotion } from '../lib/media.js';
 import { SLOTS } from '../data/media.js';
 import { lockScroll } from '../lib/scroll.js';
+import { isLight } from '../lib/theme.js';
+import { SHOWREEL_VIMEO } from '../config/media.ts';
 import '../styles/reel.css';
 
 const ReelContext = createContext(() => {});
@@ -67,11 +69,24 @@ function ReelDialog({ open, onClose }) {
       }}
     >
       <div className="reel__frame">
+        {/* Licht thema: de showreel van Vimeo, met geluid. Alleen in de DOM als hij open is (sluiten stopt het geluid). */}
+        {isLight() ? (
+          open && (
+            <iframe
+              className="reel__video"
+              src={SHOWREEL_VIMEO.withSound(SHOWREEL_VIMEO.id)}
+              title={SHOWREEL_VIMEO.title}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+            />
+          )
+        ) : (
         <video ref={videoRef} className="reel__video" poster={m.poster} controls playsInline loop preload="none">
           {open && <source src={REEL.file} type="video/mp4" />}
           {open && <source src={m.mp4} type="video/mp4" />}
           {open && m.webm && <source src={m.webm} type="video/webm" />}
         </video>
+        )}
       </div>
       <button type="button" className="reel__close btn" onClick={() => dialogRef.current.close()}>
         Sluiten
