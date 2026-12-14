@@ -2,43 +2,46 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ApertureLink } from '../components/Aperture.jsx';
 import { useOpenReel } from '../components/Reel.jsx';
+import { Picture } from '../components/Media.jsx';
 import Btn from '../components/Btn.jsx';
 import Picker from '../components/Picker.jsx';
 import JsonLd from '../components/JsonLd.jsx';
 import Clip from '../components/lx/Clip.jsx';
-import Icon from '../components/lx/Icon.jsx';
-import Cta from '../components/lx/Cta.jsx';
-import Licht from '../components/lx/Licht.jsx';
-import { LX_CLIENTS, LX_HERO, LX_SERVICES, LX_WORK } from '../content/home-licht.js';
+import Icon, { Chip } from '../components/lx/Icon.jsx';
+import { LX_GOALS, LX_HERO, LX_PROOF, LX_SECTOR_ICONS, LX_SECTORS, LX_SERVICES, LX_TOGETHER, LX_WORK } from '../content/home-licht.js';
 import { HERO } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { SHOWREEL_VIMEO } from '../config/media.ts';
-import { useReducedMotion } from '../lib/motion.js';
+import { GOALS } from '../config/goals.js';
 import { SECTORS, useSector } from '../lib/sector.jsx';
-import { getSector } from '../data/sectors.ts';
+import { SECTORS_DATA, getSector } from '../data/sectors.ts';
 import { getCase } from '../data/cases.ts';
+import { getMotion } from '../lib/media.js';
 import { organization } from '../lib/schema.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { scrollToElement } from '../lib/scroll.js';
+import { prefersReducedMotion, useReducedMotion } from '../lib/motion.js';
+import Licht from '../components/lx/Licht.jsx';
 import '../styles/lx.css';
 
 /*
- * Homepage van het lichte thema (14 december, derde ronde): video vertelt het verhaal, tekst is alleen navigatie.
- * Precies: hero (schermvullend, de showreel van Vimeo), werk (zwart), "Laat er licht zijn" (zwart naar wit),
- * diensten (wit), klanten (wit), CTA (rood); de
- * footer staat in Footer.jsx. Geen glows, blobs, grain of verlopen behalve de zwarte gradient onder in de hero.
- * De hero is de showreel: muted op de achtergrond, een klik (overal op het beeld of op "Reel") speelt hem af met
- * geluid. Elke clip hooguit één keer op de pagina. xpsr_Dark gebruikt deze pagina niet.
+ * Homepage van het lichte thema (14 december, de simpele variant): hero (de showreel van Vimeo, klikbaar voor geluid),
+ * cijfers, "Laat er licht zijn", wat we doen, branches, doelen, werk, samenwerken; de slot-CTA staat in de footer.
+ * Maten, radii en marges komen uit de tokens in src/styles/theme-light.css. Elke clip staat hooguit één keer op de
+ * pagina; wie geen clip meer over heeft toont een still.
+ * xpsr_Dark gebruikt deze pagina niet (zie pages/Home.jsx).
  */
 
 const WORK = LX_WORK.cases.map((w) => ({ ...w, c: getCase(w.slug) })).filter((w) => w.c);
-const BASE = import.meta.env.BASE_URL;
+const fmt = (v) => new Intl.NumberFormat('nl-NL').format(v);
 
-/** Clips voor de werktegels, elk hooguit één keer (de hero is de Vimeo-showreel). */
+/** Clips voor werk en branches, elk hooguit één keer (de hero is de Vimeo-showreel). */
 function useClips() {
   const used = new Set();
   const take = (name) => (name && !used.has(name) ? (used.add(name), name) : null);
-  return { cases: Object.fromEntries(WORK.map((w) => [w.slug, take(w.clip) ?? take(w.c.heroMotion)])) };
+  const cases = Object.fromEntries(WORK.map((w) => [w.slug, take(w.clip ?? w.c.heroMotion)]));
+  const sectors = Object.fromEntries(SECTORS_DATA.map((b) => [b.slug, take(b.media?.motion)]));
+  return { cases, sectors };
 }
 
 /*
@@ -80,62 +83,84 @@ function Hero() {
   const { sector, setSector } = useSector();
   const openReel = useOpenReel();
   return (
-    <section className="lx-hero" aria-labelledby="hero-title" data-cursor="kijk">
-      <VimeoBackground />
-      {/* Het hele beeld is klikbaar: speelt de showreel af met geluid. */}
-      <button type="button" className="lx-hero__hit" onClick={openReel} aria-label={LX_HERO.sound} />
-      <div className="lx-hero__text">
-        <p className="lx-small lx-hero__for">
-          {LX_HERO.before} <Picker value={sector} options={SECTORS} onChange={setSector} label="Kies je branche" />
-        </p>
-        <h1 id="hero-title" className="lx-display">
-          {getSector(sector)?.h1 ?? HERO.head}
-        </h1>
-        <div className="lx-hero__cta">
-          <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
-          <button type="button" className="lx-play" onClick={openReel}>
-            <span className="lx-play__dot" aria-hidden="true">
-              <Icon name="Play" />
-            </span>
-            {LX_HERO.reel}
-          </button>
+    <section className="lx-hero" aria-labelledby="hero-title">
+      <div className="lx-hero__card" data-cursor="kijk">
+        <VimeoBackground />
+        <div className="lx-hero__shade" aria-hidden="true" />
+        {/* Het hele beeld is klikbaar: speelt de showreel af met geluid. */}
+        <button type="button" className="lx-hero__hit" onClick={openReel} aria-label={LX_HERO.sound} />
+        <div className="lx-hero__text">
+          <p className="lx-label lx-hero__label">
+            {LX_HERO.labelBefore} <Picker value={sector} options={SECTORS} onChange={setSector} label="Kies je sector" />
+          </p>
+          <h1 id="hero-title" className="lx-display">
+            {getSector(sector)?.h1 ?? HERO.head}
+          </h1>
+          <div className="lx-hero__cta">
+            <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
+            <ul className="lx-chips" aria-label="Wat je krijgt">
+              {LX_HERO.chips.map((c) => (
+                <li key={c.text}>
+                  <Chip icon={c.icon}>{c.text}</Chip>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function WorkTile({ w, clip, big }) {
+function Stat({ s }) {
   const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    el.textContent = '0';
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - t0) / 1600);
+        el.textContent = t < 1 ? fmt(Math.floor(s.value * (1 - 2 ** (-10 * t)))) : fmt(s.value);
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [s.value]);
   return (
-    <li className={big ? 'lx-tile lx-tile--big' : 'lx-tile'}>
-      <ApertureLink ref={ref} to={`/cases/${w.slug}`} className="lx-tile__link" data-cursor="bekijk">
-        {/* TODO XPSR: clip voor elke case (public/video/README.md); tot dan een still. */}
-        <Clip name={clip ?? undefined} still={clip ? undefined : w.c.cover?.name} alt={w.c.cover?.alt ?? ''} />
-        <p className="lx-small lx-tile__meta">
-          <span>{w.c.client}</span>
-          <span className="lx-sep">{w.c.branch}</span>
-        </p>
-      </ApertureLink>
+    <li className="lx-stat">
+      <span className="lx-stat__n" role="text" aria-label={`${fmt(s.value)}${s.suffix} ${s.label}`}>
+        <span ref={ref} aria-hidden="true">
+          {fmt(s.value)}
+        </span>
+        <span aria-hidden="true">{s.suffix}</span>
+      </span>
+      <span className="lx-small lx-muted" aria-hidden="true">
+        {s.label}
+      </span>
     </li>
   );
 }
 
-function Work({ clips }) {
+function Proof() {
   return (
-    <section id="werk" className="lx-dark lx-work" aria-label={LX_WORK.label}>
-      <div className="lx-bar">
-        <p className="lx-small">{LX_WORK.label}</p>
-        <ApertureLink to="/cases" className="lx-link">
-          {LX_WORK.all}
-          <Icon name="ArrowRight" />
-        </ApertureLink>
+    <section className="lx-sec lx-proof" aria-label="In cijfers">
+      <div className="lx-c">
+        <ul className="lx-stats">
+          {LX_PROOF.stats.map((s) => (
+            <Stat key={s.label} s={s} />
+          ))}
+        </ul>
       </div>
-      <ul className="lx-tiles">
-        {WORK.map((w, i) => (
-          <WorkTile key={w.slug} w={w} clip={clips[w.slug]} big={i === 0} />
-        ))}
-      </ul>
     </section>
   );
 }
@@ -143,33 +168,169 @@ function Work({ clips }) {
 function Services() {
   return (
     <section id="wat-we-doen" className="lx-sec" aria-labelledby="wd-title">
-      <h2 id="wd-title" className="lx-h2">
-        {LX_SERVICES.head}
-      </h2>
-      <ul className="lx-services">
-        {LX_SERVICES.items.map((t) => (
-          <li key={t.name}>
-            <ApertureLink to={t.to} className="lx-service">
-              <Icon name={t.icon} size="tile" />
-              {t.name}
-            </ApertureLink>
-          </li>
-        ))}
-      </ul>
+      <div className="lx-c">
+        <div className="lx-head">
+          <h2 id="wd-title" className="lx-h2">
+            {LX_SERVICES.head}
+          </h2>
+        </div>
+        <ul className="lx-tiles">
+          {LX_SERVICES.tiles.map((t) => (
+            <li key={t.name}>
+              <ApertureLink to={t.to} className="lx-tilelink">
+                <Icon name={t.icon} size="tile" />
+                <span className="lx-body">{t.name}</span>
+                <Icon name="ArrowUpRight" className="lx-arrow" />
+              </ApertureLink>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
 
-function Clients() {
+function SectorTile({ b, clip }) {
+  const ref = useRef(null);
   return (
-    <section className="lx-clients" aria-label="Klanten">
-      <ul>
-        {LX_CLIENTS.map((c) => (
-          <li key={c.file}>
-            <img src={`${BASE}logos/${c.file}`} alt={c.name} height="32" loading="lazy" data-mark="check" />
-          </li>
-        ))}
-      </ul>
+    <li>
+      <ApertureLink ref={ref} to={`/branches/${b.slug}`} className="lx-tilelink lx-sector">
+        {/* TODO XPSR: loop van 3 tot 5 s per branche (public/video/branche-<slug>.mp4); speelt bij hover. */}
+        {clip && <Clip name={clip} play="hover" hoverRoot={ref} className="lx-sector__clip" />}
+        <Icon name={LX_SECTOR_ICONS[b.slug] ?? 'Building'} size="tile" />
+        <span className="lx-body">{b.shortName}</span>
+        <Icon name="ArrowUpRight" className="lx-arrow" />
+      </ApertureLink>
+    </li>
+  );
+}
+
+function Sectors({ clips }) {
+  return (
+    <section id="branches" className="lx-sec" aria-labelledby="br-title">
+      <div className="lx-c">
+        <div className="lx-head lx-head--row">
+          <h2 id="br-title" className="lx-h2">
+            {LX_SECTORS.head}
+          </h2>
+          <ApertureLink to="/branches" className="lx-link">
+            {LX_SECTORS.all}
+            <Icon name="ArrowRight" />
+          </ApertureLink>
+        </div>
+        <ul className="lx-tiles lx-tiles--4">
+          {SECTORS_DATA.map((b) => (
+            <SectorTile key={b.slug} b={b} clip={clips[b.slug]} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Goals() {
+  const [id, setId] = useState(LX_GOALS.items[0].id);
+  const g = LX_GOALS.items.find((x) => x.id === id);
+  const media = GOALS.find((x) => x.id === id)?.media;
+  const poster = media?.type === 'motion' ? getMotion(media.name).poster : null;
+  return (
+    <section id="doel" className="lx-sec" aria-labelledby="gl-title">
+      <div className="lx-c">
+        <h2 id="gl-title" className="lx-h2 lx-head">
+          {LX_GOALS.head}
+        </h2>
+        <div className="lx-tabs" role="tablist" aria-label="Doelen">
+          {LX_GOALS.items.map((x) => (
+            <button key={x.id} type="button" role="tab" id={`tab-${x.id}`} aria-selected={x.id === id} aria-controls="gl-panel" className="lx-tab" onClick={() => setId(x.id)}>
+              <Icon name={x.icon} />
+              {x.tab}
+            </button>
+          ))}
+        </div>
+        <div id="gl-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="lx-goal">
+          <div className="lx-goal__media">
+            {poster ? <img src={poster} alt="" className="lx-media" /> : media?.type === 'still' ? <Picture name={media.name} alt="" sizes="50vw" imgClassName="lx-media" /> : null}
+          </div>
+          <div className="lx-goal__text">
+            <p className="lx-h2">{g.claim}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WorkCard({ w, clip, big }) {
+  const ref = useRef(null);
+  return (
+    <li className={big ? 'lx-case lx-case--big' : 'lx-case'}>
+      <ApertureLink ref={ref} to={`/cases/${w.slug}`} className="lx-case__link" data-cursor="bekijk">
+        <div className="lx-case__media">
+          <Clip name={clip ?? undefined} still={clip ? undefined : w.c.cover?.name} alt={w.c.cover?.alt ?? ''} play="hover" hoverRoot={ref} />
+        </div>
+        <h3 className={big ? 'lx-h3' : 'lx-body-l'}>{w.c.client}</h3>
+      </ApertureLink>
+    </li>
+  );
+}
+
+function Work({ clips }) {
+  return (
+    <section id="werk" className="lx-sec" aria-labelledby="wk-title">
+      <div className="lx-c">
+        <div className="lx-head lx-head--row">
+          <h2 id="wk-title" className="lx-h2">
+            {LX_WORK.head}
+          </h2>
+          <ApertureLink to="/cases" className="lx-link">
+            {LX_WORK.all}
+            <Icon name="ArrowRight" />
+          </ApertureLink>
+        </div>
+        <ul className="lx-cases">
+          {WORK.map((w, i) => (
+            <WorkCard key={w.slug} w={w} clip={clips[w.slug]} big={i === 0} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Together() {
+  const T = LX_TOGETHER;
+  const [before, after] = T.head[1].split(T.seam);
+  return (
+    <section id="samenwerken" className="lx-sec" aria-labelledby="tg-title">
+      <div className="lx-c">
+        <div className="lx-head">
+          <h2 id="tg-title" className="lx-h2">
+            {T.head[0]}
+            <span className="lx-muted lx-block">
+              {before}
+              {/* De twee helften tekenen het woord via CSS (data-text), dus het staat maar één keer in de tekst. */}
+              <span className="lx-seam" data-text={T.seam}>
+                {T.seam}
+              </span>
+              {after}
+            </span>
+          </h2>
+        </div>
+        <ul className="lx-forms">
+          {T.forms.map((f) => (
+            <li key={f.name}>
+              <Icon name={f.icon} size="tile" />
+              <h3 className="lx-h3">{f.name}</h3>
+            </li>
+          ))}
+        </ul>
+        <div id="garantie" className="lx-guarantee">
+          <Icon name={T.guarantee.icon} size="tile" />
+          <h3 className="lx-h2">
+            {T.guarantee.head[0]} <span className="lx-muted">{T.guarantee.head[1]}</span>
+          </h3>
+        </div>
+      </div>
     </section>
   );
 }
@@ -188,11 +349,14 @@ export default function HomeLight() {
     <>
       <JsonLd data={organization()} />
       <Hero />
-      <Work clips={clips.cases} />
+      <Proof />
       <Licht />
       <Services />
-      <Clients />
-      <Cta />
+      <Sectors clips={clips.sectors} />
+      <Goals />
+      <Work clips={clips.cases} />
+      <Together />
     </>
   );
 }
+

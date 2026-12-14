@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { LX_LICHT as T } from '../../content/home-licht.js';
 import { gsap, prefersReducedMotion } from '../../lib/motion.js';
+import '../../styles/clean.css';
 
 const words = (text) =>
   text.split(' ').map((w, k) => (
@@ -10,9 +11,10 @@ const words = (text) =>
   ));
 
 /*
- * "Laat er licht zijn" voor het lichte thema: vastgezet, twee stellingen op zwart (woord voor woord opgelicht, één
- * tegelijk), dan het slot: het licht gaat aan (een witte cirkel vanuit het midden vult het scherm) en de tekst wordt
- * zwart, zodat de pagina doorloopt in de witte diensten. Alleen zwart en wit; geen gloed of korrel.
+ * "Laat er licht zijn" voor het lichte thema: vastgezet, twee stellingen (woord voor woord opgelicht, één tegelijk) op
+ * dezelfde constant bewegende rood-zwarte gloed als in xpsr_Dark (de .mf__blob-stijlen uit clean.css), dan het slot:
+ * het licht gaat aan (een witte cirkel vanuit het midden vult het scherm) en de tekst wordt zwart, zodat de pagina
+ * doorloopt in de witte diensten.
  * Reduced motion: alles onder elkaar, het slot op wit.
  */
 export default function Licht() {
@@ -34,7 +36,7 @@ export default function Licht() {
       });
       const at = items.length - 1;
       tl.fromTo('.lx-licht__bloom', { scale: 0 }, { scale: 1, duration: 0.6, ease: 'power2.in' }, at)
-        .fromTo('.lx-licht__item--turn .lx-licht__w', { color: '#FFFFFF' }, { color: '#0B0B0B', opacity: 1, duration: 0.25, stagger: 0.03 }, at + 0.3)
+        .fromTo('.lx-licht__item--turn .lx-licht__w', { color: '#EDE8DF' }, { color: '#141414', opacity: 1, duration: 0.25, stagger: 0.03 }, at + 0.3)
         .to({}, { duration: 0.2 }, '>');
       gsap.timeline({ scrollTrigger: { trigger: '.lx-licht__pin', start: 'top top', end: `+=${items.length * 60}%`, pin: true, scrub: 0.4 } }).add(tl);
     }, el);
@@ -44,7 +46,18 @@ export default function Licht() {
   return (
     <section ref={root} className="lx-licht" aria-label="Wat we vinden">
       <div className="lx-licht__pin">
-        <span className="lx-licht__bloom" aria-hidden="true" />
+        <div className="lx-licht__bg" aria-hidden="true">
+          <span className="mf__field">
+            <span className="mf__blob mf__blob--wine" />
+            <span className="mf__blob mf__blob--crimson" />
+            <span className="mf__blob mf__blob--ember" />
+            <span className="mf__blob mf__blob--night" />
+            <span className="mf__blob mf__blob--amber" />
+          </span>
+          <span className="mf__read" />
+          <span className="fx-grain" />
+          <span className="lx-licht__bloom" />
+        </div>
         <ol className="lx-licht__list">
           {T.lines.map((l) => (
             <li key={l} className="lx-licht__item lx-h2">
