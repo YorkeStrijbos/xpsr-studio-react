@@ -56,6 +56,17 @@ for (const w of [1512, 1280, 390]) {
       heroRect: hero && { x: Math.round(hero.x), y: Math.round(hero.y + scrollY), w: Math.round(hero.width), h: Math.round(hero.height), vw: innerWidth, vh: innerHeight },
       colors: Object.fromEntries(colors),
       kopjes: document.querySelectorAll('h1, h2, h3, h4, h5, h6').length,
+      display: document.querySelectorAll('.lx-display').length,
+      h2: document.querySelectorAll('h2').length,
+      // Kaders: border én radius, behalve knoppen, video-tegels en ronde dots.
+      kaders: [...document.querySelectorAll('main *')].filter((el) => {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none') return false;
+        const bw = ['Top', 'Right', 'Bottom', 'Left'].some((x) => parseFloat(cs[`border${x}Width`]) > 0);
+        return bw && parseFloat(cs.borderTopLeftRadius) > 0 && !el.closest('.btn, button, .lx-case__media, .lx-tile__link') && cs.borderTopLeftRadius !== '50%';
+      }).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`),
+      legeMedia: [...document.querySelectorAll('main video, main img')].filter((m) => (m.tagName === 'VIDEO' ? !m.poster : !(m.currentSrc || m.src))).length,
+      beloftes: (document.body.innerText.match(/op ons|geen groei|garantie|zorgen dat/gi) || []),
       videos: files,
       dubbeleVideos: files.filter((f, i) => files.indexOf(f) !== i),
       schermen: +(document.documentElement.scrollHeight / innerHeight).toFixed(2),
@@ -67,30 +78,35 @@ for (const w of [1512, 1280, 390]) {
   r.vreemdeKleuren = Object.entries(r.colors).filter(([c]) => !okColor(c));
   delete r.colors;
 
-  // Nav bij scroll 0, 50% en 100%: transparant mag alleen boven de hero.
+  // Nav per sectie: omhoog scrollen haalt hem terug; transparant mag alleen boven de hero, het logo moet leesbaar zijn.
   r.nav = [];
-  for (const f of [0, 0.5, 1]) {
-    const y = await page.evaluate((f) => Math.round((document.documentElement.scrollHeight - innerHeight) * f), f);
+  const tops = await page.evaluate(() => [...document.querySelectorAll('main > section, main > div, footer')].map((el) => [el.className.split(' ')[0] || el.tagName, Math.round(el.getBoundingClientRect().top + scrollY)]));
+  for (const [name, top] of tops) {
+    const y = Math.max(0, top + 40);
     for (let s = await page.evaluate(() => scrollY); Math.abs(s - y) > 300; s += Math.sign(y - s) * 300) {
       await page.evaluate((v) => scrollTo(0, v), s);
-      await wait(20);
+      await wait(15);
     }
-    await page.evaluate((v) => scrollTo(0, v), y);
-    await wait(600);
-    // Omhoog scrollen haalt een verborgen nav terug, zodat we hem echt zien.
-    await page.evaluate(() => scrollBy(0, -2));
+    await page.evaluate((v) => scrollTo(0, v + 12), y);
+    await wait(300);
+    await page.evaluate(() => scrollBy(0, -12));
     await wait(600);
     r.nav.push(
-      await page.evaluate((f) => {
-        const nav = document.querySelector('.nav__inner').getBoundingClientRect();
-        const over = document.querySelector('.nav').classList.contains('is-over');
-        const bg = getComputedStyle(document.querySelector('.nav__inner')).backgroundColor;
+      await page.evaluate((name) => {
+        const navEl = document.querySelector('.nav');
+        const inner = document.querySelector('.nav__inner');
+        const nav = inner.getBoundingClientRect();
+        const over = navEl.classList.contains('is-over');
+        const bg = getComputedStyle(inner).backgroundColor;
+        const logo = getComputedStyle(document.querySelector('.nav__logo')).color;
         const hero = document.querySelector('.lx-hero').getBoundingClientRect();
         const covered = hero.top <= nav.top && hero.bottom >= nav.bottom;
-        return { scroll: `${f * 100}%`, transparant: over || bg === 'rgba(0, 0, 0, 0)', boventHero: covered, ok: !(over || bg === 'rgba(0, 0, 0, 0)') || covered };
-      }, f),
+        const zichtbaar = nav.bottom > 0 && !navEl.classList.contains('is-hidden');
+        const transparant = over || bg === 'rgba(0, 0, 0, 0)';
+        return { sectie: name, zichtbaar, transparant, logo, ok: zichtbaar && (!transparant || covered) && logo !== bg };
+      }, name),
     );
-    if (w !== 1280) await page.screenshot({ path: `${OUT}/${w}-scroll-${f * 100}.png` });
+    if (w !== 1280) await page.screenshot({ path: `${OUT}/${w}-${String(r.nav.length).padStart(2, '0')}-${name}.png` });
   }
   report[w] = r;
   await ctx.close();

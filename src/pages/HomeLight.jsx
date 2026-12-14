@@ -9,12 +9,11 @@ import JsonLd from '../components/JsonLd.jsx';
 import Clip from '../components/lx/Clip.jsx';
 import Icon from '../components/lx/Icon.jsx';
 import { LX_GOALS, LX_HERO, LX_PROOF, LX_SECTOR_ICONS, LX_SECTORS, LX_SERVICES, LX_TOGETHER, LX_WORK } from '../content/home-licht.js';
-import { HERO } from '../content/home.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { SHOWREEL_VIMEO } from '../config/media.ts';
 import { GOALS } from '../config/goals.js';
 import { SECTORS, useSector } from '../lib/sector.jsx';
-import { SECTORS_DATA, getSector } from '../data/sectors.ts';
+import { SECTORS_DATA } from '../data/sectors.ts';
 import { getCase } from '../data/cases.ts';
 import { getMotion } from '../lib/media.js';
 import { organization } from '../lib/schema.js';
@@ -123,7 +122,7 @@ function Hero() {
   const openReel = useOpenReel();
   return (
     <section className="lx-hero" aria-labelledby="hero-title">
-      <div className="lx-hero__card" data-cursor="kijk">
+      <div className="lx-hero__card">
         <VimeoBackground />
         <div className="lx-hero__shade" aria-hidden="true" />
         {/* Het hele beeld is klikbaar: speelt de showreel af met geluid. */}
@@ -133,7 +132,7 @@ function Hero() {
             {LX_HERO.labelBefore} <Picker value={sector} options={SECTORS} onChange={setSector} label="Kies je sector" />
           </p>
           <h1 id="hero-title" className="lx-display">
-            {getSector(sector)?.h1 ?? HERO.head}
+            {LX_HERO.heads[sector] ?? LX_HERO.head}
           </h1>
           <div className="lx-hero__cta">
             <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
@@ -303,7 +302,10 @@ function WorkCard({ w, clip, big }) {
         <div className="lx-case__media">
           <Clip name={clip ?? undefined} still={clip ? undefined : w.c.cover?.name} alt={w.c.cover?.alt ?? ''} play="hover" hoverRoot={ref} />
         </div>
-        <h3 className={big ? 'lx-h3' : 'lx-body-l'}>{w.c.client}</h3>
+        <p className={big ? 'lx-h3' : 'lx-body-l'}>
+          {w.c.client}
+          <span className="lx-sep">{w.type}</span>
+        </p>
       </ApertureLink>
     </li>
   );
@@ -359,12 +361,6 @@ function Together() {
             </li>
           ))}
         </ul>
-        <div id="garantie" className="lx-guarantee">
-          <Icon name={T.guarantee.icon} size="tile" />
-          <h3 className="lx-h2">
-            {T.guarantee.head[0]} <span className="lx-muted">{T.guarantee.head[1]}</span>
-          </h3>
-        </div>
       </div>
     </section>
   );

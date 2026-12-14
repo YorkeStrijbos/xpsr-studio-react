@@ -12,7 +12,8 @@ import FluidGlow from './FluidGlow.jsx';
 import { PortraitPair } from './Portrait.jsx';
 import { isLight } from '../lib/theme.js';
 import Icon from './lx/Icon.jsx';
-import { LX_CLOSING } from '../content/home-licht.js';
+import LightCta from './lx/Cta.jsx';
+import '../styles/lx.css';
 import '../styles/footer.css';
 
 const SOCIAL_ICONS = {
@@ -41,85 +42,83 @@ function Clock() {
 const SOCIAL_LUCIDE = { Instagram: 'Instagram', LinkedIn: 'Linkedin', TikTok: 'Music2' };
 
 /*
- * Footer van het lichte thema (14 december, naar identia): de slot-CTA als kop en knop, daaronder een donker blok met
- * het logo, de sitemap, contact met iconen en de socials alleen als iconen.
+ * Footer van het lichte thema (14 december): de rode afsluiter (lx/Cta.jsx) en daaronder zwart, full-bleed, zonder
+ * gloed: logo, diensten, de twaalf branches als linklijst, contact met iconen, socials alleen als iconen en de KVK.
  * TODO XPSR: het echte XPSR-logo als SVG (public/logo/xpsr.svg); tot dan het woordmerk in Geist.
  */
-function FooterLight({ showClosing, legal }) {
+function FooterLight({ legal, cta }) {
   return (
+    <>
+    {/* Afsluiter: rood, full-bleed (niet op /contact en casepagina's). */}
+    {cta && <LightCta />}
     <footer className="lf">
-      {showClosing && (
-        <div className="lf__closing">
-          <h2 className="lf__head">
-            {LX_CLOSING.head[0]} <span className="lf__muted">{LX_CLOSING.head[1]}</span>
-          </h2>
-          <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
-        </div>
-      )}
-      <div className="lf__card">
-        <svg className="lf__logo" viewBox="0 0 41 12" role="img" aria-label="XPSR Studio">
-          <text x="0" y="9.75" fontFamily="Geist, Helvetica Neue, Arial, sans-serif" fontSize="12" fontWeight="500" letterSpacing="-0.4" fill="currentColor">
-            XPSR
-          </text>
-        </svg>
-        <nav className="lf__cols" aria-label="Footer">
-          <div>
-            <p className="lf__lbl">Studio</p>
-            <ul>
-              <li>
-                <ApertureLink to="/branches">Branches</ApertureLink>
-              </li>
-              {FOOTER.studio.map((l) => (
-                <li key={l.to}>
-                  <ApertureLink to={l.to}>{l.label}</ApertureLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="lf__lbl">Contact</p>
-            <ul className="lf__contact">
-              <li>
-                <Icon name="Mail" />
-                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              </li>
-              <li>
-                <Icon name="Phone" />
-                <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-              </li>
-              <li>
-                <Icon name="MapPin" />
-                <address>
-                  {CONTACT.street}, {CONTACT.city}
-                </address>
-              </li>
-            </ul>
-          </div>
-        </nav>
-        <div className="lf__base">
-          <ul className="lf__socials">
-            {CONTACT.socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
-                  <Icon name={SOCIAL_LUCIDE[s.label] ?? 'Share2'} />
-                </a>
+      <svg className="lf__logo" viewBox="0 0 41 12" role="img" aria-label="XPSR Studio">
+        <text x="0" y="9.75" fontFamily="Geist, Helvetica Neue, Arial, sans-serif" fontSize="12" fontWeight="500" letterSpacing="-0.4" fill="currentColor">
+          XPSR
+        </text>
+      </svg>
+      <nav className="lf__cols" aria-label="Footer">
+        <div>
+          <p className="lf__lbl">Diensten</p>
+          <ul>
+            {PAGES.map((s) => (
+              <li key={s.slug}>
+                <ApertureLink to={`/diensten/${s.slug}`}>{s.name}</ApertureLink>
               </li>
             ))}
           </ul>
-          <p className="lf__legal">
-            {legal.map((l) => (
-              <ApertureLink key={l.label} to={l.to}>
-                {l.label}
-              </ApertureLink>
-            ))}
-            <span>{FOOTER.kvk}</span>
-            <span>
-              {FOOTER.copyright} · <Clock />
-            </span>
-          </p>
         </div>
+        <div>
+          <p className="lf__lbl">Branches</p>
+          <ul className="lf__branches">
+            {SECTORS_DATA.map((b) => (
+              <li key={b.slug}>
+                <ApertureLink to={`/branches/${b.slug}`}>{b.shortName}</ApertureLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="lf__lbl">Contact</p>
+          <ul className="lf__contact">
+            <li>
+              <Icon name="Mail" />
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            </li>
+            <li>
+              <Icon name="Phone" />
+              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+            </li>
+            <li>
+              <Icon name="MapPin" />
+              <address>
+                {CONTACT.street}, {CONTACT.city}
+              </address>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <div className="lf__base">
+        <ul className="lf__socials">
+          {CONTACT.socials.map((s) => (
+            <li key={s.label}>
+              <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
+                <Icon name={SOCIAL_LUCIDE[s.label] ?? 'Share2'} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="lf__legal">
+          {legal.map((l) => (
+            <ApertureLink key={l.label} to={l.to}>
+              {l.label}
+            </ApertureLink>
+          ))}
+          <span>{FOOTER.kvk}</span>
+        </p>
       </div>
     </footer>
+    </>
   );
 }
 
@@ -128,7 +127,7 @@ export default function Footer() {
   const { pathname } = useLocation();
   const showClosing = pathname !== '/contact' && !pathname.startsWith('/cases/');
   const legal = FOOTER.legal.filter((l) => filled(l.to));
-  if (isLight()) return <FooterLight showClosing={showClosing} legal={legal} />;
+  if (isLight()) return <FooterLight legal={legal} cta={showClosing} />;
 
   return (
     <footer className="ft">

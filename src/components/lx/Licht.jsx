@@ -36,7 +36,7 @@ export default function Licht() {
       });
       const at = items.length - 1;
       tl.fromTo('.lx-licht__bloom', { scale: 0 }, { scale: 1, duration: 0.6, ease: 'power2.in' }, at)
-        .fromTo('.lx-licht__item--turn .lx-licht__w', { color: '#EDE8DF' }, { color: '#141414', opacity: 1, duration: 0.25, stagger: 0.03 }, at + 0.3)
+        .fromTo('.lx-licht__item--turn .lx-licht__w', { color: '#FFFFFF' }, { color: '#0B0B0B', opacity: 1, duration: 0.25, stagger: 0.03 }, at + 0.3)
         .to({}, { duration: 0.2 }, '>');
       gsap.timeline({ scrollTrigger: { trigger: '.lx-licht__pin', start: 'top top', end: `+=${items.length * 60}%`, pin: true, scrub: 0.4 } }).add(tl);
     }, el);
@@ -64,7 +64,7 @@ export default function Licht() {
               {words(l)}
             </li>
           ))}
-          <li className="lx-licht__item lx-licht__item--turn lx-display">{words(T.turn)}</li>
+          <li className="lx-licht__item lx-licht__item--turn lx-h2">{words(T.turn)}</li>
         </ol>
       </div>
     </section>

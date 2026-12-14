@@ -198,8 +198,8 @@ picture.lx-media,
   min-height: 560px;
   overflow: hidden;
   border-radius: var(--r-lg);
-  background: #141414;
-  color: #EDE8DF;
+  background: #0B0B0B;
+  color: #FFFFFF;
 }
 
 .lx-hero__video {
@@ -228,7 +228,7 @@ picture.lx-media,
 }
 
 .lx-hero__label .pick__btn {
-  color: #EDE8DF;
+  color: #FFFFFF;
 }
 
 .lx-hero__sub {
@@ -248,7 +248,7 @@ picture.lx-media,
 }
 
 .lx-hero .lx-chip {
-  border-color: rgb(237 232 223 / 0.25);
+  border-color: rgb(255 255 255 / 0.25);
   background: rgb(11 11 11 / 0.35);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -266,7 +266,7 @@ picture.lx-media,
   overflow: hidden;
   border: 0;
   border-radius: var(--r-lg);
-  background: #141414;
+  background: #0B0B0B;
   cursor: pointer;
 }
 
@@ -338,8 +338,8 @@ picture.lx-media,
   max-height: 70svh;
   overflow: hidden;
   border-radius: var(--r-lg);
-  background: #141414;
-  color: #EDE8DF;
+  background: #0B0B0B;
+  color: #FFFFFF;
 }
 
 .lx-mf__item > picture,
@@ -377,7 +377,7 @@ picture.lx-media,
 }
 
 .lx-sector:hover:has(.lx-sector__clip) {
-  color: #EDE8DF;
+  color: #FFFFFF;
 }
 
 /* ---------- Doelen ---------- */
@@ -487,7 +487,7 @@ picture.lx-media,
 .lx-seam {
   position: relative;
   display: inline-block;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .lx-seam::before,
@@ -495,7 +495,7 @@ picture.lx-media,
   content: attr(data-text);
   position: absolute;
   inset: 0;
-  color: var(--grey);
+  -webkit-text-fill-color: currentColor;
   animation: lx-seam-a 0.9s var(--ease-move) 0.4s both;
 }
 
@@ -540,16 +540,16 @@ picture.lx-media,
   border-radius: var(--r-lg);
   background:
     radial-gradient(60% 90% at 0% 100%, rgb(202 43 57 / 0.85), rgb(94 11 20 / 0.6) 45%, transparent 75%),
-    #141414;
-  color: #EDE8DF;
+    #0B0B0B;
+  color: #FFFFFF;
 }
 
 .lx-guarantee .lx-tile {
-  background: rgb(237 232 223 / 0.1);
+  background: rgb(255 255 255 / 0.1);
 }
 
 .lx-guarantee .lx-muted {
-  color: #B5AFA7;
+  color: rgb(255 255 255 / 0.6);
 }
 
 /* ---------- Mobiel ---------- */
@@ -630,7 +630,7 @@ picture.lx-media,
 .lx-licht {
   margin-top: var(--section-pad);
   background: #0B0B0B;
-  color: #EDE8DF;
+  color: #FFFFFF;
 }
 
 .lx-licht__bg {
@@ -688,7 +688,7 @@ picture.lx-media,
   .lx-licht__bg { display: none; }
   .lx-licht__list { position: static; display: grid; gap: var(--section-pad); padding: var(--section-pad) var(--edge) 0; }
   .lx-licht__item { grid-area: auto; }
-  .lx-licht__item--turn { margin: 0 calc(-1 * var(--edge)); padding: var(--section-pad) var(--edge); background: #FFFFFF; color: #141414; }
+  .lx-licht__item--turn { margin: 0 calc(-1 * var(--edge)); padding: var(--section-pad) var(--edge); background: #FFFFFF; color: #0B0B0B; }
 }
 
 /* ---------- Hero over het hele scherm (14 december) ----------
@@ -746,4 +746,37 @@ picture.lx-media,
 
 @media (max-width: 600px) {
   .lx-hero .lx-hero__cta { width: 100%; flex-direction: column; align-items: stretch; }
+}
+
+/* Scheidingsteken getekend, niet getypt ("Klant · Type", de regel onder de afsluiter). */
+.lx-sep::before {
+  content: '·';
+  margin: 0 0.5em;
+  opacity: 0.6;
+}
+
+/* Afsluiter (components/lx/Cta.jsx): rood, full-bleed. */
+.lx-cta {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  padding: var(--section-pad) var(--edge);
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.lx-cta .lx-h2 {
+  margin: 0;
+}
+
+.lx-cta__line {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  font-size: var(--t-small);
+}
+
+@media (max-width: 600px) {
+  .lx-cta__line { flex-direction: column; }
+  .lx-cta__line .lx-sep::before { content: none; }
 }

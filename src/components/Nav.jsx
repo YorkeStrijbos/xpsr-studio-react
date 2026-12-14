@@ -9,6 +9,7 @@ import { CTA_PRIMARY, CTA_SECONDARY } from '../config/cta.js';
 import '../styles/nav.css';
 import Btn from './Btn.jsx';
 import { isLight } from '../lib/theme.js';
+import { SECTORS_DATA } from '../data/sectors.ts';
 
 // Elke link in het menu is een eigen pagina.
 const LINKS = [
@@ -27,8 +28,64 @@ function firstSection() {
   return el;
 }
 
-// Licht thema: 4 links (de branches staan in de footer).
-const linksFor = () => (isLight() ? LINKS.filter((l) => l.to !== '/branches') : LINKS);
+// Licht thema: Werk, Diensten, Branches (een dropdown met de twaalf branches), Over ons; Contact is de rode knop.
+const LIGHT_LINKS = [
+  { to: '/cases', label: 'Werk' },
+  { to: '/diensten', label: 'Diensten' },
+  { to: '/branches', label: 'Branches', dropdown: true },
+  { to: '/over-ons', label: 'Over ons' },
+];
+const linksFor = () => (isLight() ? LIGHT_LINKS : LINKS);
+
+/** Het XPSR-logo als SVG (licht thema). TODO XPSR: het echte logo (public/logo/xpsr.svg); tot dan het woordmerk. */
+function LogoSvg() {
+  return (
+    <svg className="nav__svg" viewBox="0 0 41 12" aria-hidden="true">
+      <text x="0" y="9.75" fontFamily="Geist, Helvetica Neue, Arial, sans-serif" fontSize="12" fontWeight="500" letterSpacing="-0.4" fill="currentColor">
+        XPSR
+      </text>
+    </svg>
+  );
+}
+
+/** Branches als dropdown: knop met aria-expanded, Escape of klik ernaast sluit. */
+function BranchesMenu({ active }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const out = (e) => !ref.current?.contains(e.target) && setOpen(false);
+    const key = (e) => e.key === 'Escape' && (setOpen(false), ref.current?.querySelector('button')?.focus());
+    document.addEventListener('pointerdown', out);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', out);
+      document.removeEventListener('keydown', key);
+    };
+  }, [open]);
+  return (
+    <div ref={ref} className={`nav__drop ${open ? 'is-open' : ''}`}>
+      <button type="button" className={`nav__link ${active ? 'is-active' : ''}`} aria-expanded={open} aria-controls="nav-branches" onClick={() => setOpen((v) => !v)}>
+        Branches
+        <svg className="nav__caret" viewBox="0 0 10 6" aria-hidden="true">
+          <path d="M1 1l4 4 4-4" />
+        </svg>
+      </button>
+      <ul id="nav-branches" className="nav__droplist" hidden={!open}>
+        {SECTORS_DATA.map((b) => (
+          <li key={b.slug}>
+            <ApertureLink to={`/branches/${b.slug}`}>{b.shortName}</ApertureLink>
+          </li>
+        ))}
+        <li className="nav__dropall">
+          <ApertureLink to="/branches">Alle branches</ApertureLink>
+        </li>
+      </ul>
+    </div>
+  );
+}
 
 // Actief op de pagina zelf en op de onderliggende pagina's (/diensten/..., /branches/...).
 const isActive = (to, pathname) => pathname.startsWith(to);
@@ -45,6 +102,7 @@ export default function Nav() {
   const openReel = useOpenReel();
   const { pathname } = useLocation();
   const [solid, setSolid] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef(null);
   const menuRef = useRef(null);
@@ -58,6 +116,8 @@ export default function Nav() {
     const onScroll = () => {
       const y = window.scrollY;
       setSolid(y > 24);
+      // Licht thema: transparant over de hero alleen in de eerste 80 px, daarna de witte balk.
+      setAtTop(y <= 80);
       const d = y - last;
       if (Math.abs(d) < 6) return;
       setHidden(d > 0 && y > 120);
@@ -135,17 +195,20 @@ export default function Nav() {
 
   return (
     <header
-      className={`nav ${solid || menuOpen ? 'is-solid' : ''} ${menuOpen ? 'is-menu' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''} ${hasFullHero && !past ? 'is-over' : ''}`}
+      className={`nav ${solid || menuOpen ? 'is-solid' : ''} ${menuOpen ? 'is-menu' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''} ${hasFullHero && (isLight() ? atTop : !past) ? 'is-over' : ''}`}
       // Toetsenbord: focus in de nav haalt hem altijd terug.
       onFocus={() => setHidden(false)}
     >
       <div className="nav__inner container">
         <ApertureLink to="/" className="nav__logo" aria-label="XPSR Studio, naar home">
-          <Wordmark />
+          {isLight() ? <LogoSvg /> : <Wordmark />}
         </ApertureLink>
 
         <nav className="nav__links" aria-label="Hoofdmenu">
-          {linksFor().map((l) => (
+          {linksFor().map((l) =>
+            l.dropdown ? (
+              <BranchesMenu key={l.to} active={isActive(l.to, pathname)} />
+            ) : (
             <ApertureLink
               key={l.to}
               to={l.to}
@@ -154,7 +217,8 @@ export default function Nav() {
             >
               {l.label}
             </ApertureLink>
-          ))}
+            ),
+          )}
         </nav>
 
         <div className={`nav__actions ${past || menuOpen ? 'is-past' : ''}`}>

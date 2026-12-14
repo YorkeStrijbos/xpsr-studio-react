@@ -8,6 +8,17 @@ export const LX_HERO = {
   labelBefore: 'Content- en marketingbureau voor',
   sound: 'Speel de showreel af met geluid',
   full: 'Bekijk de volledige showreel',
+  // Kop per branche (brief 14 december); overige branches en "alle": de standaardkop.
+  head: 'Je bent beter dan je eruitziet.',
+  heads: {
+    industrie: 'Je vakmanschap is sterker dan je website.',
+    bouw: 'Je projecten zijn mooier dan je portfolio.',
+    horeca: 'Je gerechten zijn mooier dan je Instagram.',
+    zorg: 'Je zorg is warmer dan je vacaturetekst.',
+    recreatie: 'Je park is mooier dan je boekingssite.',
+    events: 'Je event is luider dan je feed.',
+    retail: 'Je product is beter dan je productfoto.',
+  },
 };
 
 export const LX_REEL = { head: 'Elk shot heeft een doel.', play: 'Bekijk met geluid' };
@@ -33,14 +44,14 @@ export const LX_MANIFEST = {
 };
 
 export const LX_SERVICES = {
-  head: 'Vastleggen. Verspreiden. Vullen.',
+  head: 'Bedenken. Maken. Verspreiden.',
   tiles: [
     { icon: 'Video', name: 'Video', to: '/diensten/bedrijfsfilm' },
-    { icon: 'Camera', name: 'Foto', to: '/diensten/fotografie' },
+    { icon: 'Camera', name: 'Fotografie', to: '/diensten/fotografie' },
     { icon: 'Plane', name: 'Drone', to: '/diensten/drone' },
-    { icon: 'Share2', name: 'Social', to: '/diensten/social-media-uitbesteden' },
+    { icon: 'Share2', name: 'Social media', to: '/diensten/social-media-uitbesteden' },
     { icon: 'Megaphone', name: 'Advertenties', to: '/diensten/advertenties' },
-    { icon: 'Users', name: 'Vacatures', to: '/diensten/wervingsvideo' },
+    { icon: 'Users', name: 'Vacaturecampagnes', to: '/diensten/wervingsvideo' },
   ],
 };
 
@@ -66,7 +77,7 @@ export const LX_SECTORS = { head: 'Van bouwplaats tot borrel.', all: 'Alle branc
 export const LX_GOALS = {
   head: 'Kies je doel.',
   items: [
-    { id: 'klanten', tab: 'Klanten', icon: 'Target', claim: 'Je klanten scrollen. Wij zorgen dat ze stoppen.' },
+    { id: 'klanten', tab: 'Klanten', icon: 'Target', claim: 'Je klanten scrollen. Geef ze iets om voor te stoppen.' },
     { id: 'merk', tab: 'Merk', icon: 'Sparkles', claim: 'Mensen onthouden geen slogans, wel beelden.' },
     { id: 'sollicitaties', tab: 'Sollicitaties', icon: 'Users', claim: 'Je volgende collega zit te scrollen.' },
     { id: 'lancering', tab: 'Lancering', icon: 'Rocket', claim: 'Een opening zonder publiek is een generale repetitie.' },
@@ -81,11 +92,11 @@ export const LX_WORK = {
   head: 'Werk dat gezien is.',
   all: 'Al het werk',
   cases: [
-    { slug: 'reym' },
-    // De reel gebruikt al reel-boterlap-tafel; deze case krijgt de andere Boterlap-clip.
-    { slug: 'boterlap', clip: 'loop-boterlap-tafel' },
-    { slug: 'de-zwarte-boer' },
-    { slug: 'stelz' },
+    // type: wat er gemaakt is (overlay "Klant · Type").
+    { slug: 'reym', type: 'Wervingsvideo' },
+    { slug: 'boterlap', type: 'Foto en video', clip: 'loop-boterlap-tafel' },
+    { slug: 'de-zwarte-boer', type: 'Fotografie' },
+    { slug: 'stelz', type: 'Productcontent' },
   ],
 };
 
@@ -97,10 +108,13 @@ export const LX_TOGETHER = {
     { icon: 'Sparkles', name: 'Merk' },
     { icon: 'Handshake', name: 'Partner' },
   ],
-  guarantee: { icon: 'TrendingUp', head: ['Geen groei?', 'Dan is de volgende maand op ons.'] },
 };
 
-export const LX_CLOSING = { head: ['Genoeg gelezen.', 'Tijd om gezien te worden.'] };
+// Afsluiter (rood, full-bleed; components/lx/Cta.jsx). Geen resultaatbeloftes.
+export const LX_CTA = {
+  head: 'Genoeg gelezen.',
+  line: ['30 minuten', '3 verbeterpunten', 'Geen verplichtingen'],
+};
 
 // "Laat er licht zijn" (14 december, op verzoek terug): twee stellingen, één tegelijk, dan het slot. Alleen de vette
 // regels. Op het slot gaat het licht aan.
