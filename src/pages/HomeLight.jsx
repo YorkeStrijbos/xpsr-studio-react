@@ -2,30 +2,28 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ApertureLink } from '../components/Aperture.jsx';
 import { useOpenReel } from '../components/Reel.jsx';
-import { Picture } from '../components/Media.jsx';
 import Btn from '../components/Btn.jsx';
 import Picker from '../components/Picker.jsx';
 import JsonLd from '../components/JsonLd.jsx';
 import Clip from '../components/lx/Clip.jsx';
 import Icon from '../components/lx/Icon.jsx';
-import { LX_GOALS, LX_HERO, LX_PROOF, LX_SECTOR_ICONS, LX_SECTORS, LX_SERVICES, LX_TOGETHER, LX_WORK } from '../content/home-licht.js';
+import { LX_GOALS, LX_HERO, LX_PROOF, LX_SECTORS, LX_SERVICES, LX_WORK } from '../content/home-licht.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { SHOWREEL_VIMEO } from '../config/media.ts';
-import { GOALS } from '../config/goals.js';
 import { SECTORS, useSector } from '../lib/sector.jsx';
 import { SECTORS_DATA } from '../data/sectors.ts';
 import { getCase } from '../data/cases.ts';
-import { getMotion } from '../lib/media.js';
 import { organization } from '../lib/schema.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { scrollToElement } from '../lib/scroll.js';
 import { prefersReducedMotion, useReducedMotion } from '../lib/motion.js';
-import Licht from '../components/lx/Licht.jsx';
+import CursorPreview, { hidePreview, showPreview } from '../components/lx/CursorPreview.jsx';
 import '../styles/lx.css';
 
 /*
- * Homepage van het lichte thema (14 december, de simpele variant): hero (de showreel van Vimeo, klikbaar voor geluid),
- * cijfers, "Laat er licht zijn", wat we doen, branches, doelen, werk, samenwerken; de slot-CTA staat in de footer.
+ * Homepage van het lichte thema (14 december): hero (de showreel van Vimeo, klikbaar voor geluid), cijfers, diensten
+ * (typografische index), branches (één zin), "Ik wil [doel]." met clip, werk; de rode afsluiter en de footerkaart
+ * staan in Footer.jsx. Diensten en branches tonen bij hover een clip die de cursor volgt (lx/CursorPreview.jsx).
  * Maten, radii en marges komen uit de tokens in src/styles/theme-light.css. Elke clip staat hooguit één keer op de
  * pagina; wie geen clip meer over heeft toont een still.
  * xpsr_Dark gebruikt deze pagina niet (zie pages/Home.jsx).
@@ -39,8 +37,7 @@ function useClips() {
   const used = new Set();
   const take = (name) => (name && !used.has(name) ? (used.add(name), name) : null);
   const cases = Object.fromEntries(WORK.map((w) => [w.slug, take(w.clip ?? w.c.heroMotion)]));
-  const sectors = Object.fromEntries(SECTORS_DATA.map((b) => [b.slug, take(b.media?.motion)]));
-  return { cases, sectors };
+  return { cases };
 }
 
 /*
@@ -199,94 +196,70 @@ function Proof() {
   );
 }
 
+/** Diensten als typografische index: nummer, naam groot, hairlines. Hover (desktop): naam schuift op en de clip volgt de cursor. */
 function Services() {
   return (
     <section id="wat-we-doen" className="lx-sec" aria-labelledby="wd-title">
       <div className="lx-c">
-        <div className="lx-head">
-          <h2 id="wd-title" className="lx-h2">
-            {LX_SERVICES.head}
-          </h2>
-        </div>
-        <ul className="lx-tiles">
-          {LX_SERVICES.tiles.map((t) => (
-            <li key={t.name}>
-              <ApertureLink to={t.to} className="lx-tilelink">
-                <Icon name={t.icon} size="tile" />
-                <span className="lx-body">{t.name}</span>
-                <Icon name="ArrowUpRight" className="lx-arrow" />
+        <h2 id="wd-title" className="lx-h2 lx-head">
+          {LX_SERVICES.head}
+        </h2>
+        <ol className="lx-index">
+          {LX_SERVICES.rows.map((r, i) => (
+            <li key={r.name}>
+              <ApertureLink to={r.to} className="lx-index__row" onPointerEnter={() => showPreview(r.clip)} onPointerLeave={hidePreview}>
+                <span className="lx-index__nr">{String(i + 1).padStart(2, '0')}</span>
+                <span className="lx-index__name">{r.name}</span>
               </ApertureLink>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );
 }
 
-function SectorTile({ b, clip }) {
-  const ref = useRef(null);
+/** Branches als één zin; elk branchewoord is een link. Hover: volle kleur, rode onderstreping en (als er een clip is) de preview. */
+function Sectors() {
+  const n = LX_SECTORS.words.length;
   return (
-    <li>
-      <ApertureLink ref={ref} to={`/branches/${b.slug}`} className="lx-tilelink lx-sector">
-        {/* TODO XPSR: loop van 3 tot 5 s per branche (public/video/branche-<slug>.mp4); speelt bij hover. */}
-        {clip && <Clip name={clip} play="hover" hoverRoot={ref} className="lx-sector__clip" />}
-        <Icon name={LX_SECTOR_ICONS[b.slug] ?? 'Building'} size="tile" />
-        <span className="lx-body">{b.shortName}</span>
-        <Icon name="ArrowUpRight" className="lx-arrow" />
-      </ApertureLink>
-    </li>
-  );
-}
-
-function Sectors({ clips }) {
-  return (
-    <section id="branches" className="lx-sec" aria-labelledby="br-title">
-      <div className="lx-c">
-        <div className="lx-head lx-head--row">
-          <h2 id="br-title" className="lx-h2">
-            {LX_SECTORS.head}
-          </h2>
-          <ApertureLink to="/branches" className="lx-link">
-            {LX_SECTORS.all}
-            <Icon name="ArrowRight" />
-          </ApertureLink>
-        </div>
-        <ul className="lx-tiles lx-tiles--4">
-          {SECTORS_DATA.map((b) => (
-            <SectorTile key={b.slug} b={b} clip={clips[b.slug]} />
-          ))}
-        </ul>
-      </div>
+    <section id="branches" className="lx-sec" aria-label="Branches">
+      <p className="lx-c lx-sentence">
+        {LX_SECTORS.before}{' '}
+        {LX_SECTORS.words.map(([word, slug], i) => (
+          <span key={slug}>
+            <ApertureLink
+              to={`/branches/${slug}`}
+              className="lx-sentence__link"
+              onPointerEnter={() => showPreview(SECTORS_DATA.find((b) => b.slug === slug)?.media?.motion ?? null)}
+              onPointerLeave={hidePreview}
+            >
+              {word}
+            </ApertureLink>
+            {i < n - 2 ? ', ' : i === n - 2 ? ' en ' : '.'}
+          </span>
+        ))}
+      </p>
     </section>
   );
 }
 
+/** "Ik wil [doel]." met een dropdown; daaronder de clip van dat doel met één regel en de knop. Alleen doelen met een clip. */
+const GOAL_ITEMS = LX_GOALS.items.filter((g) => g.clip);
 function Goals() {
-  const [id, setId] = useState(LX_GOALS.items[0].id);
-  const g = LX_GOALS.items.find((x) => x.id === id);
-  const media = GOALS.find((x) => x.id === id)?.media;
-  const poster = media?.type === 'motion' ? getMotion(media.name).poster : null;
+  const [id, setId] = useState(GOAL_ITEMS[0].id);
+  const g = GOAL_ITEMS.find((x) => x.id === id);
   return (
     <section id="doel" className="lx-sec" aria-labelledby="gl-title">
       <div className="lx-c">
-        <h2 id="gl-title" className="lx-h2 lx-head">
-          {LX_GOALS.head}
+        <h2 id="gl-title" className="lx-h2 lx-goal__head">
+          {LX_GOALS.before} <Picker value={id} options={GOAL_ITEMS.map((x) => ({ key: x.id, label: x.phrase }))} onChange={setId} label="Kies je doel" />.
         </h2>
-        <div className="lx-tabs" role="tablist" aria-label="Doelen">
-          {LX_GOALS.items.map((x) => (
-            <button key={x.id} type="button" role="tab" id={`tab-${x.id}`} aria-selected={x.id === id} aria-controls="gl-panel" className="lx-tab" onClick={() => setId(x.id)}>
-              <Icon name={x.icon} />
-              {x.tab}
-            </button>
-          ))}
-        </div>
-        <div id="gl-panel" role="tabpanel" aria-labelledby={`tab-${id}`} className="lx-goal">
-          <div className="lx-goal__media">
-            {poster ? <img src={poster} alt="" className="lx-media" /> : media?.type === 'still' ? <Picture name={media.name} alt="" sizes="50vw" imgClassName="lx-media" /> : null}
-          </div>
-          <div className="lx-goal__text">
-            <p className="lx-h2">{g.claim}</p>
+        <div className="lx-goal__stage">
+          <Clip key={g.id} name={g.clip} alt="" />
+          <div className="lx-goal__over">
+            <p className="lx-body-l">{g.line}</p>
+            <Btn to={`${CTA_PRIMARY.href}&doel=${g.id}`}>{CTA_PRIMARY.label}</Btn>
           </div>
         </div>
       </div>
@@ -334,38 +307,6 @@ function Work({ clips }) {
   );
 }
 
-function Together() {
-  const T = LX_TOGETHER;
-  const [before, after] = T.head[1].split(T.seam);
-  return (
-    <section id="samenwerken" className="lx-sec" aria-labelledby="tg-title">
-      <div className="lx-c">
-        <div className="lx-head">
-          <h2 id="tg-title" className="lx-h2">
-            {T.head[0]}
-            <span className="lx-muted lx-block">
-              {before}
-              {/* De twee helften tekenen het woord via CSS (data-text), dus het staat maar één keer in de tekst. */}
-              <span className="lx-seam" data-text={T.seam}>
-                {T.seam}
-              </span>
-              {after}
-            </span>
-          </h2>
-        </div>
-        <ul className="lx-forms">
-          {T.forms.map((f) => (
-            <li key={f.name}>
-              <Icon name={f.icon} size="tile" />
-              <h3 className="lx-h3">{f.name}</h3>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export default function HomeLight() {
   usePageTitle(null);
   const clips = useClips();
@@ -381,12 +322,11 @@ export default function HomeLight() {
       <JsonLd data={organization()} />
       <Hero />
       <Proof />
-      <Licht />
       <Services />
-      <Sectors clips={clips.sectors} />
+      <Sectors />
       <Goals />
       <Work clips={clips.cases} />
-      <Together />
+      <CursorPreview />
     </>
   );
 }

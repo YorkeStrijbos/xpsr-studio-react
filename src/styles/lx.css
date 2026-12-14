@@ -755,12 +755,13 @@ picture.lx-media,
   opacity: 0.6;
 }
 
-/* Afsluiter (components/lx/Cta.jsx): rood, full-bleed. */
+/* Afsluiter (components/lx/Cta.jsx): rode kaart, zelfde radius als de footerkaart (de marge komt van .lf-end). */
 .lx-cta {
   display: grid;
   justify-items: start;
   gap: 24px;
-  padding: var(--section-pad) var(--edge);
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: 20px;
   background: var(--red);
   color: #FFFFFF;
 }
@@ -779,4 +780,147 @@ picture.lx-media,
 @media (max-width: 600px) {
   .lx-cta__line { flex-direction: column; }
   .lx-cta__line .lx-sep::before { content: none; }
+}
+
+/* ---------- Diensten: typografische index (14 december) ---------- */
+.lx-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(11 11 11 / 0.12);
+}
+
+.lx-index li {
+  border-bottom: 1px solid rgb(11 11 11 / 0.12);
+}
+
+.lx-index__row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 4vw, 64px);
+  padding: 24px 0;
+}
+
+.lx-index__nr {
+  flex: none;
+  width: 2ch;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.lx-index__name {
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  transition: translate 0.35s var(--ease-reveal), color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lx-index__row:hover .lx-index__name {
+    translate: 8px 0;
+    color: var(--red);
+  }
+}
+
+/* ---------- Branches: één zin ---------- */
+.lx-sentence {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.lx-sentence__link {
+  color: rgb(11 11 11 / 0.35);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.lx-sentence__link:hover,
+.lx-sentence__link:focus-visible {
+  color: #0B0B0B;
+  text-decoration-color: var(--red);
+}
+
+/* ---------- Doelen: "Ik wil [doel]." met clip ---------- */
+.lx-goal__head .pick__btn {
+  color: var(--red);
+}
+
+.lx-goal__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0B0B0B;
+  color: #FFFFFF;
+}
+
+.lx-goal__stage > video,
+.lx-goal__stage > picture {
+  position: absolute;
+  inset: 0;
+}
+
+.lx-goal__stage::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgb(11 11 11 / 0.6), rgb(11 11 11 / 0));
+}
+
+.lx-goal__over {
+  position: absolute;
+  z-index: 1;
+  left: clamp(16px, 3vw, 40px);
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 3vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.lx-goal__over .lx-body-l {
+  max-width: 32ch;
+}
+
+@media (max-width: 600px) {
+  .lx-goal__stage { aspect-ratio: 4 / 5; }
+  .lx-goal__over .btn { width: 100%; }
+}
+
+/* ---------- Videopreview die de cursor volgt (lx/CursorPreview.jsx) ---------- */
+.lx-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 360px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0B0B0B;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.92;
+  transition: opacity 0.25s ease, scale 0.35s var(--ease-reveal);
+  will-change: transform;
+}
+
+.lx-preview.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.lx-goal__head {
+  margin-bottom: 32px;
 }

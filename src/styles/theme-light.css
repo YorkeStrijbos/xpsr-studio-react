@@ -23,7 +23,6 @@
   --t-body: 16px;
   --t-small: 14px;
   --t-label: 12px;
-  --font-mono: var(--font-body);
   /* Bestaande tokens volgen de schaal en de radii. */
   --fs-label: var(--t-label);
   --fs-small: var(--t-small);
@@ -238,14 +237,25 @@
   border-radius: var(--r-md);
 }
 
-/* ---------- Footer (Footer.jsx, FooterLight): zwart, full-bleed ---------- */
+/* ---------- Footer (Footer.jsx, FooterLight): de kaart van de vorige versie, met de rode afsluiter erboven ---------- */
+.lf-end {
+  padding: var(--section-pad) var(--edge) var(--edge);
+}
+
 .lf {
+  margin-top: 8px;
+}
+
+.lf__card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 48px 32px;
-  padding: var(--section-pad) var(--edge) var(--edge);
-  background: #0B0B0B;
-  color: #FFFFFF;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 20px;
+  background:
+    radial-gradient(60% 80% at 100% 100%, rgb(202 43 57 / 0.55), rgb(94 11 20 / 0.35) 45%, transparent 75%),
+    #141414;
+  color: #EDE8DF;
   font-size: var(--t-small);
 }
 
@@ -256,11 +266,12 @@
 
 .lf__cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.lf ul {
+.lf__cols ul,
+.lf__socials {
   display: grid;
   gap: 8px;
   margin: 0;
@@ -268,18 +279,18 @@
   list-style: none;
 }
 
-.lf__branches {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.lf a:hover {
+.lf__cols a:hover,
+.lf__socials a:hover {
   color: var(--red);
 }
 
 .lf__lbl {
   margin: 0 0 12px;
-  font-size: var(--t-small);
-  color: rgb(255 255 255 / 0.6);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8B857E;
 }
 
 .lf__contact li {
@@ -300,10 +311,10 @@
   justify-content: space-between;
   gap: 16px;
   padding-top: 24px;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
+  border-top: 1px solid rgb(237 232 223 / 0.12);
 }
 
-.lf .lf__socials {
+.lf__socials {
   grid-auto-flow: column;
 }
 
@@ -312,8 +323,8 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  background: rgb(237 232 223 / 0.08);
 }
 
 .lf__legal {
@@ -321,16 +332,13 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   margin: 0;
-  color: rgb(255 255 255 / 0.6);
+  color: #8B857E;
 }
 
 @media (max-width: 900px) {
-  .lf,
+  .lf__card,
   .lf__cols {
     grid-template-columns: 1fr;
-  }
-  .lf__branches {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

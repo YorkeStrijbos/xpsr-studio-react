@@ -21,8 +21,6 @@ export const LX_HERO = {
   },
 };
 
-export const LX_REEL = { head: 'Elk shot heeft een doel.', play: 'Bekijk met geluid' };
-
 // TODO XPSR: monochrome klantlogo's als SVG in public/logos/; tot dan geen logobalk ("Ze gingen je voor" is weg).
 export const LX_PROOF = {
   stats: [
@@ -33,56 +31,48 @@ export const LX_PROOF = {
   ],
 };
 
-// Elke stelling over een eigen clip. TODO XPSR: clips manifest-*.mp4 (zie public/video/README.md); tot dan een still.
-export const LX_MANIFEST = {
-  turn: 'Licht. Camera. Actie.',
-  lines: [
-    { text: 'Likes betalen geen rekeningen.', still: 'social-content-behind-the-scenes' },
-    { text: 'Stockbeelden zijn leugens met een licentie.', still: 'reym-locatie' },
-    { text: 'Saai is het duurste wat je kunt posten.', still: 'rodeo-film-bandshoot' },
-  ],
-};
-
+// Diensten als typografische index. clip: preview bij hover (desktop); null = nog geen clip (TODO XPSR).
 export const LX_SERVICES = {
   head: 'Bedenken. Maken. Verspreiden.',
-  tiles: [
-    { icon: 'Video', name: 'Video', to: '/diensten/bedrijfsfilm' },
-    { icon: 'Camera', name: 'Fotografie', to: '/diensten/fotografie' },
-    { icon: 'Plane', name: 'Drone', to: '/diensten/drone' },
-    { icon: 'Share2', name: 'Social media', to: '/diensten/social-media-uitbesteden' },
-    { icon: 'Megaphone', name: 'Advertenties', to: '/diensten/advertenties' },
-    { icon: 'Users', name: 'Vacaturecampagnes', to: '/diensten/wervingsvideo' },
+  rows: [
+    { name: 'Video', to: '/diensten/bedrijfsfilm', clip: 'hero-reel' },
+    { name: 'Fotografie', to: '/diensten/fotografie', clip: null },
+    { name: 'Drone', to: '/diensten/drone', clip: null },
+    { name: 'Social media', to: '/diensten/social-media-uitbesteden', clip: 'reel-boterlap-tafel' },
+    { name: 'Advertenties', to: '/diensten/advertenties', clip: null },
+    { name: 'Vacaturecampagnes', to: '/diensten/wervingsvideo', clip: 'loop-reym-juri' },
   ],
 };
 
-// Icoon per branche (slug uit src/data/sectors.ts).
-export const LX_SECTOR_ICONS = {
-  industrie: 'Factory',
-  bouw: 'HardHat',
-  logistiek: 'Truck',
-  techniek: 'Wrench',
-  horeca: 'UtensilsCrossed',
-  events: 'PartyPopper',
-  'sport-en-wellness': 'Dumbbell',
-  recreatie: 'TentTree',
-  zorg: 'HeartPulse',
-  retail: 'ShoppingBag',
-  vastgoed: 'Building2',
-  'zakelijke-dienstverlening': 'Briefcase',
+// Branches als één zin: [woord, slug]. De preview komt uit media.motion van de branche (src/data/sectors.ts).
+export const LX_SECTORS = {
+  before: 'Voor',
+  words: [
+    ['industrie', 'industrie'],
+    ['bouw', 'bouw'],
+    ['logistiek', 'logistiek'],
+    ['techniek', 'techniek'],
+    ['horeca', 'horeca'],
+    ['events', 'events'],
+    ['sport en wellness', 'sport-en-wellness'],
+    ['recreatie', 'recreatie'],
+    ['zorg', 'zorg'],
+    ['retail', 'retail'],
+    ['vastgoed', 'vastgoed'],
+    ['dienstverlening', 'zakelijke-dienstverlening'],
+  ],
 };
 
-export const LX_SECTORS = { head: 'Van bouwplaats tot borrel.', all: 'Alle branches' };
-
-// Doelen als tabs (id's uit src/config/goals.js). claim: korte versie.
+// "Ik wil [doel]." Alleen doelen met een clip worden getoond (clip: null = verborgen tot er een is; TODO XPSR).
 export const LX_GOALS = {
-  head: 'Kies je doel.',
+  before: 'Ik wil',
   items: [
-    { id: 'klanten', tab: 'Klanten', icon: 'Target', claim: 'Je klanten scrollen. Geef ze iets om voor te stoppen.' },
-    { id: 'merk', tab: 'Merk', icon: 'Sparkles', claim: 'Mensen onthouden geen slogans, wel beelden.' },
-    { id: 'sollicitaties', tab: 'Sollicitaties', icon: 'Users', claim: 'Je volgende collega zit te scrollen.' },
-    { id: 'lancering', tab: 'Lancering', icon: 'Rocket', claim: 'Een opening zonder publiek is een generale repetitie.' },
-    { id: 'event', tab: 'Event', icon: 'Ticket', claim: 'De reclame voor volgend jaar maak je dit jaar.' },
-    { id: 'product', tab: 'Product', icon: 'Package', claim: 'Online kan niemand je product vastpakken.' },
+    { id: 'klanten', phrase: 'meer klanten', line: 'Je klanten scrollen. Geef ze iets om voor te stoppen.', clip: 'reel-boterlap-tafel' },
+    { id: 'merk', phrase: 'een sterker merk', line: 'Mensen onthouden geen slogans. Wel beelden.', clip: 'hero-reel' },
+    { id: 'sollicitaties', phrase: 'meer sollicitaties', line: 'Je volgende collega zit nu te scrollen.', clip: 'loop-reym-juri' },
+    { id: 'lancering', phrase: 'een lancering', line: 'Een lancering doe je maar één keer.', clip: null },
+    { id: 'event', phrase: 'een vol event', line: 'De reclame voor volgend jaar maak je dit jaar.', clip: null },
+    { id: 'product', phrase: 'betere productbeelden', line: 'Je product verdient de hoofdrol.', clip: null },
   ],
 };
 
@@ -97,16 +87,6 @@ export const LX_WORK = {
     { slug: 'boterlap', type: 'Foto en video', clip: 'loop-boterlap-tafel' },
     { slug: 'de-zwarte-boer', type: 'Fotografie' },
     { slug: 'stelz', type: 'Productcontent' },
-  ],
-};
-
-export const LX_TOGETHER = {
-  head: ['Jouw bedrijf, jouw manier.', 'Wij sluiten naadloos aan.'],
-  seam: 'naadloos',
-  forms: [
-    { icon: 'Users', name: 'Werving' },
-    { icon: 'Sparkles', name: 'Merk' },
-    { icon: 'Handshake', name: 'Partner' },
   ],
 };
 
