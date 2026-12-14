@@ -361,3 +361,24 @@
   border-color: #EDE8DF;
   color: #EDE8DF;
 }
+
+/* Nav over de schermvullende hero (homepage): transparant met lichte tekst tot de hero voorbij is (Nav.jsx: is-over). */
+:root[data-theme='light'] .nav.is-over:not(.is-solid, .is-menu) {
+  --white-rgb: 237 232 223;
+  --white: rgb(var(--white-rgb));
+  --grey: #B5AFA7;
+  --grey-2: #EDE8DF;
+}
+
+:root[data-theme='light'] .nav.is-over:not(.is-menu) .nav__inner {
+  color: #EDE8DF;
+}
+
+:root[data-theme='light'] .nav.is-over.is-solid:not(.is-menu) .nav__inner {
+  background: rgb(11 11 11 / 0.35);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .nav.is-over .nav__link:hover {
+  color: #FFFFFF;
+}
