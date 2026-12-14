@@ -33,8 +33,6 @@ import '../styles/lx.css';
 
 const REEL_CLIP = 'reel-boterlap-tafel';
 const WORK = LX_WORK.cases.map((w) => ({ ...w, c: getCase(w.slug) })).filter((w) => w.c);
-// Eén echt cijfer per case: dummy ("voorbeeld") nooit tonen.
-const metricOf = (c) => (c.results ?? []).find((r) => typeof r.value === 'number' && !r.dummy);
 const fmt = (v) => new Intl.NumberFormat('nl-NL').format(v);
 
 /** Clips verdelen: de hero kiest eerst (clip van de branche, anders de algemene herovideo), dan de reel, dan de cases. */
@@ -65,7 +63,6 @@ function Hero({ clip }) {
           <h1 id="hero-title" className="lx-display">
             {getSector(sector)?.h1 ?? HERO.head}
           </h1>
-          <p className="lx-body-l lx-hero__sub">{LX_HERO.sub}</p>
           <div className="lx-hero__cta">
             <Btn to={CTA_PRIMARY.href}>{CTA_PRIMARY.label}</Btn>
             <ul className="lx-chips" aria-label="Wat je krijgt">
@@ -87,7 +84,6 @@ function Reel({ clip }) {
   return (
     <section id="reel" className="lx-sec lx-reel" aria-labelledby="reel-title">
       <div className="lx-c lx-head">
-        <p className="lx-label">{LX_REEL.label}</p>
         <h2 id="reel-title" className="lx-h2">
           {LX_REEL.head}
         </h2>
@@ -151,13 +147,6 @@ function Proof() {
             <Stat key={s.label} s={s} />
           ))}
         </ul>
-        <ul className="lx-chips lx-proof__usps">
-          {LX_PROOF.usps.map((u) => (
-            <li key={u.text}>
-              <Chip icon={u.icon}>{u.text}</Chip>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -167,7 +156,6 @@ function Manifest() {
   return (
     <section className="lx-sec lx-mf" aria-labelledby="mf-title">
       <div className="lx-c lx-head">
-        <p className="lx-label">{LX_MANIFEST.label}</p>
         <h2 id="mf-title" className="lx-h2">
           {LX_MANIFEST.turn}
         </h2>
@@ -190,7 +178,6 @@ function Services() {
     <section id="wat-we-doen" className="lx-sec" aria-labelledby="wd-title">
       <div className="lx-c">
         <div className="lx-head">
-          <p className="lx-label">{LX_SERVICES.label}</p>
           <h2 id="wd-title" className="lx-h2">
             {LX_SERVICES.head}
           </h2>
@@ -206,10 +193,6 @@ function Services() {
             </li>
           ))}
         </ul>
-        <ApertureLink to={LX_SERVICES.how.to} className="lx-link">
-          {LX_SERVICES.how.text}
-          <Icon name="ArrowRight" />
-        </ApertureLink>
       </div>
     </section>
   );
@@ -277,17 +260,7 @@ function Goals() {
             {poster ? <img src={poster} alt="" className="lx-media" /> : media?.type === 'still' ? <Picture name={media.name} alt="" sizes="50vw" imgClassName="lx-media" /> : null}
           </div>
           <div className="lx-goal__text">
-            <p className="lx-h3">{g.claim}</p>
-            <ul className="lx-chips">
-              {g.inside.map(([icon, t]) => (
-                <li key={t}>
-                  <Chip icon={icon}>{t}</Chip>
-                </li>
-              ))}
-            </ul>
-            <p className="lx-small lx-muted">
-              {LX_GOALS.fitsLabel} {g.fits}
-            </p>
+            <p className="lx-h2">{g.claim}</p>
           </div>
         </div>
       </div>
@@ -297,27 +270,13 @@ function Goals() {
 
 function WorkCard({ w, clip, big }) {
   const ref = useRef(null);
-  const m = metricOf(w.c);
   return (
     <li className={big ? 'lx-case lx-case--big' : 'lx-case'}>
       <ApertureLink ref={ref} to={`/cases/${w.slug}`} className="lx-case__link" data-cursor="bekijk">
         <div className="lx-case__media">
           <Clip name={clip ?? undefined} still={clip ? undefined : w.c.cover?.name} alt={w.c.cover?.alt ?? ''} play="hover" hoverRoot={ref} />
         </div>
-        <p className="lx-label lx-muted">
-          {w.c.client} · {w.c.branch}
-        </p>
-        <h3 className={big ? 'lx-h3' : 'lx-body-l'}>{w.title}</h3>
-        {m && (
-          <p className="lx-small">
-            <strong>
-              {m.pre}
-              {fmt(m.value)}
-              {m.suffix}
-            </strong>{' '}
-            {m.label}
-          </p>
-        )}
+        <h3 className={big ? 'lx-h3' : 'lx-body-l'}>{w.c.client}</h3>
       </ApertureLink>
     </li>
   );
@@ -353,7 +312,6 @@ function Together() {
     <section id="samenwerken" className="lx-sec" aria-labelledby="tg-title">
       <div className="lx-c">
         <div className="lx-head">
-          <p className="lx-label">{T.label}</p>
           <h2 id="tg-title" className="lx-h2">
             {T.head[0]}
             <span className="lx-muted lx-block">
@@ -371,26 +329,14 @@ function Together() {
             <li key={f.name}>
               <Icon name={f.icon} size="tile" />
               <h3 className="lx-h3">{f.name}</h3>
-              <p className="lx-body lx-muted">{f.line}</p>
             </li>
           ))}
         </ul>
-        <div className="lx-packs">
-          <p className="lx-small lx-muted">{T.packsLabel}</p>
-          <ul className="lx-chips">
-            {T.packs.map((p) => (
-              <li key={p.text}>
-                <Chip icon={p.icon}>{p.text}</Chip>
-              </li>
-            ))}
-          </ul>
-        </div>
         <div id="garantie" className="lx-guarantee">
           <Icon name={T.guarantee.icon} size="tile" />
           <h3 className="lx-h2">
             {T.guarantee.head[0]} <span className="lx-muted">{T.guarantee.head[1]}</span>
           </h3>
-          <p className="lx-body">{T.guarantee.line}</p>
         </div>
       </div>
     </section>

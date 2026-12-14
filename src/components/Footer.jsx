@@ -64,16 +64,6 @@ function FooterLight({ showClosing, legal }) {
         </svg>
         <nav className="lf__cols" aria-label="Footer">
           <div>
-            <p className="lf__lbl">Diensten</p>
-            <ul>
-              {PAGES.map((s) => (
-                <li key={s.slug}>
-                  <ApertureLink to={`/diensten/${s.slug}`}>{s.name}</ApertureLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
             <p className="lf__lbl">Studio</p>
             <ul>
               <li>
