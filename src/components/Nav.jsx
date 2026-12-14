@@ -8,6 +8,7 @@ import { hexClipPath } from '../motion/iris.js';
 import { CTA_PRIMARY, CTA_SECONDARY } from '../config/cta.js';
 import '../styles/nav.css';
 import Btn from './Btn.jsx';
+import { isLight } from '../lib/theme.js';
 
 // Elke link in het menu is een eigen pagina.
 const LINKS = [
@@ -25,6 +26,9 @@ function firstSection() {
   while (el && !['SECTION', 'HEADER'].includes(el.tagName) && firstChild(el)) el = firstChild(el);
   return el;
 }
+
+// Licht thema: 4 links (de branches staan in de footer).
+const linksFor = () => (isLight() ? LINKS.filter((l) => l.to !== '/branches') : LINKS);
 
 // Actief op de pagina zelf en op de onderliggende pagina's (/diensten/..., /branches/...).
 const isActive = (to, pathname) => pathname.startsWith(to);
@@ -67,6 +71,13 @@ export default function Nav() {
   // Reel en de primaire knop rechtsboven pas na de eerste sectie van de pagina (de hero): zolang die onder de nav
   // doorloopt zijn ze onzichtbaar. De menuknop op mobiel blijft altijd staan.
   const [past, setPast] = useState(false);
+  // Licht thema: transparant met witte tekst alleen zolang een schermvullende hero (homepage, branchepagina) onder
+  // de nav ligt; daarna een witte balk. Zo valt hij nooit transparant over content.
+  const [hasFullHero, setHasFullHero] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setHasFullHero(isLight() && !!document.querySelector('.lx-hero, .bp__hero')), 50);
+    return () => clearTimeout(t);
+  }, [pathname]);
   useEffect(() => {
     let raf = 0;
     const check = () => {
@@ -124,7 +135,7 @@ export default function Nav() {
 
   return (
     <header
-      className={`nav ${solid || menuOpen ? 'is-solid' : ''} ${menuOpen ? 'is-menu' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''}`}
+      className={`nav ${solid || menuOpen ? 'is-solid' : ''} ${menuOpen ? 'is-menu' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''} ${hasFullHero && !past ? 'is-over' : ''}`}
       // Toetsenbord: focus in de nav haalt hem altijd terug.
       onFocus={() => setHidden(false)}
     >
@@ -134,7 +145,7 @@ export default function Nav() {
         </ApertureLink>
 
         <nav className="nav__links" aria-label="Hoofdmenu">
-          {LINKS.map((l) => (
+          {linksFor().map((l) => (
             <ApertureLink
               key={l.to}
               to={l.to}

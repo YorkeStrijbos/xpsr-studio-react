@@ -1,18 +1,22 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { ApertureProvider } from './components/Aperture.jsx';
 import { ReelProvider } from './components/Reel.jsx';
 import Nav from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
-import Cases from './pages/Cases.jsx';
-import CaseDetail from './pages/CaseDetail.jsx';
-import About from './pages/About.jsx';
-import Contact from './pages/Contact.jsx';
-import Branche, { BrancheRedirect } from './pages/Branche.jsx';
-import Dienst, { Harderwijk } from './pages/Dienst.jsx';
-import Prospect from './pages/Prospect.jsx';
-import { BranchesPage, DienstenPage } from './pages/Overview.jsx';
+// Subpagina's per route laden: de homepage (en de eerste indruk) komt zo met een kleinere bundel.
+const Cases = lazy(() => import('./pages/Cases.jsx'));
+const CaseDetail = lazy(() => import('./pages/CaseDetail.jsx'));
+const About = lazy(() => import('./pages/About.jsx'));
+const Contact = lazy(() => import('./pages/Contact.jsx'));
+const Branche = lazy(() => import('./pages/Branche.jsx'));
+const BrancheRedirect = lazy(() => import('./pages/Branche.jsx').then((m) => ({ default: m.BrancheRedirect })));
+const Dienst = lazy(() => import('./pages/Dienst.jsx'));
+const Harderwijk = lazy(() => import('./pages/Dienst.jsx').then((m) => ({ default: m.Harderwijk })));
+const Prospect = lazy(() => import('./pages/Prospect.jsx'));
+const BranchesPage = lazy(() => import('./pages/Overview.jsx').then((m) => ({ default: m.BranchesPage })));
+const DienstenPage = lazy(() => import('./pages/Overview.jsx').then((m) => ({ default: m.DienstenPage })));
 import NotFound from './pages/NotFound.jsx';
 import { initSmoothScroll } from './lib/scroll.js';
 import { SectorProvider } from './lib/sector.jsx';
@@ -43,6 +47,7 @@ export default function App() {
         </a>
         {!bare && <Nav />}
         <main id="main" tabIndex={-1}>
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/cases" element={<Cases />} />
@@ -58,6 +63,7 @@ export default function App() {
             <Route path="/voor/:slug" element={<Prospect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </main>
         {!bare && <Footer />}
         <VideoCursor />

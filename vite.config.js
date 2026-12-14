@@ -29,6 +29,8 @@ const contentGate = () => ({
     if (production) execSync('node scripts/check-content.mjs --strict', { stdio: 'inherit' })
   },
   transformIndexHtml(html) {
+    // Het lichte thema gebruikt alleen Geist (lokaal): geen Google Fonts (Anton, JetBrains Mono), die blokkeren de render.
+    if (process.env.VITE_THEME === 'light') html = html.replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>/g, '').replace(/\s*<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/g, '')
     return production ? html : html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />')
   },
 })

@@ -1,22 +1,21 @@
 /*
- * Thema "licht" (14 december): witte achtergrond, rood en zwart als accent, geen groen.
- * Alleen actief met <html data-theme="light"> (VITE_THEME=light; in development ?thema=licht).
- * Het standaardontwerp (xpsr_Dark, git-tag xpsr_Dark) blijft ongewijzigd.
+ * Thema "licht" (14 december): wit, zwart en rood. Alleen actief met <html data-theme="light"> (VITE_THEME=light;
+ * in development ?thema=licht). Het standaardontwerp (xpsr_Dark, git-tag xpsr_Dark) blijft ongewijzigd.
  *
- * Opbouw: de tokens draaien om (--black = paginagrond wit, --white = tekst inkt). Klikbaar wordt rood in plaats van
- * groen. Blokken op beeld of op een verloop (hero, reel, manifest, doelen, garantie, footer, menu) blijven donker:
- * daar zetten we de donkere tokens terug.
+ * Palet (derde ronde): alleen #0B0B0B, #FFFFFF en #CA2B39 (hover #A3202D). Secundaire tekst en lijnen zijn opacity
+ * van zwart of wit (60% tekst, 10% lijnen). Geen beige, crème of warmgrijs. Rood alleen voor CTA's en de afsluiter.
+ * De tokens draaien om (--black = paginagrond wit, --white = tekst zwart); donkere blokken zetten ze terug.
  */
 /* ---------- Design tokens van het lichte thema (één bron; zie ook src/styles/lx.css) ---------- */
 :root[data-theme='light'] {
-  /* Radii: alleen deze drie, plus 50% voor ronde dots en avatars. Genest: binnenradius = buiten min padding. */
-  --r-lg: 20px; /* media-kaarten en grote blokken */
-  --r-md: 12px; /* kleine kaarten, previews, icoontegels */
-  --r-pill: 999px; /* knoppen en pills */
-  /* Eén marge voor alles: hero, reel, kaarten, nav en de tekstrand. */
+  /* Radii: tegels 20px, kleine tegels 12px, knoppen 999px, dots 50%. Full-bleed video's 0. */
+  --r-lg: 20px;
+  --r-md: 12px;
+  --r-pill: 999px;
+  /* Eén marge voor alles. */
   --edge: clamp(16px, 2.5vw, 40px);
   --section-pad: clamp(56px, 6vw, 96px);
-  /* Typeschaal: verder niets. Gewichten alleen 400 en 500. */
+  /* Typeschaal: verder niets. Gewichten alleen 400 en 500. Geist voor alles. */
   --t-display: clamp(56px, 7.5vw, 112px);
   --t-h2: clamp(40px, 5vw, 72px);
   --t-h3: 28px;
@@ -24,6 +23,7 @@
   --t-body: 16px;
   --t-small: 14px;
   --t-label: 12px;
+  --font-mono: var(--font-body);
   /* Bestaande tokens volgen de schaal en de radii. */
   --fs-label: var(--t-label);
   --fs-small: var(--t-small);
@@ -37,80 +37,98 @@
   --gutter: var(--edge);
   --max: none;
 
+  /* Palet */
   --black-rgb: 255 255 255;
-  --white-rgb: 20 20 20;
-  --surface: #F4F2EF;
-  --surface-2: #E9E6E1;
-  --grey: #6B665F; /* 5,6:1 op wit */
-  --grey-2: #3F3B37;
-  --green: #CA2B39; /* "klikbaar" is in dit thema rood: 5,2:1 op wit */
-  --green-rgb: 202 43 57;
-  --cream: #F6F3EE;
+  --white-rgb: 11 11 11;
+  --ink-rgb: 11 11 11;
+  --red-hover: #A3202D;
+  --surface: rgb(11 11 11 / 0.04);
+  --surface-2: rgb(11 11 11 / 0.08);
+  --grey: rgb(11 11 11 / 0.6);
+  --grey-2: rgb(11 11 11 / 0.6);
+  --muted: rgb(11 11 11 / 0.6);
+  --green: var(--red); /* "klikbaar" is in dit thema rood */
+  --green-rgb: var(--red-rgb);
+  --cream: #FFFFFF;
+  --cream-ink: #0B0B0B;
+  --cream-grey: rgb(11 11 11 / 0.6);
+  --cream-muted: rgb(11 11 11 / 0.6);
+  --cream-line: rgb(11 11 11 / 0.1);
   color-scheme: light;
 }
 
-/* Donkere blokken: de oorspronkelijke tokens terug (klikbaar blijft rood). */
-:root[data-theme='light'] :is(.ch-hero__card, .bp__hero, .dn__hero, .rl__stage, .mf, .gl__stage, .ch-guarantee, .ft, .cl__card, .menu, .cx, .ch-case__media, .vcur) {
+/* Donkere blokken: wit op zwart (klikbaar blijft rood). */
+:root[data-theme='light'] :is(.lx-dark, .lf, .ch-hero__card, .bp__hero, .dn__hero, .rl__stage, .mf, .gl__stage, .ch-guarantee, .ft, .cl__card, .menu, .cx, .ch-case__media, .vcur) {
   --black-rgb: 11 11 11;
-  --white-rgb: 237 232 223;
-  --surface: #141414;
-  --surface-2: #1E1E1E;
-  --grey: #8B857E;
-  --grey-2: #B5AFA7;
-  /* Afgeleide tokens opnieuw, anders erven ze de waarde van :root (wit/inkt). */
+  --white-rgb: 255 255 255;
+  --surface: rgb(255 255 255 / 0.06);
+  --surface-2: rgb(255 255 255 / 0.1);
+  --grey: rgb(255 255 255 / 0.6);
+  --grey-2: rgb(255 255 255 / 0.6);
+  --muted: rgb(255 255 255 / 0.6);
+  /* Afgeleide tokens opnieuw, anders erven ze de waarde van :root. */
   --black: rgb(var(--black-rgb));
   --white: rgb(var(--white-rgb));
-  --line: rgb(237 232 223 / 0.1);
+  --line: rgb(255 255 255 / 0.1);
   color: var(--white);
   color-scheme: dark;
 }
 
-/* De rode gloed onder de hero mengt op wit tot roze: in dit thema alleen de gloed achter de herokaart. */
-:root[data-theme='light'] .ch-proof__glow {
+:root[data-theme='light'] :is(.ch-proof__glow, .ch-hero__leak) {
   display: none;
 }
 
-:root[data-theme='light'] .ch-hero__leak {
-  bottom: -8svh;
-  opacity: 0.6;
+/* ---------- Knoppen ---------- */
+:root[data-theme='light'] .btn {
+  min-height: 48px;
+  font-size: var(--t-body);
+  border-radius: var(--r-pill);
 }
 
-/* Knoppen: primair rood met witte tekst en witte REC-stip; secundair zwart omlijnd (rood op donker). */
 :root[data-theme='light'] .btn--primary {
   background: var(--red);
   color: #FFFFFF;
 }
 
 :root[data-theme='light'] .btn--primary:hover {
-  background: #B02231;
-  box-shadow: 0 8px 30px rgb(var(--red-rgb) / 0.3);
+  background: var(--red-hover);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .btn__dot {
+  border-radius: 50%;
 }
 
 :root[data-theme='light'] .btn__dot svg {
   stroke: var(--red);
 }
 
-:root[data-theme='light'] .on-cream .btn--primary {
-  background: #141414;
+/* Witte knop op rood (de afsluiter). */
+:root[data-theme='light'] .btn--primary.btn--white {
+  background: #FFFFFF;
+  color: #0B0B0B;
+}
+
+:root[data-theme='light'] .btn--primary.btn--white:hover {
+  background: rgb(255 255 255 / 0.9);
+}
+
+:root[data-theme='light'] .btn--white .btn__dot svg {
+  stroke: #FFFFFF;
+}
+
+:root[data-theme='light'] .on-cream .btn--primary:not(.btn--white) {
+  background: var(--red);
   color: #FFFFFF;
 }
 
-:root[data-theme='light'] .on-cream .btn--primary .btn__dot svg {
-  stroke: #141414;
-}
-
 :root[data-theme='light'] .btn:not(.btn--primary) {
-  border-color: #141414;
-  color: #141414;
+  border-color: var(--white);
+  color: var(--white);
 }
 
 :root[data-theme='light'] .btn:not(.btn--primary):hover {
-  background: rgb(20 20 20 / 0.06);
-}
-
-:root[data-theme='light'] :is(.ch-hero__card, .rl__stage, .mf, .gl__stage, .ch-guarantee, .ft, .cl__card, .menu, .cx) .btn:not(.btn--primary) {
-  border-color: var(--white);
-  color: var(--white);
+  background: rgb(var(--white-rgb) / 0.06);
 }
 
 :root[data-theme='light'] .vcur {
@@ -128,9 +146,52 @@
   outline-color: var(--red);
 }
 
-/* Nav: bovenaan op wit; na scrollen een witte balk met haarlijn. Links in inkt, actief en hover rood. */
-:root[data-theme='light'] .nav__inner {
-  color: #141414;
+:root[data-theme='light'] .is-markeer [data-mark] {
+  outline-color: var(--red);
+}
+
+:root[data-theme='light'] .is-markeer [data-mark='dummy'] {
+  outline-color: #0B0B0B;
+}
+
+/* ---------- Nav ----------
+   Een volle balk: wit met zwarte tekst en een lijn van 1px. Over de schermvullende hero (homepage, en de video op
+   branchepagina's) transparant met witte tekst; zodra de hero voorbij is weer wit. Zo valt hij nooit transparant
+   over content. Geen Reel-knop; 4 links en de rode knop. */
+:root[data-theme='light'] .nav {
+  padding: 0;
+}
+
+:root[data-theme='light'] .nav__inner,
+:root[data-theme='light'] .nav.is-solid .nav__inner {
+  max-width: none;
+  height: var(--nav-h);
+  margin: 0;
+  padding-inline: var(--edge);
+  border-radius: 0;
+  background: #FFFFFF;
+  box-shadow: inset 0 -1px rgb(11 11 11 / 0.1);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #0B0B0B;
+  transition: background-color var(--dur-fast) var(--ease-reveal), color var(--dur-fast) var(--ease-reveal), box-shadow var(--dur-fast) var(--ease-reveal);
+}
+
+:root[data-theme='light'] .nav.is-over:not(.is-menu) .nav__inner {
+  background: transparent;
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] .nav.is-over:not(.is-menu) {
+  --white-rgb: 255 255 255;
+  --white: #FFFFFF;
+  --grey: rgb(255 255 255 / 0.6);
+  --grey-2: rgb(255 255 255 / 0.8);
+}
+
+:root[data-theme='light'] .nav__link {
+  font-size: var(--t-small);
 }
 
 :root[data-theme='light'] .nav__link.is-active,
@@ -138,75 +199,12 @@
   color: var(--red);
 }
 
-:root[data-theme='light'] .nav.is-solid .nav__inner {
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 0 0 1px rgb(20 20 20 / 0.08);
+:root[data-theme='light'] .nav.is-over .nav__link:hover {
+  color: #FFFFFF;
 }
 
-:root[data-theme='light'] .nav.is-menu .nav__inner {
-  background: #141414;
-  color: #EDE8DF;
-}
-
-:root[data-theme='light'] .nav__toggle {
-  background: #141414;
-}
-
-:root[data-theme='light'] .nav__toggle span {
-  background: #EDE8DF;
-}
-
-/* Markering tijdelijke inhoud: zichtbaar op wit. */
-:root[data-theme='light'] .is-markeer [data-mark] {
-  outline-color: #E4572E;
-}
-
-:root[data-theme='light'] .is-markeer [data-mark='dummy'] {
-  outline-color: #141414;
-}
-
-/* Branchepagina: de nav staat bovenaan over de video, dus daar in off-white tot hij een balk wordt. */
-:root[data-theme='light']:has(.bp__hero) .nav:not(.is-solid, .is-menu) {
-  --white-rgb: 237 232 223;
-  --white: rgb(var(--white-rgb));
-  --grey: #8B857E;
-  --grey-2: #B5AFA7;
-}
-
-:root[data-theme='light']:has(.bp__hero) .nav:not(.is-solid, .is-menu) .nav__inner {
-  color: #EDE8DF;
-}
-
-/* ---------- Typeschaal en radii buiten de homepage-secties (nav, knoppen) ---------- */
-:root[data-theme='light'] .btn {
-  min-height: 48px;
-  font-size: var(--t-body);
-  border-radius: var(--r-pill);
-}
-
-:root[data-theme='light'] .btn__dot {
-  border-radius: 50%;
-}
-
-/* Nav: dezelfde marge als de kaarten, ook als balk. Het logo staat bovenaan op de tekstrand. */
-:root[data-theme='light'] .nav {
-  padding: 8px var(--edge);
-}
-
-:root[data-theme='light'] .nav__inner {
-  max-width: none;
-  margin: 0;
-  padding-inline: 0;
-  border-radius: var(--r-lg);
-  transition: padding var(--dur-fast) var(--ease-reveal);
-}
-
-:root[data-theme='light'] .nav.is-solid .nav__inner {
-  padding-inline: 16px;
-}
-
-:root[data-theme='light'] .nav__link {
-  font-size: var(--t-small);
+:root[data-theme='light'] .nav__reel {
+  display: none;
 }
 
 :root[data-theme='light'] .wordmark {
@@ -214,7 +212,24 @@
   font-weight: 500;
 }
 
-:root[data-theme='light'] .nav__toggle,
+:root[data-theme='light'] .nav.is-menu .nav__inner {
+  background: #0B0B0B;
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] .nav__toggle {
+  border-radius: 50%;
+  background: #0B0B0B;
+}
+
+:root[data-theme='light'] .nav__toggle span {
+  background: #FFFFFF;
+}
+
+:root[data-theme='light'] .nav.is-over .nav__toggle {
+  background: rgb(255 255 255 / 0.2);
+}
+
 :root[data-theme='light'] .media-toggle {
   border-radius: 50%;
 }
@@ -223,43 +238,14 @@
   border-radius: var(--r-md);
 }
 
-/* ---------- Footer (Footer.jsx, FooterLight) ---------- */
+/* ---------- Footer (Footer.jsx, FooterLight): zwart, full-bleed ---------- */
 .lf {
-  padding: var(--section-pad) var(--edge) var(--edge);
-}
-
-.lf__closing {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: var(--section-pad);
-}
-
-.lf__head {
-  max-width: 14ch;
-  margin: 0;
-  font-size: var(--t-h2);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.025em;
-}
-
-.lf__muted {
-  color: var(--grey);
-}
-
-.lf__card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 48px 32px;
-  padding: clamp(24px, 4vw, 56px);
-  border-radius: var(--r-lg);
-  background:
-    radial-gradient(60% 80% at 100% 100%, rgb(202 43 57 / 0.55), rgb(94 11 20 / 0.35) 45%, transparent 75%),
-    #141414;
-  color: #EDE8DF;
+  padding: var(--section-pad) var(--edge) var(--edge);
+  background: #0B0B0B;
+  color: #FFFFFF;
   font-size: var(--t-small);
 }
 
@@ -270,12 +256,11 @@
 
 .lf__cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
 }
 
-.lf__cols ul,
-.lf__socials {
+.lf ul {
   display: grid;
   gap: 8px;
   margin: 0;
@@ -283,18 +268,18 @@
   list-style: none;
 }
 
-.lf__cols a:hover,
-.lf__socials a:hover {
+.lf__branches {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lf a:hover {
   color: var(--red);
 }
 
 .lf__lbl {
   margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8B857E;
+  font-size: var(--t-small);
+  color: rgb(255 255 255 / 0.6);
 }
 
 .lf__contact li {
@@ -315,10 +300,10 @@
   justify-content: space-between;
   gap: 16px;
   padding-top: 24px;
-  border-top: 1px solid rgb(237 232 223 / 0.12);
+  border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 
-.lf__socials {
+.lf .lf__socials {
   grid-auto-flow: column;
 }
 
@@ -327,8 +312,8 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--r-md);
-  background: rgb(237 232 223 / 0.08);
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.1);
 }
 
 .lf__legal {
@@ -336,12 +321,15 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   margin: 0;
-  color: #8B857E;
+  color: rgb(255 255 255 / 0.6);
 }
 
 @media (max-width: 900px) {
-  .lf__card,
+  .lf,
   .lf__cols {
     grid-template-columns: 1fr;
+  }
+  .lf__branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

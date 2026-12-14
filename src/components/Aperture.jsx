@@ -4,6 +4,7 @@ import { DUR, EASE, ScrollTrigger, gsap, prefersReducedMotion } from '../lib/mot
 import { scrollToTop } from '../lib/scroll.js';
 import { createIris } from '../motion/iris.js';
 import '../styles/aperture.css';
+import { isLight } from '../lib/theme.js';
 
 /*
  * Diafragma met zes lamellen over het hele scherm.
@@ -26,8 +27,10 @@ function firstVisit() {
   return true;
 }
 
-// Eén keer per page load bepalen (StrictMode roept initializers dubbel aan).
-const SHOW_PRELOADER = typeof window !== 'undefined' && firstVisit();
+// Eén keer per page load bepalen (StrictMode roept initializers dubbel aan). Lui, omdat het thema pas in main.jsx
+// wordt gezet. Het lichte thema heeft geen preloader: de herovideo is meteen de eerste indruk (en de LCP).
+let showPreloaderOnce;
+const shouldShowPreloader = () => (showPreloaderOnce ??= typeof window !== 'undefined' && !isLight() && firstVisit());
 
 function timecode(sec) {
   const f = Math.floor((sec % 1) * 25);
@@ -47,7 +50,7 @@ export function ApertureProvider({ children }) {
   const tcRef = useRef(null);
   const irisRef = useRef(null);
   const busy = useRef(false);
-  const showPreloader = SHOW_PRELOADER;
+  const showPreloader = shouldShowPreloader();
   const [ready, setReady] = useState(!showPreloader);
 
   useLayoutEffect(() => {
