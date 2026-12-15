@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ApertureLink } from '../components/Aperture.jsx';
 import { useOpenReel } from '../components/Reel.jsx';
@@ -7,12 +7,12 @@ import Picker from '../components/Picker.jsx';
 import JsonLd from '../components/JsonLd.jsx';
 import Clip from '../components/lx/Clip.jsx';
 import Icon from '../components/lx/Icon.jsx';
-import { LX_GOALS, LX_HERO, LX_PROOF, LX_SECTORS, LX_SERVICES, LX_WORK } from '../content/home-licht.js';
+import { LX_CASES, LX_GOALS, LX_HERO, LX_PROOF, LX_SECTORS, LX_SERVICES } from '../content/home-licht.js';
 import { CTA_PRIMARY } from '../config/cta.js';
 import { SHOWREEL_VIMEO } from '../config/media.ts';
 import { SECTORS, useSector } from '../lib/sector.jsx';
 import { SECTORS_DATA } from '../data/sectors.ts';
-import { getCase } from '../data/cases.ts';
+import { CASE_TILES } from '../data/cases.ts';
 import { organization } from '../lib/schema.js';
 import { usePageTitle } from '../lib/usePageTitle.js';
 import { scrollToElement } from '../lib/scroll.js';
@@ -21,24 +21,16 @@ import CursorPreview, { hidePreview, showPreview } from '../components/lx/Cursor
 import '../styles/lx.css';
 
 /*
- * Homepage van het lichte thema (14 december): hero (de showreel van Vimeo, klikbaar voor geluid), cijfers, diensten
- * (typografische index), branches (één zin), "Ik wil [doel]." met clip, werk; de rode afsluiter en de footerkaart
+ * Homepage van het lichte thema (15 december): hero (de showreel van Vimeo, klikbaar voor geluid), cases (vierkante
+ * tegels), cijfers en diensten (typografische index) in één smalle kolom, branches (één zin), "Ik wil [doel]." met
+ * clip; de rode afsluiter en de footerkaart
  * staan in Footer.jsx. Diensten en branches tonen bij hover een clip die de cursor volgt (lx/CursorPreview.jsx).
  * Maten, radii en marges komen uit de tokens in src/styles/theme-light.css. Elke clip staat hooguit één keer op de
  * pagina; wie geen clip meer over heeft toont een still.
  * xpsr_Dark gebruikt deze pagina niet (zie pages/Home.jsx).
  */
 
-const WORK = LX_WORK.cases.map((w) => ({ ...w, c: getCase(w.slug) })).filter((w) => w.c);
 const fmt = (v) => new Intl.NumberFormat('nl-NL').format(v);
-
-/** Clips voor werk en branches, elk hooguit één keer (de hero is de Vimeo-showreel). */
-function useClips() {
-  const used = new Set();
-  const take = (name) => (name && !used.has(name) ? (used.add(name), name) : null);
-  const cases = Object.fromEntries(WORK.map((w) => [w.slug, take(w.clip ?? w.c.heroMotion)]));
-  return { cases };
-}
 
 /*
  * De showreel als achtergrond: eerst het posterframe (de LCP), de Vimeo-speler pas als de pagina geladen is. Hij
@@ -210,6 +202,7 @@ function Services() {
               <ApertureLink to={r.to} className="lx-index__row" onPointerEnter={() => showPreview(r.clip)} onPointerLeave={hidePreview}>
                 <span className="lx-index__nr">{String(i + 1).padStart(2, '0')}</span>
                 <span className="lx-index__name">{r.name}</span>
+                <span className="lx-index__subs">{r.subs}</span>
               </ApertureLink>
             </li>
           ))}
@@ -267,49 +260,64 @@ function Goals() {
   );
 }
 
-function WorkCard({ w, clip, big }) {
+/*
+ * Cases direct onder de hero: vierkante tegels (4, 6 of 8; 2, 3 of 4 kolommen, nooit een losse tegel). Alleen cases
+ * met vrijgegeven beeld (CASE_TILES in src/data/cases.ts); de branche van de hero staat vooraan. Op de tegel alleen
+ * het resultaat (als dat er echt is) en branche · categorie; de klant staat in de aria-label.
+ * Mobiel: een horizontale rij met scroll-snap.
+ */
+const TILES = CASE_TILES.filter((t) => t.video || t.poster);
+const fitCount = (n) => (n >= 8 ? 8 : n >= 6 ? 6 : n >= 4 ? 4 : n);
+
+function CaseTile({ t }) {
   const ref = useRef(null);
   return (
-    <li className={big ? 'lx-case lx-case--big' : 'lx-case'}>
-      <ApertureLink ref={ref} to={`/cases/${w.slug}`} className="lx-case__link" data-cursor="bekijk">
-        <div className="lx-case__media">
-          <Clip name={clip ?? undefined} still={clip ? undefined : w.c.cover?.name} alt={w.c.cover?.alt ?? ''} play="hover" hoverRoot={ref} />
-        </div>
-        <p className={big ? 'lx-h3' : 'lx-body-l'}>
-          {w.c.client}
-          <span className="lx-sep">{w.type}</span>
-        </p>
+    <li className="lx-ct">
+      <ApertureLink ref={ref} to={`/cases/${t.slug}`} className="lx-ct__link" data-cursor="bekijk" aria-label={`${t.client}: ${t.category}`}>
+        <Clip name={t.video ?? undefined} still={t.video ? undefined : t.poster} alt="" play="hover" hoverRoot={ref} />
+        <span className="lx-ct__text" aria-hidden="true">
+          {t.result && <span className="lx-ct__result">{t.result}</span>}
+          <span className="lx-ct__meta">
+            {t.branche}
+            <span className="lx-sep">{t.category}</span>
+          </span>
+        </span>
       </ApertureLink>
     </li>
   );
 }
 
-function Work({ clips }) {
+function Cases() {
+  const { sector } = useSector();
+  const sorted = [...TILES.filter((t) => t.sector === sector), ...TILES.filter((t) => t.sector !== sector)];
+  const tiles = sorted.slice(0, fitCount(sorted.length));
+  const cols = tiles.length === 8 ? 4 : tiles.length === 6 ? 3 : 2;
+  // Na herschikken (andere branche) houdt scroll-snap de oude tegel vast: de rij terug naar het begin.
+  const row = useRef(null);
+  const order = tiles.map((t) => t.slug).join();
+  useLayoutEffect(() => {
+    if (row.current) row.current.scrollLeft = 0;
+  }, [order]);
   return (
-    <section id="werk" className="lx-sec" aria-labelledby="wk-title">
-      <div className="lx-c">
-        <div className="lx-head lx-head--row">
-          <h2 id="wk-title" className="lx-h2">
-            {LX_WORK.head}
-          </h2>
-          <ApertureLink to="/cases" className="lx-link">
-            {LX_WORK.all}
-            <Icon name="ArrowRight" />
-          </ApertureLink>
-        </div>
-        <ul className="lx-cases">
-          {WORK.map((w, i) => (
-            <WorkCard key={w.slug} w={w} clip={clips[w.slug]} big={i === 0} />
-          ))}
-        </ul>
+    <section id="werk" className="lx-cases-sec" aria-label={LX_CASES.label}>
+      <div className="lx-c lx-cases-bar">
+        <p className="lx-mono">{LX_CASES.label}</p>
+        <ApertureLink to="/cases" className="lx-link">
+          {LX_CASES.all}
+          <Icon name="ArrowRight" />
+        </ApertureLink>
       </div>
+      <ul ref={row} className="lx-c lx-cts" style={{ '--cols': cols }}>
+        {tiles.map((t) => (
+          <CaseTile key={t.slug} t={t} />
+        ))}
+      </ul>
     </section>
   );
 }
 
 export default function HomeLight() {
   usePageTitle(null);
-  const clips = useClips();
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -321,11 +329,14 @@ export default function HomeLight() {
     <>
       <JsonLd data={organization()} />
       <Hero />
-      <Proof />
-      <Services />
+      <Cases />
+      {/* Cijfers en diensten in één smalle kolom (max 1040px). */}
+      <div className="lx-narrow">
+        <Proof />
+        <Services />
+      </div>
       <Sectors />
       <Goals />
-      <Work clips={clips.cases} />
       <CursorPreview />
     </>
   );

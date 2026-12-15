@@ -24,9 +24,9 @@ export const LX_HERO = {
 // TODO XPSR: monochrome klantlogo's als SVG in public/logos/; tot dan geen logobalk ("Ze gingen je voor" is weg).
 export const LX_PROOF = {
   stats: [
-    { value: 15, suffix: '+', label: 'opdrachten REYM' },
-    { value: 25, suffix: '+', label: 'merken' },
-    { value: 14, suffix: '\u00a0dagen', label: 'tot oplevering' },
+    { value: 15, suffix: '+', label: 'opdrachten voor REYM' },
+    { value: 25, suffix: '+', label: 'merken in 2026' },
+    { value: 14, suffix: '\u00a0dagen', label: 'van draaidag tot oplevering' },
     { value: 100, suffix: '%', label: 'eigen beeld' },
   ],
 };
@@ -35,12 +35,12 @@ export const LX_PROOF = {
 export const LX_SERVICES = {
   head: 'Bedenken. Maken. Verspreiden.',
   rows: [
-    { name: 'Video', to: '/diensten/bedrijfsfilm', clip: 'hero-reel' },
-    { name: 'Fotografie', to: '/diensten/fotografie', clip: null },
-    { name: 'Drone', to: '/diensten/drone', clip: null },
-    { name: 'Social media', to: '/diensten/social-media-uitbesteden', clip: 'reel-boterlap-tafel' },
-    { name: 'Advertenties', to: '/diensten/advertenties', clip: null },
-    { name: 'Vacaturecampagnes', to: '/diensten/wervingsvideo', clip: 'loop-reym-juri' },
+    { name: 'Video', subs: 'Bedrijfsfilm · Wervingsvideo · Aftermovie', to: '/diensten/bedrijfsfilm', clip: 'hero-reel' },
+    { name: 'Fotografie', subs: 'Bedrijf · Product · Food', to: '/diensten/fotografie', clip: null },
+    { name: 'Drone', subs: 'Locatie · Bouw · Events', to: '/diensten/drone', clip: null },
+    { name: 'Social media', subs: 'Content · Beheer · Strategie', to: '/diensten/social-media-uitbesteden', clip: 'reel-boterlap-tafel' },
+    { name: 'Advertenties', subs: 'Meta · LinkedIn · Campagnes', to: '/diensten/advertenties', clip: null },
+    { name: 'Vacaturecampagnes', subs: 'Video · Ads · Rapportage', to: '/diensten/wervingsvideo', clip: 'loop-reym-juri' },
   ],
 };
 
@@ -78,17 +78,8 @@ export const LX_GOALS = {
 
 // Werk: 1 groot en 3 klein, alleen de klantnaam (het REYM-cijfer staat al bij de cijfers).
 // TODO XPSR: echte resultaten voor De Zwarte Boer, Boterlap en STËLZ; de "voorbeeld"-cijfers komen hier niet.
-export const LX_WORK = {
-  head: 'Werk dat gezien is.',
-  all: 'Al het werk',
-  cases: [
-    // type: wat er gemaakt is (overlay "Klant · Type").
-    { slug: 'reym', type: 'Wervingsvideo' },
-    { slug: 'boterlap', type: 'Foto en video', clip: 'loop-boterlap-tafel' },
-    { slug: 'de-zwarte-boer', type: 'Fotografie' },
-    { slug: 'stelz', type: 'Productcontent' },
-  ],
-};
+// Cases direct onder de hero (data in src/data/cases.ts → CASE_TILES).
+export const LX_CASES = { label: 'Werk', all: 'Al het werk' };
 
 // Afsluiter (rood, full-bleed; components/lx/Cta.jsx). Geen resultaatbeloftes.
 export const LX_CTA = {

@@ -328,3 +328,20 @@ export function nextCase(slug) {
 
 /** Cases van een sector eerst, daarna de rest in de standaardvolgorde. */
 export const bySector = (list, sector) => (sector && sector !== 'alle' ? [...list.filter((c) => c.sector === sector), ...list.filter((c) => c.sector !== sector)] : list);
+
+/*
+ * Casetegels op de lichte homepage (15 december). Per case: slug, klant, branche (label en sector-slug voor de
+ * volgorde), categorie, resultaat (optioneel; alleen echte, vrijgegeven cijfers, nooit "voorbeeld"), video (clip uit
+ * src/assets/media) en poster (still). Zonder video of poster wordt de tegel niet getoond.
+ * TODO XPSR: resultaten, en beeld voor WIKO, RvB Groep, In de Luwte en Veluwe Fair.
+ */
+export const CASE_TILES = [
+  { slug: 'reym', client: 'REYM', branche: 'Industrie', sector: 'industrie', category: 'Wervingsvideo', result: null, video: 'loop-reym-juri', poster: 'reym-een-dag-uit-het-leven-van-juri' },
+  { slug: 'wiko', client: 'WIKO', branche: 'Bouw', sector: 'bouw', category: 'Bedrijfsfilm', result: null, video: null, poster: null },
+  { slug: 'boterlap', client: 'Boterlap', branche: 'Horeca', sector: 'horeca', category: 'Foto en video', result: null, video: 'loop-boterlap-tafel', poster: 'boterlap-in-de-keuken' },
+  { slug: 'de-zwarte-boer', client: 'De Zwarte Boer', branche: 'Horeca', sector: 'horeca', category: 'Fotografie', result: null, video: null, poster: 'zwarte-boer-foodstyling' },
+  { slug: 'stelz', client: 'STËLZ', branche: 'Retail', sector: 'retail', category: 'Productcontent', result: null, video: null, poster: 'stelz-hard-drinks-launch' },
+  { slug: 'rvb-groep', client: 'RvB Groep', branche: 'Recreatie', sector: 'recreatie', category: 'Bedrijfsvideo', result: null, video: null, poster: null },
+  { slug: 'in-de-luwte-en-de-bagijnhof', client: 'In de Luwte', branche: 'Zorg', sector: 'zorg', category: 'Wervingsvideo', result: null, video: null, poster: null },
+  { slug: 'veluwe-fair', client: 'Veluwe Fair', branche: 'Events', sector: 'events', category: 'Eventvideo', result: null, video: null, poster: null },
+];

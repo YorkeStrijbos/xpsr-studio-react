@@ -924,3 +924,143 @@ picture.lx-media,
 .lx-goal__head {
   margin-bottom: 32px;
 }
+
+/* ---------- Cases direct onder de hero (15 december) ---------- */
+.lx-cases-sec {
+  padding-top: var(--edge);
+}
+
+.lx-cases-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 24px 16px;
+}
+
+.lx-mono {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Kolommen volgen het aantal cases (--cols: 2, 3 of 4), zodat er nooit een losse tegel overblijft. */
+.lx-cts {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  list-style: none;
+}
+
+.lx-ct__link {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0B0B0B;
+  color: #FFFFFF;
+}
+
+.lx-ct__link > video,
+.lx-ct__link > picture {
+  position: absolute;
+  inset: 0;
+  transition: scale 0.6s ease-out;
+}
+
+.lx-ct__link:hover > video,
+.lx-ct__link:hover > picture {
+  scale: 1.03;
+}
+
+/* Zwart verloop over de onderste 40%, voor de tekst. */
+.lx-ct__link::after {
+  content: '';
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(0deg, rgb(11 11 11 / 0.6), rgb(11 11 11 / 0));
+  pointer-events: none;
+}
+
+.lx-ct__text {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.lx-ct__result {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.lx-ct__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Mobiel: één rij die horizontaal scrolt, tegels op 80vw. */
+@media (max-width: 767px) {
+  .lx-cts {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .lx-cts::-webkit-scrollbar { display: none; }
+  .lx-ct { scroll-snap-align: start; }
+}
+
+/* ---------- Cijfers en diensten in één smalle kolom (max 1040px) ---------- */
+.lx-narrow {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.lx-narrow .lx-stat__n {
+  font-size: 56px;
+}
+
+.lx-narrow .lx-stat .lx-small {
+  font-size: 14px;
+  color: rgb(11 11 11 / 0.6);
+}
+
+/* Dienstrij: nummer, naam en subdiensten op één basislijn; de subdiensten rechts. */
+.lx-index__row {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 clamp(16px, 3vw, 40px);
+}
+
+.lx-index__subs {
+  font-size: 16px;
+  color: rgb(11 11 11 / 0.6);
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .lx-narrow .lx-stat__n { font-size: 40px; }
+  .lx-index__row { grid-template-columns: 3ch minmax(0, 1fr); }
+  .lx-index__subs { grid-column: 2; text-align: left; font-size: 14px; margin-top: 6px; }
+}
+
+@media (max-width: 767px) {
+  /* Lange dienstnamen ("Vacaturecampagnes") passen op één regel. */
+  .lx-index__name { font-size: clamp(26px, 8vw, 36px); overflow-wrap: normal; }
+}
