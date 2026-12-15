@@ -14,6 +14,8 @@
   --r-pill: 999px;
   /* Eén marge voor alles. */
   --edge: clamp(16px, 2.5vw, 40px);
+  /* Zijmarge van de inhoud: de gewone marge, en vanaf 1680px zo groot dat de inhoud hooguit 1600px breed is. */
+  --wrap: max(var(--edge), calc((100vw - 1600px) / 2));
   --section-pad: 120px; /* 72px op mobiel, zie onder */
   /* Typeschaal: verder niets. Gewichten alleen 400 en 500. Geist voor alles. */
   --t-display: clamp(56px, 7vw, 112px); /* alleen de hero */
@@ -166,7 +168,7 @@
   max-width: none;
   height: var(--nav-h);
   margin: 0;
-  padding-inline: var(--edge);
+  padding-inline: var(--wrap);
   border-radius: 0;
   background: #FFFFFF;
   box-shadow: inset 0 -1px rgb(11 11 11 / 0.1);
@@ -239,7 +241,7 @@
 
 /* ---------- Footer (Footer.jsx, FooterLight): de kaart van de vorige versie, met de rode afsluiter erboven ---------- */
 .lf-end {
-  padding: var(--section-pad) var(--edge) var(--edge);
+  padding: var(--section-pad) var(--wrap) var(--edge);
 }
 
 .lf {

@@ -61,7 +61,7 @@
 
 /* ---------- Layout ---------- */
 .lx-c {
-  padding-inline: var(--edge);
+  padding-inline: var(--wrap);
 }
 
 .lx-sec {
@@ -949,7 +949,7 @@ picture.lx-media,
 /* Kolommen volgen het aantal cases (--cols: 2, 3 of 4), zodat er nooit een losse tegel overblijft. */
 .lx-cts {
   display: grid;
-  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 8px;
   margin: 0;
   list-style: none;
@@ -1063,4 +1063,46 @@ picture.lx-media,
 @media (max-width: 767px) {
   /* Lange dienstnamen ("Vacaturecampagnes") passen op één regel. */
   .lx-index__name { font-size: clamp(26px, 8vw, 36px); overflow-wrap: normal; }
+}
+
+
+/* ---------- Responsive (15 december): telefoon, tablet, laptop, groot scherm ----------
+   --wrap: de zijmarge. Tot 1680px de gewone marge; daarboven groeit hij zodat de inhoud hooguit 1600px breed is.
+   De hero en de kleurvlakken blijven full-bleed. */
+/* Casetegels: kolommen per aantal, zonder losse tegel. 4 → 2 (vanaf 1600px 4 op een rij), 6 → 3, 8 → 4
+   (tablet: 2). Telefoon: de scrollende rij. */
+.lx-cts { --cols: 2; }
+.lx-cts[data-n='6'] { --cols: 3; }
+.lx-cts[data-n='8'] { --cols: 4; }
+.lx-cts[data-n='1'] { --cols: 1; }
+.lx-cts[data-n='3'] { --cols: 3; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lx-cts[data-n='6'],
+  .lx-cts[data-n='8'] { --cols: 2; }
+}
+
+@media (min-width: 1600px) {
+  .lx-cts[data-n='4'] { --cols: 4; }
+}
+
+/* De doel-video groeit niet verder dan het scherm hoog is. */
+.lx-goal__stage {
+  max-height: 80svh;
+  width: 100%;
+}
+
+/* Tablet: footerkolommen naast elkaar, de afsluiter en footer met de gewone marge. */
+@media (min-width: 600px) and (max-width: 900px) {
+  .lf__cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* Klein scherm (≤ 380px): iets kleinere hero-kop en knoppen onder elkaar. */
+@media (max-width: 380px) {
+  .lx-hero__text .lx-display { font-size: 48px; }
+}
+
+/* Binnen de smalle kolom (max 1040px) geldt de gewone marge, niet de brede --wrap. */
+.lx-narrow .lx-c {
+  padding-inline: var(--edge);
 }

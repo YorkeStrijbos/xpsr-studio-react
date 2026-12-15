@@ -217,7 +217,8 @@ function Sectors() {
   const n = LX_SECTORS.words.length;
   return (
     <section id="branches" className="lx-sec" aria-label="Branches">
-      <p className="lx-c lx-sentence">
+      <div className="lx-c">
+      <p className="lx-sentence">
         {LX_SECTORS.before}{' '}
         {LX_SECTORS.words.map(([word, slug], i) => (
           <span key={slug}>
@@ -233,6 +234,7 @@ function Sectors() {
           </span>
         ))}
       </p>
+      </div>
     </section>
   );
 }
@@ -261,7 +263,7 @@ function Goals() {
 }
 
 /*
- * Cases direct onder de hero: vierkante tegels (4, 6 of 8; 2, 3 of 4 kolommen, nooit een losse tegel). Alleen cases
+ * Cases direct onder de hero: vierkante tegels (4, 6 of 8; kolommen per schermbreedte, nooit een losse tegel). Alleen cases
  * met vrijgegeven beeld (CASE_TILES in src/data/cases.ts); de branche van de hero staat vooraan. Op de tegel alleen
  * het resultaat (als dat er echt is) en branche · categorie; de klant staat in de aria-label.
  * Mobiel: een horizontale rij met scroll-snap.
@@ -291,7 +293,6 @@ function Cases() {
   const { sector } = useSector();
   const sorted = [...TILES.filter((t) => t.sector === sector), ...TILES.filter((t) => t.sector !== sector)];
   const tiles = sorted.slice(0, fitCount(sorted.length));
-  const cols = tiles.length === 8 ? 4 : tiles.length === 6 ? 3 : 2;
   // Na herschikken (andere branche) houdt scroll-snap de oude tegel vast: de rij terug naar het begin.
   const row = useRef(null);
   const order = tiles.map((t) => t.slug).join();
@@ -307,7 +308,8 @@ function Cases() {
           <Icon name="ArrowRight" />
         </ApertureLink>
       </div>
-      <ul ref={row} className="lx-c lx-cts" style={{ '--cols': cols }}>
+      {/* Kolommen per aantal en schermbreedte in lx.css (data-n), altijd zonder losse tegel. */}
+      <ul ref={row} className="lx-c lx-cts" data-n={tiles.length}>
         {tiles.map((t) => (
           <CaseTile key={t.slug} t={t} />
         ))}
