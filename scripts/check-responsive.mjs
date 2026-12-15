@@ -45,6 +45,7 @@ for (const [w, h, touch] of SIZES) {
       .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`)
       .slice(0, 8);
     const tile = document.querySelector('.lx-ct__link')?.getBoundingClientRect();
+    document.querySelector('.lx-cts').scrollLeft = 0;
     return {
       hscroll: document.documentElement.scrollWidth - innerWidth,
       buitenBeeld: out,
@@ -53,7 +54,9 @@ for (const [w, h, touch] of SIZES) {
       tegel: tile && `${Math.round(tile.width)}x${Math.round(tile.height)}`,
       kolommen: getComputedStyle(document.querySelector('.lx-cts')).gridTemplateColumns.split(' ').length,
       navToggle: getComputedStyle(document.querySelector('.nav__toggle')).display !== 'none',
-      smalleKolom: Math.round(document.querySelector('.lx-narrow').getBoundingClientRect().width),
+      smalleKolom: Math.round(document.querySelector('.lx-index').getBoundingClientRect().width),
+      // Linkerrand van elk blok: logo, cases, cijfers, diensten, branches, doel, afsluiter.
+      randen: ['.nav__logo', '.lx-cts', '.lx-stats', '.lx-index', '.lx-sentence', '.lx-goal__stage', '.lx-cta', '.lf__card'].map((s) => Math.round(document.querySelector(s)?.getBoundingClientRect().left ?? -1)),
     };
   });
   await ctx.close();

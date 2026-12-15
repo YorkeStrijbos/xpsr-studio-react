@@ -263,7 +263,8 @@ function Goals() {
 }
 
 /*
- * Cases direct onder de hero: vierkante tegels (4, 6 of 8; kolommen per schermbreedte, nooit een losse tegel). Alleen cases
+ * Cases direct onder de hero: vierkante tegels (4, 6 of 8; kolommen per schermbreedte, nooit een losse tegel; vanaf
+ * 1600px onder elkaar en groot, 16:9). Alleen cases
  * met vrijgegeven beeld (CASE_TILES in src/data/cases.ts); de branche van de hero staat vooraan. Op de tegel alleen
  * het resultaat (als dat er echt is) en branche · categorie; de klant staat in de aria-label.
  * Mobiel: een horizontale rij met scroll-snap.

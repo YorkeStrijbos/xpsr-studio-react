@@ -1026,9 +1026,9 @@ picture.lx-media,
 }
 
 /* ---------- Cijfers en diensten in één smalle kolom (max 1040px) ---------- */
-.lx-narrow {
+/* De kolom begint op dezelfde linkerrand als de rest (cases, branches, doelen, footer, nav) en is hooguit 1040px breed. */
+.lx-narrow .lx-c > * {
   max-width: 1040px;
-  margin-inline: auto;
 }
 
 .lx-narrow .lx-stat__n {
@@ -1082,8 +1082,15 @@ picture.lx-media,
   .lx-cts[data-n='8'] { --cols: 2; }
 }
 
+/* Groot scherm (vanaf 1600px): de cases onder elkaar en groot, op de volle inhoudsbreedte (16:9, hooguit 85% van de
+   schermhoogte), met grotere tekst. */
 @media (min-width: 1600px) {
-  .lx-cts[data-n='4'] { --cols: 4; }
+  .lx-cts,
+  .lx-cts[data-n] { --cols: 1; gap: 16px; }
+  .lx-ct__link { aspect-ratio: 16 / 9; max-height: 85svh; width: 100%; }
+  .lx-ct__text { left: 40px; right: 40px; bottom: 36px; gap: 10px; }
+  .lx-ct__result { font-size: 40px; }
+  .lx-ct__meta { font-size: 14px; }
 }
 
 /* De doel-video groeit niet verder dan het scherm hoog is. */
@@ -1102,7 +1109,3 @@ picture.lx-media,
   .lx-hero__text .lx-display { font-size: 48px; }
 }
 
-/* Binnen de smalle kolom (max 1040px) geldt de gewone marge, niet de brede --wrap. */
-.lx-narrow .lx-c {
-  padding-inline: var(--edge);
-}
