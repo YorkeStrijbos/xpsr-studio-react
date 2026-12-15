@@ -1,0 +1,5 @@
+# Alle crawlers welkom, ook AI-crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
+User-agent: *
+Allow: /
+
+Sitemap: https://xpsr-studio.com/sitemap.xml

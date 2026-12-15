@@ -1,0 +1,1 @@
+var e={email:`yorke@xpsr-studio.com`,phone:`+31 6 551 880 54`,phoneHref:`tel:+31655188054`,street:`Pijlkruidmeen 35`,city:`3844 PM Harderwijk`,socials:[{label:`Instagram`,href:`https://www.instagram.com/xpsr_studio/`},{label:`LinkedIn`,href:`https://www.linkedin.com/company/105960480/`},{label:`TikTok`,href:`https://www.tiktok.com/@xpsr_studio`}]};export{e as t};
