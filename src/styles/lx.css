@@ -1069,8 +1069,8 @@ picture.lx-media,
 /* ---------- Responsive (15 december): telefoon, tablet, laptop, groot scherm ----------
    --wrap: de zijmarge. Tot 1680px de gewone marge; daarboven groeit hij zodat de inhoud hooguit 1600px breed is.
    De hero en de kleurvlakken blijven full-bleed. */
-/* Casetegels: kolommen per aantal, zonder losse tegel. 4 → 2 (vanaf 1600px 4 op een rij), 6 → 3, 8 → 4
-   (tablet: 2). Telefoon: de scrollende rij. */
+/* Casetegels: kolommen per aantal, zonder losse tegel. 4 → 2, 6 → 3, 8 → 4
+   (tablet en vanaf 1600px: 2). Telefoon: de scrollende rij. */
 .lx-cts { --cols: 2; }
 .lx-cts[data-n='6'] { --cols: 3; }
 .lx-cts[data-n='8'] { --cols: 4; }
@@ -1082,12 +1082,11 @@ picture.lx-media,
   .lx-cts[data-n='8'] { --cols: 2; }
 }
 
-/* Groot scherm (vanaf 1600px): de cases onder elkaar en groot, op de volle inhoudsbreedte (16:9, hooguit 85% van de
-   schermhoogte), met grotere tekst. */
+/* Groot scherm (vanaf 1600px): de cases per twee naast elkaar en groot (vierkant, elk de halve inhoudsbreedte), met
+   grotere tekst. */
 @media (min-width: 1600px) {
   .lx-cts,
-  .lx-cts[data-n] { --cols: 1; gap: 16px; }
-  .lx-ct__link { aspect-ratio: 16 / 9; max-height: 85svh; width: 100%; }
+  .lx-cts[data-n] { --cols: 2; gap: 16px; }
   .lx-ct__text { left: 40px; right: 40px; bottom: 36px; gap: 10px; }
   .lx-ct__result { font-size: 40px; }
   .lx-ct__meta { font-size: 14px; }
